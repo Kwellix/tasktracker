@@ -360,9 +360,15 @@ pub fn list(conn: &Connection, f: &ListFilter) -> Result<Vec<Task>> {
         wh.push("due_at IS NOT NULL".into());
         wh.push("column_id NOT IN (SELECT id FROM columns WHERE is_done = 1)".into());
         if let Some(days) = f.due_within_days {
-            let until =
-                super::util::iso(Utc::now() + Duration::milliseconds((days * 86_400_000.0) as i64));
-            wh.push("due_at <= ?".into());
+            // Date-only deadlines carry no time, so compare them against whole local calendar days
+            // (date('now','localtime','+N day') in the seed). Timed deadlines keep the exact cutoff.
+            let horizon = Utc::now() + Duration::milliseconds((days * 86_400_000.0) as i64);
+            let until = super::util::iso(horizon);
+            let local_until = local_date(horizon);
+            wh.push(
+                "((due_has_time = 0 AND due_at <= ?) OR (due_has_time = 1 AND due_at <= ?))".into(),
+            );
+            vals.push(local_until.into());
             vals.push(until.into());
         }
         if f.overdue {

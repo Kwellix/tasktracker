@@ -1,7 +1,7 @@
-// The List view on /p/all: every active project's non-archived tasks, grouped by project.
+// The List view on /p/all: every active project's tasks grouped by status (column name), like a project list.
 import { useMemo } from 'react';
 import { tasksForColumn, useBoard } from '../store';
-import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate, projectPath } from '../router';
+import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate } from '../router';
 import { dueMatches, matches, tagMatches } from './Board';
 import { DueChip } from './Due';
 import { PriorityIcon } from './TaskCard';
@@ -16,19 +16,20 @@ function TaskRow({ task, column, project, onOpen }) {
         e.preventDefault();
         onOpen(task.id);
       }}
-      className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+      className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:gap-3 sm:px-4 sm:py-3"
     >
       <PriorityIcon priority={task.priority} />
-      <span className={cx('min-w-0 flex-1 truncate text-[14px]', column.isDone ? 'text-muted line-through decoration-faint' : 'text-fg')}>{task.title}</span>
-      <span className="hidden max-w-[140px] shrink-0 items-center gap-1 rounded-md bg-hover px-1.5 py-0.5 text-[10.5px] font-medium text-muted sm:inline-flex">
+      <span className={cx('min-w-0 flex-1 truncate text-[13.5px] sm:text-[14px]', column.isDone ? 'text-muted line-through decoration-faint' : 'text-fg')}>{task.title}</span>
+      <span className="inline-flex max-w-[92px] shrink-0 items-center gap-1 rounded-md bg-hover px-1.5 py-0.5 text-[10.5px] font-medium text-muted sm:max-w-[140px]">
         {project.icon && <span className="leading-none">{project.icon}</span>}
         <span className="truncate">{project.name}</span>
       </span>
-      <span className="hidden shrink-0 items-center gap-1.5 text-[12px] text-muted md:inline-flex" data-color={column.color} title={column.name}>
-        <ColorDot color={column.color} />
-        <span className="truncate">{column.name}</span>
+      <span className="hidden shrink-0 sm:inline-flex">
+        <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} />
       </span>
-      <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} />
+      <span className="shrink-0 sm:hidden">
+        <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} compact />
+      </span>
     </a>
   );
 }
@@ -42,28 +43,38 @@ export function AllProjectsList() {
   const tagFilter = useBoard((s) => s.tagFilter);
   const filtered = !!query || dueFilter !== 'all' || tagFilter.length > 0;
 
+  // Group by status name across projects (saved project order, then column order). A project's
+  // Open merges with another project's Open; a status unique to one project still gets its own section.
   const groups = useMemo(() => {
-    return projects
-      .filter((p) => !p.archived)
-      .map((project) => {
-        const projectColumns = columns.filter((c) => c.projectId === project.id && !c.hidden);
-        const byColumn = [];
-        for (const column of projectColumns) {
-          const rows = tasksForColumn(tasks, column.id).filter(
-            (t) => matches(t, column, query) && dueMatches(t, dueFilter, column.isDone) && tagMatches(t, tagFilter)
-          );
-          for (const task of rows) byColumn.push({ task, column });
-        }
-        return { project, rows: byColumn };
-      })
-      .filter((g) => g.rows.length > 0);
+    const active = projects.filter((p) => !p.archived);
+    const order = new Map(active.map((p, i) => [p.id, i]));
+    const activeCols = columns
+      .filter((c) => order.has(c.projectId) && !c.hidden)
+      .sort((a, b) => order.get(a.projectId) - order.get(b.projectId) || a.position - b.position);
+    const byStatus = new Map();
+    for (const column of activeCols) {
+      const project = active.find((p) => p.id === column.projectId);
+      if (!project) continue;
+      const rows = tasksForColumn(tasks, column.id).filter(
+        (t) => matches(t, column, query) && dueMatches(t, dueFilter, column.isDone) && tagMatches(t, tagFilter)
+      );
+      if (!rows.length) continue;
+      const key = column.name.trim().toLowerCase();
+      let group = byStatus.get(key);
+      if (!group) {
+        group = { key, name: column.name, color: column.color, rows: [] };
+        byStatus.set(key, group);
+      }
+      for (const task of rows) group.rows.push({ task, column, project });
+    }
+    return [...byStatus.values()];
   }, [projects, columns, tasks, query, dueFilter, tagFilter]);
 
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
   const open = (id) => navigate(allTaskPath(id), { state: ALL_TASK_ENTRY_STATE });
 
   return (
-    <div className="h-full overflow-y-auto px-6 pb-10 pt-1">
+    <div className="h-full overflow-y-auto px-4 pb-10 pt-1 sm:px-6">
       <div className="mx-auto max-w-[900px]">
         {filtered && tasks.length > 0 && (
           <p className="mb-3 text-[12.5px] text-muted">
@@ -80,19 +91,15 @@ export function AllProjectsList() {
             No tasks match these filters.
           </div>
         )}
-        {groups.map(({ project, rows }) => (
-          <section key={project.id} aria-label={project.name} className="mt-6 first:mt-2">
-            <button
-              type="button"
-              onClick={() => navigate(projectPath(project.id))}
-              className="mb-2 flex max-w-full items-center gap-2 rounded-lg text-[15px] font-medium text-fg hover:text-accent"
-            >
-              {project.icon && <span className="text-[16px] leading-none">{project.icon}</span>}
-              <span className="truncate">{project.name}</span>
-              <span className="text-[12px] font-normal tabular-nums text-faint">{rows.length}</span>
-            </button>
+        {groups.map((group) => (
+          <section key={group.key} aria-label={group.name} className="mt-6 first:mt-2">
+            <h2 className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-faint">
+              <ColorDot color={group.color} />
+              <span>{group.name}</span>
+              <span className="rounded-full bg-hover px-1.5 text-[11px] font-medium normal-case tracking-normal tabular-nums text-muted">{group.rows.length}</span>
+            </h2>
             <ul className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
-              {rows.map(({ task, column }, i) => (
+              {group.rows.map(({ task, column, project }, i) => (
                 <li key={task.id} className={cx(i > 0 && 'border-t border-line')}>
                   <TaskRow task={task} column={column} project={project} onOpen={open} />
                 </li>

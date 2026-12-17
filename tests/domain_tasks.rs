@@ -2,7 +2,7 @@
 mod common;
 use rusqlite::Connection;
 use serde_json::json;
-use tasktracker::domain::tasks::{self, MoveTo};
+use tasktracker::domain::tasks::{self, ListFilter, MoveTo};
 use tasktracker::domain::{projects, AppError};
 
 fn open() -> (tempfile::TempDir, Connection) {
@@ -30,6 +30,50 @@ fn tag_filters_ordering_overdue_and_estimates_match_legacy_outcomes() {
         "test/characterization/golden/tasks-filters.json",
         &mut conn,
         common::dispatch_tasks,
+    );
+}
+
+#[test]
+fn due_within_days_includes_date_only_deadlines_through_the_local_nth_day() {
+    let (_dir, conn) = open();
+    let day7: String = conn
+        .query_row("SELECT date('now','localtime','+7 day')", [], |r| r.get(0))
+        .unwrap();
+    let day8: String = conn
+        .query_row("SELECT date('now','localtime','+8 day')", [], |r| r.get(0))
+        .unwrap();
+    conn.execute(
+        "INSERT INTO tasks (column_id, title, due_at, due_has_time, position) VALUES (1, 'date only day 7', ?, 0, 9001)",
+        [&day7],
+    )
+    .unwrap();
+    conn.execute(
+        "INSERT INTO tasks (column_id, title, due_at, due_has_time, position) VALUES (1, 'date only day 8', ?, 0, 9002)",
+        [&day8],
+    )
+    .unwrap();
+    let filter = ListFilter {
+        due_within_days: Some(7.0),
+        ..Default::default()
+    };
+    let titles: Vec<String> = tasks::list(&conn, &filter)
+        .unwrap()
+        .into_iter()
+        .map(|t| t.title)
+        .collect();
+    for expected in [
+        "Welcome to your board 👋",
+        "Connect your AI agent",
+        "date only day 7",
+    ] {
+        assert!(
+            titles.iter().any(|t| t == expected),
+            "{expected} should be due within 7 local days: {titles:?}"
+        );
+    }
+    assert!(
+        !titles.iter().any(|t| t == "date only day 8"),
+        "day 8 is outside the local 7-day window: {titles:?}"
     );
 }
 

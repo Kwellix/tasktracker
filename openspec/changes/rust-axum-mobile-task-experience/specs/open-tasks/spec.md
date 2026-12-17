@@ -20,11 +20,15 @@ The application SHALL keep each project screen's **Board · List · Timeline · 
 - **THEN** it lands on `/p/all` or `/p/all?task=12` without rendering a separate list page
 
 ### Requirement: Cards and rows in all-projects mode identify their project
-Every task card in all-projects Board (and dragging overlay) and every task row/chip in all-projects List, Timeline and Calendar SHALL show the task's project identity (icon and/or project name badge), using the task's own project even after moves or detail edits. Project headers in List/Timeline and the project switcher SHALL still navigate to that project's screen.
+Every task card in all-projects Board (and dragging overlay) and every task row/chip in all-projects List, Timeline and Calendar SHALL show the task's project identity (icon and project name badge), using the task's own project even after moves or detail edits. All-projects List SHALL group rows by status/column name across projects (same-named columns from different projects share one section in saved project/column order, unique columns get their own section), like a project's List, and every row SHALL keep its project badge. Timeline project headers and the project switcher SHALL still navigate to the project's screen.
 
 #### Scenario: Two projects with similar column names
-- **WHEN** Board under `/p/all` displays an Open column for project A and an Open column for project B
-- **THEN** each card visibly carries its own project's badge and opens details in that project's context
+- **WHEN** `/p/all` shows an Open column for project A and an Open column for project B in Board or List
+- **THEN** each card/row visibly carries its own project's badge, List merges both into one Open section, and details open in that task's project context
+
+#### Scenario: Narrow-screen project header
+- **WHEN** `/p/all` or a project screen is open on a 320–390px viewport
+- **THEN** the header lays out title/stats, compact New task/More actions, four fully visible view tabs, search/tag/hidden, and a single-line due filter without overlap or horizontal page overflow; secondary actions open from the More actions menu as sheets/popovers
 
 ### Requirement: Shared task details at `/p/all?task=:id`
 Activating a card, row, timeline item or calendar task under `/p/all` SHALL open the shared detail overlay over the mounted view with the task's own project columns, settings and fields. `/p/all?task=:id` SHALL support direct load and refresh for any non-archived task including done tasks; archived or missing tasks SHALL show a clear unavailable state with a return action. Closing a detail pushed from a view SHALL return to the previous view/history; closing a directly loaded detail SHALL return to `/p/all`. Edits, completion, archiving, deletion, project moves and project-wide field hiding SHALL reconcile the all-projects snapshot and open detail.

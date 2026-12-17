@@ -69,3 +69,10 @@
 - [x] 10.2 Disable document scroll and overscroll on phones/tablets (`position: fixed`, `overflow: hidden`, `overscroll-behavior: none`) while keeping inner pane scrolling; verify at mobile widths that the window cannot scroll/bounce and lists/sheets still scroll.
 - [x] 10.3 Check all PWA images for straight edges and round the square `apple-touch-icon.png` and `maskable-512.png` to the favicon/header 15/64 radius; verify dimensions, alpha corners and equal radius to `icon-192`/`icon-512`.
 - [x] 10.4 Update README/CHANGELOG/design/specs for `/p/all`, the new endpoints, scroll lock and icons; run final format/lint/tests/build/browser checks/OpenSpec validation and record results.
+
+## 11. Follow-up: due-window fix, mobile project header and status-grouped all List (2026-12-18)
+
+- [x] 11.1 Fix the time-dependent MCP golden failure at the source: date-only deadlines in `list_tasks`/`GET /api/tasks?dueWithinDays=` now compare against whole local calendar days (`local_date(now + N days)`), while timed deadlines keep the exact cutoff; add regression test for local day N included/N+1 excluded and verify the MCP golden passes at any hour/timezone.
+- [x] 11.2 Rebuild the project/all-projects TopBar for narrow screens: structured header rows (logo/title/stats + compact New task and More actions menu, full-width four-tab view switcher, search with tag/hidden filters, single-line due filter); the More actions menu opens Agent inbox, Chat, Reminders, Theme, Install and Archived surfaces as sheets/popovers. Verify 320/390px fit, no overlap/clipping, every surface opens/closes, desktop layout unchanged.
+- [x] 11.3 Group the all-projects List by status/column name across active projects (merge same-named columns, keep unique columns, saved project/column order) like a project List, with the project badge on every row at all widths; keep filters, empty states and detail opening.
+- [x] 11.4 Update README/CHANGELOG/design/specs and run final fmt/clippy/full tests/MCP golden/browser checks/OpenSpec validation.

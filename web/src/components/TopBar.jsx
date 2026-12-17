@@ -1,14 +1,127 @@
-import { forwardRef, useMemo, useState } from 'react';
-import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, House, LayoutGrid, List, Paintbrush, Plus, Search, SquareKanban, X } from 'lucide-react';
+import { forwardRef, useEffect, useMemo, useState } from 'react';
+import { Archive, Bell, Bot, CalendarDays, Check, ChevronDown, Download, Eye, EyeOff, GanttChart, House, LayoutGrid, List, Menu as MenuIcon, Paintbrush, Plus, Search, Sparkles, SquareKanban, X } from 'lucide-react';
 import { dueInfo } from '../../../shared/due.js';
 import { useBoard } from '../store';
 import { THEMES } from '../themes';
 import { ALL_PROJECTS_PATH, navigate, projectPath, useAllProjectsRoute } from '../router';
-import { InstallButton, RemindersButton } from './Reminders';
-import { ChatButton } from './Chat';
-import { AgentInboxButton } from './AgentInbox';
+import { InstallButton, RemindersButton, RemindersPanel } from './Reminders';
+import { ChatButton, useChat } from './Chat';
+import { AgentInboxButton, AgentInboxSheet } from './AgentInbox';
 import { ManageTagsDialog, TagFilter } from './Tags';
-import { Button, ColorDot, cx, IconButton, Popover, PopoverContent, PopoverTrigger, Tip } from './ui';
+import { promptInstall, useInstallState } from '../pwa';
+import { Button, ColorDot, cx, IconButton, Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger, Popover, PopoverContent, PopoverTrigger, Sheet, Tip } from './ui';
+
+function useIsDesktop() {
+  const query = '(min-width: 768px)';
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const update = () => setMatches(m.matches);
+    update();
+    m.addEventListener('change', update);
+    return () => m.removeEventListener('change', update);
+  }, []);
+  return matches;
+}
+
+function ViewTabs({ view, mobile }) {
+  return (
+    <div
+      className={cx(
+        'inline-flex h-8 items-center rounded-lg border border-line bg-card/70 p-0.5 text-[12px]',
+        mobile ? 'flex w-full text-[11.5px]' : 'max-w-full overflow-x-auto'
+      )}
+      role="radiogroup"
+      aria-label="View"
+    >
+      {[
+        ['board', 'Board', SquareKanban],
+        ['list', 'List', List],
+        ['timeline', 'Timeline', GanttChart],
+        ['calendar', 'Calendar', CalendarDays],
+      ].map(([key, label, Icon]) => (
+        <button
+          key={key}
+          type="button"
+          role="radio"
+          aria-checked={view === key}
+          onClick={() => useBoard.getState().setView(key)}
+          className={cx(
+            'inline-flex h-full items-center gap-1.5 rounded-md whitespace-nowrap transition-colors',
+            mobile ? 'min-w-0 flex-1 justify-center px-1' : 'shrink-0 px-2.5',
+            view === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg'
+          )}
+        >
+          <Icon className="size-3.5 shrink-0" /> {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SearchBox({ query, setQuery, searchRef, mobile }) {
+  return (
+    /* icon-only until used: click or press / to expand; searches every field of every task */
+    <label
+      title="Search everything (/)"
+      className={cx(
+        'relative flex h-8 cursor-text items-center overflow-hidden rounded-lg border transition-[width,background-color,border-color] duration-200 ease-out',
+        mobile
+          ? 'min-w-0 flex-1 border-line bg-card/70'
+          : query
+            ? 'w-64 border-line bg-card/70'
+            : 'w-8 border-transparent hover:bg-hover focus-within:w-64 focus-within:border-line focus-within:bg-card/70'
+      )}
+    >
+      <Search className="pointer-events-none absolute left-2 size-4 text-muted" />
+      <input
+        ref={searchRef}
+        value={query}
+        aria-label="Search all tasks"
+        placeholder={mobile ? 'Search' : undefined}
+        onChange={(e) => setQuery(e.target.value)}
+        onKeyDown={(e) => e.key === 'Escape' && (setQuery(''), e.currentTarget.blur())}
+        className="h-full w-full min-w-0 bg-transparent pl-8 pr-7 text-[13px] outline-none"
+      />
+      {query && (
+        <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-2 text-faint hover:text-fg">
+          <X className="size-3.5" />
+        </button>
+      )}
+    </label>
+  );
+}
+
+function DueFilter({ dueFilter, setDueFilter, stats, mobile }) {
+  return (
+    <div
+      className={cx(
+        'inline-flex h-8 items-center rounded-lg border border-line bg-card/70 p-0.5',
+        mobile ? 'flex w-full text-[11.5px]' : 'text-[12px]'
+      )}
+    >
+      {[
+        ['all', 'All'],
+        ['week', 'Due this week'],
+        ['overdue', 'Overdue'],
+      ].map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => setDueFilter(key)}
+          className={cx(
+            'h-full rounded-md whitespace-nowrap transition-colors',
+            mobile ? 'min-w-0 flex-1 px-1' : 'px-2.5',
+            dueFilter === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg'
+          )}
+        >
+          {label}
+          {key === 'overdue' && stats.overdue > 0 && <span className="ml-1 rounded-full bg-danger px-1.5 text-[10px] font-semibold text-card">{stats.overdue}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
   const query = useBoard((s) => s.query);
@@ -20,7 +133,16 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
   const tagFilter = useBoard((s) => s.tagFilter);
   const view = useBoard((s) => s.view);
   const allProjects = useAllProjectsRoute();
+  const isDesktop = useIsDesktop();
+  const pendingProposals = useBoard((s) => s.proposals.length);
+  const { plan: installPlan } = useInstallState();
   const [manageTags, setManageTags] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const [remindersOpen, setRemindersOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [installOpen, setInstallOpen] = useState(false);
+  const afterMenu = (fn) => setTimeout(fn, 0);
 
   // tags used on this board, most used first
   const boardTags = useMemo(() => {
@@ -59,6 +181,122 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 
   const stats = allProjects ? allStats : boardStats;
   const firstColumn = columns.find((c) => !c.hidden && !c.isDone) || columns.find((c) => !c.hidden);
+  const newTask = () => {
+    if (view !== 'board') useBoard.getState().setView('board');
+    if (firstColumn) setQuickAdd(firstColumn.id);
+  };
+
+  if (!isDesktop) {
+    return (
+      <>
+        <header className="flex min-w-0 flex-col gap-2.5 px-4 pb-3 pt-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Tip label="Home">
+              <button type="button" aria-label="Home" onClick={() => navigate('/')} className="shrink-0 rounded-[10px] transition-transform hover:scale-105 active:scale-95">
+                <Logo />
+              </button>
+            </Tip>
+            <div className="min-w-0 flex-1 leading-tight">
+              <ProjectSwitcher />
+              <p className="truncate text-[12px] text-muted">
+                {stats.open} open
+                {stats.overdue > 0 && <span className="text-danger"> · {stats.overdue} overdue</span>}
+                {stats.week > 0 && <span> · {stats.week} due this week</span>}
+              </p>
+            </div>
+            {!allProjects && (
+              <Button variant="primary" onClick={newTask} aria-label="New task" title="New task" className="h-8 shrink-0 px-2">
+                <Plus className="size-4" />
+              </Button>
+            )}
+            <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+              <MenuTrigger asChild>
+                <IconButton label="More actions" className="relative shrink-0">
+                  <MenuIcon className="size-4" />
+                  {pendingProposals > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
+                  )}
+                </IconButton>
+              </MenuTrigger>
+              <MenuContent className="w-[min(88vw,260px)]">
+                <MenuLabel>Actions</MenuLabel>
+                <MenuItem onSelect={() => afterMenu(() => setInboxOpen(true))}>
+                  <Bot /> <span className="flex-1">Agent requests</span>
+                  {pendingProposals > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{pendingProposals}</span>}
+                </MenuItem>
+                <MenuItem onSelect={() => afterMenu(() => useChat.setState({ open: true }))}>
+                  <Sparkles /> Ask about your tasks
+                </MenuItem>
+                <MenuItem onSelect={() => afterMenu(() => setRemindersOpen(true))}>
+                  <Bell /> Reminders
+                </MenuItem>
+                <MenuItem onSelect={() => afterMenu(() => setThemeOpen(true))}>
+                  <Paintbrush /> Theme
+                </MenuItem>
+                {installPlan.visible && (
+                  <MenuItem onSelect={() => (installPlan.kind === 'native' ? promptInstall() : afterMenu(() => setInstallOpen(true)))}>
+                    <Download /> {installPlan.kind === 'native' ? 'Install app' : installPlan.title}
+                  </MenuItem>
+                )}
+                {!allProjects && (
+                  <>
+                    <MenuSeparator />
+                    <MenuItem onSelect={() => afterMenu(onOpenArchive)}>
+                      <Archive /> Archived tasks
+                    </MenuItem>
+                  </>
+                )}
+              </MenuContent>
+            </Menu>
+          </div>
+
+          <ViewTabs view={view} mobile />
+
+          {view !== 'calendar' && (
+            <>
+              <div className="flex min-w-0 items-center gap-2">
+                <SearchBox query={query} setQuery={setQuery} searchRef={searchRef} mobile />
+                <TagFilter
+                  names={boardTags}
+                  selected={tagFilter}
+                  onToggle={(name) => useBoard.getState().toggleTagFilter(name)}
+                  onClear={() => useBoard.getState().clearTagFilter()}
+                  onManage={() => setManageTags(true)}
+                />
+                {!allProjects && view === 'board' && <HiddenColumns />}
+              </div>
+              <DueFilter dueFilter={dueFilter} setDueFilter={setDueFilter} stats={stats} mobile />
+              <ManageTagsDialog open={manageTags} onClose={() => setManageTags(false)} />
+            </>
+          )}
+        </header>
+
+        <AgentInboxSheet open={inboxOpen} onOpenChange={setInboxOpen} />
+        <Sheet open={remindersOpen} onOpenChange={setRemindersOpen} title="Reminders" width={420}>
+          <div className="p-4">
+            <RemindersPanel />
+          </div>
+        </Sheet>
+        <Sheet open={themeOpen} onOpenChange={setThemeOpen} title="Theme" width={640}>
+          <div className="p-4">
+            <ThemeGrid />
+          </div>
+        </Sheet>
+        <Sheet open={installOpen} onOpenChange={setInstallOpen} title={installPlan.title || 'Install Task Tracker'} width={480}>
+          <div className="p-5 text-[13px] leading-relaxed text-muted">
+            <p>{installPlan.message}</p>
+            {installPlan.steps?.length > 0 && (
+              <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg">
+                {installPlan.steps.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </Sheet>
+      </>
+    );
+  }
 
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5">
@@ -79,71 +317,13 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
-        <div className="inline-flex h-8 max-w-full items-center overflow-x-auto rounded-lg border border-line bg-card/70 p-0.5 text-[12px]" role="radiogroup" aria-label="View">
-          {[
-            ['board', 'Board', SquareKanban],
-            ['list', 'List', List],
-            ['timeline', 'Timeline', GanttChart],
-            ['calendar', 'Calendar', CalendarDays],
-          ].map(([key, label, Icon]) => (
-            <button
-              key={key}
-              type="button"
-              role="radio"
-              aria-checked={view === key}
-              onClick={() => useBoard.getState().setView(key)}
-              className={cx('inline-flex h-full shrink-0 items-center gap-1.5 rounded-md px-2.5 transition-colors', view === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
-            >
-              <Icon className="size-3.5" /> {label}
-            </button>
-          ))}
-        </div>
+        <ViewTabs view={view} />
 
         {/* the calendar has its own list to filter; the board's filters don't apply to it */}
         {view !== 'calendar' && (
           <>
-            {/* icon-only until used: click or press / to expand; searches every field of every task */}
-            <label
-              title="Search everything (/)"
-              className={cx(
-                'relative flex h-8 cursor-text items-center overflow-hidden rounded-lg border transition-[width,background-color,border-color] duration-200 ease-out',
-                query ? 'w-64 border-line bg-card/70' : 'w-8 border-transparent hover:bg-hover focus-within:w-64 focus-within:border-line focus-within:bg-card/70'
-              )}
-            >
-              <Search className="pointer-events-none absolute left-2 size-4 text-muted" />
-              <input
-                ref={searchRef}
-                value={query}
-                aria-label="Search all tasks"
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => e.key === 'Escape' && (setQuery(''), e.currentTarget.blur())}
-                className="h-full w-full min-w-0 bg-transparent pl-8 pr-7 text-[13px] outline-none"
-              />
-              {query && (
-                <button type="button" aria-label="Clear search" onClick={() => setQuery('')} className="absolute right-2 text-faint hover:text-fg">
-                  <X className="size-3.5" />
-                </button>
-              )}
-            </label>
-
-            <div className="inline-flex h-8 items-center rounded-lg border border-line bg-card/70 p-0.5 text-[12px]">
-              {[
-                ['all', 'All'],
-                ['week', 'Due this week'],
-                ['overdue', 'Overdue'],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setDueFilter(key)}
-                  className={cx('h-full rounded-md px-2.5 transition-colors', dueFilter === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
-                >
-                  {label}
-                  {key === 'overdue' && stats.overdue > 0 && <span className="ml-1 rounded-full bg-danger px-1.5 text-[10px] font-semibold text-card">{stats.overdue}</span>}
-                </button>
-              ))}
-            </div>
-
+            <SearchBox query={query} setQuery={setQuery} searchRef={searchRef} />
+            <DueFilter dueFilter={dueFilter} setDueFilter={setDueFilter} stats={stats} />
             <TagFilter
               names={boardTags}
               selected={tagFilter}
@@ -172,13 +352,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         <InstallButton />
 
         {!allProjects && (
-          <Button
-            variant="primary"
-            onClick={() => {
-              if (view !== 'board') useBoard.getState().setView('board');
-              if (firstColumn) setQuickAdd(firstColumn.id);
-            }}
-          >
+          <Button variant="primary" onClick={newTask}>
             <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
           </Button>
         )}
@@ -203,13 +377,13 @@ function ProjectSwitcher() {
       }}
     >
       <PopoverTrigger asChild>
-        <button type="button" className="group -ml-1 flex max-w-[50vw] items-center gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-hover">
+        <button type="button" className="group -ml-1 flex min-w-0 max-w-full items-center gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-hover">
           {allProjects ? (
             <LayoutGrid className="size-5 shrink-0 text-accent" />
           ) : (
             <span className="text-[20px] leading-none">{project?.icon}</span>
           )}
-          <h1 tabIndex={-1} className="font-display truncate text-[22px] text-fg outline-none">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
+          <h1 tabIndex={-1} className="font-display min-w-0 truncate text-[20px] text-fg outline-none sm:text-[22px]">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
           <ChevronDown className="size-4 shrink-0 text-faint transition-transform group-data-[state=open]:rotate-180" />
         </button>
       </PopoverTrigger>
