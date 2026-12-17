@@ -1,4 +1,4 @@
-// Pure helpers for the Open tasks screen: page merging, card patching and reconciliation rules.
+// Pure helpers for the all-projects List scope: page merging, card patching and reconciliation rules.
 
 /** Total number of cards across groups. */
 export const countCards = (groups) => groups.reduce((n, g) => n + g.cards.length, 0);
@@ -58,7 +58,7 @@ export function patchCard(groups, projectId, task, columns) {
   return found ? next : groups;
 }
 
-/** Whether a task still belongs on the Open tasks screen (done-column and archived tasks do not). */
+/** Whether a task still belongs in the all-projects List scope (done-column and archived tasks do not). */
 export const isOpenTask = (task, columns) => !task.archived && !columns.find((c) => c.id === task.columnId)?.isDone;
 
 /**

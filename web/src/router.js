@@ -1,5 +1,5 @@
-// Minimal client-side routing: "/" is the home page, "/p/:id" a project board, "/calendar" the calendar,
-// "/tasks/open" the cross-project list and "/tasks/open/:id" its detail overlay.
+// Minimal client-side routing: "/" is the home page, "/p/:id" a project screen, "/calendar" the calendar,
+// "/tasks/open" the all-projects List scope and "/tasks/open/:id" its detail overlay.
 import { useSyncExternalStore } from 'react';
 import { CALENDAR_PATH, isListEntry, LIST_ENTRY_STATE, OPEN_TASKS_PATH, openTaskPath, parsePath, projectPath } from './routes';
 
@@ -64,7 +64,7 @@ export function useCalendarRoute() {
   return parsePath(useRoute().pathname).name === 'calendar';
 }
 
-/** @returns {{taskId:number|null, invalid:boolean, fromList:boolean}|null} null unless the Open tasks list is on screen */
+/** @returns {{taskId:number|null, invalid:boolean, fromList:boolean}|null} null unless the all-projects List screen or its detail is on screen */
 export function useOpenTasksRoute() {
   const { pathname, state } = useRoute();
   const r = parsePath(pathname);

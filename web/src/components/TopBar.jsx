@@ -1,9 +1,9 @@
 import { forwardRef, useMemo, useState } from 'react';
-import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, LayoutGrid, List, Paintbrush, Plus, Search, SquareKanban, X } from 'lucide-react';
+import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, House, LayoutGrid, List, Paintbrush, Plus, Search, SquareKanban, X } from 'lucide-react';
 import { dueInfo } from '../../../shared/due.js';
 import { useBoard } from '../store';
 import { THEMES } from '../themes';
-import { navigate, projectPath } from '../router';
+import { navigate, OPEN_TASKS_PATH, projectPath, useOpenTasksRoute } from '../router';
 import { InstallButton, RemindersButton } from './Reminders';
 import { ChatButton } from './Chat';
 import { AgentInboxButton } from './AgentInbox';
@@ -16,8 +16,10 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
   const { setQuery, setDueFilter, setQuickAdd } = useBoard.getState();
   const columns = useBoard((s) => s.columns);
   const tasks = useBoard((s) => s.tasks);
+  const projects = useBoard((s) => s.projects);
   const tagFilter = useBoard((s) => s.tagFilter);
   const view = useBoard((s) => s.view);
+  const allProjects = useOpenTasksRoute() != null;
   const [manageTags, setManageTags] = useState(false);
 
   // tags used on this board, most used first
@@ -27,7 +29,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
     return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [tasks]);
 
-  const stats = useMemo(() => {
+  const boardStats = useMemo(() => {
     const doneCols = new Set(columns.filter((c) => c.isDone).map((c) => c.id));
     const hiddenCols = new Set(columns.filter((c) => c.hidden).map((c) => c.id));
     let open = 0;
@@ -43,13 +45,26 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
     return { open, overdue, week };
   }, [columns, tasks]);
 
+  const allStats = useMemo(() => {
+    const active = projects.filter((p) => !p.archived);
+    return active.reduce(
+      (acc, p) => ({
+        open: acc.open + (p.stats?.open ?? 0),
+        overdue: acc.overdue + (p.stats?.overdue ?? 0),
+        week: acc.week + (p.stats?.dueWeek ?? 0),
+      }),
+      { open: 0, overdue: 0, week: 0 }
+    );
+  }, [projects]);
+
+  const stats = allProjects ? allStats : boardStats;
   const firstColumn = columns.find((c) => !c.hidden && !c.isDone) || columns.find((c) => !c.hidden);
 
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5">
       <div className="flex items-center gap-3">
-        <Tip label="All projects">
-          <button type="button" aria-label="All projects" onClick={() => navigate('/')} className="rounded-[10px] transition-transform hover:scale-105 active:scale-95">
+        <Tip label="Home">
+          <button type="button" aria-label="Home" onClick={() => navigate('/')} className="rounded-[10px] transition-transform hover:scale-105 active:scale-95">
             <Logo />
           </button>
         </Tip>
@@ -63,21 +78,24 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
-        <div className="inline-flex h-8 items-center rounded-lg border border-line bg-card/70 p-0.5 text-[12px]" role="radiogroup" aria-label="View">
-          {[
-            ['board', 'Board', SquareKanban],
-            ['list', 'List', List],
-            ['timeline', 'Timeline', GanttChart],
-            ['calendar', 'Calendar', CalendarDays],
-          ].map(([key, label, Icon]) => (
+      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+        <div className="inline-flex h-8 max-w-full items-center overflow-x-auto rounded-lg border border-line bg-card/70 p-0.5 text-[12px]" role="radiogroup" aria-label="View">
+          {(allProjects
+            ? [['list', 'List', List]]
+            : [
+                ['board', 'Board', SquareKanban],
+                ['list', 'List', List],
+                ['timeline', 'Timeline', GanttChart],
+                ['calendar', 'Calendar', CalendarDays],
+              ]
+          ).map(([key, label, Icon]) => (
             <button
               key={key}
               type="button"
               role="radio"
-              aria-checked={view === key}
-              onClick={() => useBoard.getState().setView(key)}
-              className={cx('inline-flex h-full items-center gap-1.5 rounded-md px-2.5 transition-colors', view === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
+              aria-checked={allProjects ? key === 'list' : view === key}
+              onClick={() => !allProjects && useBoard.getState().setView(key)}
+              className={cx('inline-flex h-full shrink-0 items-center gap-1.5 rounded-md px-2.5 transition-colors', (allProjects ? key === 'list' : view === key) ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
             >
               <Icon className="size-3.5" /> {label}
             </button>
@@ -85,7 +103,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         </div>
 
         {/* the calendar has its own list to filter; the board's filters don't apply to it */}
-        {view !== 'calendar' && (
+        {!allProjects && view !== 'calendar' && (
           <>
             {/* icon-only until used: click or press / to expand; searches every field of every task */}
             <label
@@ -140,13 +158,15 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
           </>
         )}
 
-        {view === 'board' && <HiddenColumns />}
+        {!allProjects && view === 'board' && <HiddenColumns />}
 
-        <Tip label="Archived tasks">
-          <Button variant="ghost" onClick={onOpenArchive} aria-label="Archived tasks">
-            <Archive className="size-4" />
-          </Button>
-        </Tip>
+        {!allProjects && (
+          <Tip label="Archived tasks">
+            <Button variant="ghost" onClick={onOpenArchive} aria-label="Archived tasks">
+              <Archive className="size-4" />
+            </Button>
+          </Tip>
+        )}
 
         <AgentInboxButton />
         <ChatButton />
@@ -154,15 +174,17 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         <ThemePicker />
         <InstallButton />
 
-        <Button
-          variant="primary"
-          onClick={() => {
-            if (view !== 'board') useBoard.getState().setView('board');
-            if (firstColumn) setQuickAdd(firstColumn.id);
-          }}
-        >
-          <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
-        </Button>
+        {!allProjects && (
+          <Button
+            variant="primary"
+            onClick={() => {
+              if (view !== 'board') useBoard.getState().setView('board');
+              if (firstColumn) setQuickAdd(firstColumn.id);
+            }}
+          >
+            <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
+          </Button>
+        )}
       </div>
     </header>
   );
@@ -172,6 +194,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 function ProjectSwitcher() {
   const project = useBoard((s) => s.project);
   const projects = useBoard((s) => s.projects);
+  const allProjects = useOpenTasksRoute() != null;
   const [open, setOpen] = useState(false);
   const active = useMemo(() => projects.filter((p) => !p.archived), [projects]);
   return (
@@ -184,8 +207,12 @@ function ProjectSwitcher() {
     >
       <PopoverTrigger asChild>
         <button type="button" className="group -ml-1 flex max-w-[50vw] items-center gap-2 rounded-lg px-1 py-0.5 text-left hover:bg-hover">
-          <span className="text-[20px] leading-none">{project?.icon}</span>
-          <h1 className="font-display truncate text-[22px] text-fg">{project?.name ?? ' '}</h1>
+          {allProjects ? (
+            <LayoutGrid className="size-5 shrink-0 text-accent" />
+          ) : (
+            <span className="text-[20px] leading-none">{project?.icon}</span>
+          )}
+          <h1 tabIndex={-1} className="font-display truncate text-[22px] text-fg outline-none">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
           <ChevronDown className="size-4 shrink-0 text-faint transition-transform group-data-[state=open]:rotate-180" />
         </button>
       </PopoverTrigger>
@@ -195,7 +222,15 @@ function ProjectSwitcher() {
           onClick={() => (setOpen(false), navigate('/'))}
           className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-muted hover:bg-hover hover:text-fg"
         >
+          <House className="size-4" /> Home
+        </button>
+        <button
+          type="button"
+          onClick={() => (setOpen(false), navigate(OPEN_TASKS_PATH))}
+          className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] hover:bg-hover', allProjects ? 'font-medium text-fg' : 'text-muted hover:text-fg')}
+        >
           <LayoutGrid className="size-4" /> All projects
+          {allProjects && <Check className="ml-auto size-3.5 text-accent" />}
         </button>
         <div className="my-1 h-px bg-line" />
         <div className="max-h-[50vh] overflow-y-auto">
@@ -209,7 +244,7 @@ function ProjectSwitcher() {
               <span className="w-5 text-center text-[16px] leading-none">{p.icon}</span>
               <span className="min-w-0 flex-1 truncate">{p.name}</span>
               <span className="text-[11px] tabular-nums text-faint">{p.stats.open}</span>
-              {p.id === project?.id && <Check className="size-3.5 text-accent" />}
+              {!allProjects && p.id === project?.id && <Check className="size-3.5 text-accent" />}
             </button>
           ))}
         </div>

@@ -1,12 +1,17 @@
-// A compact list of the open project's tasks, honouring the board's search and filters.
+// The List tab: a compact list of the open project's tasks, or all projects' open tasks when `allProjects`.
 import { useMemo } from 'react';
 import { tasksForColumn, useBoard } from '../store';
+import { AllProjectsList } from './AllProjectsList';
 import { dueMatches, matches, tagMatches } from './Board';
 import { DueChip } from './Due';
 import { PriorityIcon } from './TaskCard';
 import { ColorDot, cx } from './ui';
 
-export function BoardList() {
+export function BoardList({ allProjects = false }) {
+  return allProjects ? <AllProjectsList /> : <ProjectBoardList />;
+}
+
+function ProjectBoardList() {
   const columns = useBoard((s) => s.columns);
   const tasks = useBoard((s) => s.tasks);
   const query = useBoard((s) => s.query);

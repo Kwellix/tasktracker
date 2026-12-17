@@ -1,4 +1,4 @@
-// Opt-in, read-only offline snapshots of task data (Home, project boards, Open tasks pages,
+// Opt-in, read-only offline snapshots of task data (Home, project boards, all-projects List pages,
 // task details) plus the app-wide view of whether we are currently showing saved data.
 import { useSyncExternalStore } from 'react';
 import { createSnapshotStore, isAuthoritativeDenial, isConnectivityLoss, memoryBackend, snapshotKey } from './pwa/snapshots';

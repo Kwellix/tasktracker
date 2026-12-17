@@ -95,6 +95,13 @@ export default function Home() {
   const [remindersOpen, setRemindersOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const [installOpen, setInstallOpen] = useState(false);
+  const [comingCollapsed, setComingCollapsed] = useState(() => localStorage.getItem('tt-coming-up-collapsed') === '1');
+  const toggleComing = () =>
+    setComingCollapsed((v) => {
+      const next = !v;
+      localStorage.setItem('tt-coming-up-collapsed', next ? '1' : '0');
+      return next;
+    });
   const pendingProposals = useBoard((s) => s.proposals.length);
   const { plan: installPlan } = useInstallState();
   const afterMenu = (fn) => setTimeout(fn, 0);
@@ -250,6 +257,36 @@ export default function Home() {
           <StatTile icon={CheckCircle2} label="Done this week" value={totals.completed} tone={totals.completed ? 'ok' : null} />
         </section>
 
+        {/* due soon across projects */}
+        <section className="mt-12">
+          <SectionTitle title="Coming up" hint="Next 7 days, every project">
+            <button
+              type="button"
+              onClick={toggleComing}
+              aria-expanded={!comingCollapsed}
+              aria-controls="coming-up-tasks"
+              aria-label={comingCollapsed ? 'Show Coming up' : 'Hide Coming up'}
+              className="ml-auto inline-flex h-7 items-center gap-1 rounded-lg border border-line bg-card/70 px-2.5 text-[12px] text-muted transition-colors hover:text-fg"
+            >
+              <ChevronDown className={cx('size-3.5 transition-transform', comingCollapsed && '-rotate-90')} />
+              {comingCollapsed ? `Show${loaded && dueSoon.length ? ` (${dueSoon.length})` : ''}` : 'Hide'}
+            </button>
+          </SectionTitle>
+          <div id="coming-up-tasks" hidden={comingCollapsed}>
+            {loaded && dueSoon.length === 0 ? (
+              <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-card/60 px-5 py-4 text-[14px] text-muted">
+                <Sparkles className="size-4 text-accent" /> Nothing due in the next 7 days.
+              </div>
+            ) : (
+              <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)]">
+                {dueSoon.map((t) => (
+                  <DueSoonCard key={t.id} task={t} />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
         {/* projects */}
         <section className="mt-12">
           <SectionTitle
@@ -319,22 +356,6 @@ export default function Home() {
               </div>
             </SortableContext>
             </DndContext>
-          )}
-        </section>
-
-        {/* due soon across projects */}
-        <section className="mt-12">
-          <SectionTitle title="Coming up" hint="Next 7 days, every project" />
-          {loaded && dueSoon.length === 0 ? (
-            <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-card/60 px-5 py-4 text-[14px] text-muted">
-              <Sparkles className="size-4 text-accent" /> Nothing due in the next 7 days.
-            </div>
-          ) : (
-            <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)]">
-              {dueSoon.map((t) => (
-                <DueSoonCard key={t.id} task={t} />
-              ))}
-            </div>
           )}
         </section>
 

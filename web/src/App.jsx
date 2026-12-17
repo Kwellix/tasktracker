@@ -13,7 +13,6 @@ import { CalendarPage, CalendarView } from './components/Calendar';
 import { useCalendar } from './calendar';
 import { TipProvider } from './components/ui';
 import Home from './components/Home';
-import OpenTasksPage from './components/OpenTasks';
 import { useCalendarRoute, useOpenTasksRoute, useProjectRoute } from './router';
 import { applyUpdate, registerSW, showReminderFallback, syncThemeColor, useUpdateReady } from './pwa';
 import { useOfflineState } from './offline';
@@ -32,8 +31,8 @@ export default function App() {
   const updateReady = useUpdateReady();
   const routeProjectId = useProjectRoute();
   const onCalendar = useCalendarRoute();
-  const onOpenTasks = useOpenTasksRoute() != null;
-  const onHome = routeProjectId == null && !onCalendar && !onOpenTasks;
+  const onAllProjects = useOpenTasksRoute() != null;
+  const onHome = routeProjectId == null && !onCalendar && !onAllProjects;
 
   // the URL decides what is on screen; "?task=12" (from a reminder) opens that task
   useEffect(() => {
@@ -47,8 +46,9 @@ export default function App() {
   }, [routeProjectId]);
 
   useEffect(() => {
-    if (project) document.title = `${project.name} · Task Tracker`;
-  }, [project]);
+    if (onAllProjects) document.title = 'All projects · Task Tracker';
+    else if (project) document.title = `${project.name} · Task Tracker`;
+  }, [project, onAllProjects]);
 
   useEffect(() => {
     registerSW();
@@ -82,7 +82,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(document.activeElement)) return;
       const s = useBoard.getState();
-      if (onCalendar || onOpenTasks || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
+      if (onCalendar || onAllProjects || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
       if (onHome) {
         if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
@@ -102,14 +102,12 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [archiveOpen, onHome, onCalendar, onOpenTasks]);
+  }, [archiveOpen, onHome, onCalendar, onAllProjects]);
 
   const dark = isDarkTheme(theme);
 
   const main = onCalendar ? (
         <CalendarPage />
-      ) : onOpenTasks ? (
-        <OpenTasksPage />
       ) : onHome ? (
         <Home />
       ) : (
@@ -117,11 +115,23 @@ export default function App() {
           <div className="flex h-full flex-col">
             <TopBar ref={searchRef} onOpenArchive={() => setArchiveOpen(true)} />
             <main className="min-h-0 flex-1">
-              {!loaded ? <BoardSkeleton /> : view === 'list' ? <BoardList /> : view === 'timeline' ? <BoardTimeline /> : view === 'calendar' ? <CalendarView projectId={project.id} /> : <Board />}
+              {onAllProjects ? (
+                <BoardList allProjects />
+              ) : !loaded ? (
+                <BoardSkeleton />
+              ) : view === 'list' ? (
+                <BoardList />
+              ) : view === 'timeline' ? (
+                <BoardTimeline />
+              ) : view === 'calendar' ? (
+                <CalendarView projectId={project.id} />
+              ) : (
+                <Board />
+              )}
             </main>
           </div>
-          <TaskSheet />
-          <ArchiveSheet open={archiveOpen} onOpenChange={setArchiveOpen} />
+          {!onAllProjects && <TaskSheet />}
+          {!onAllProjects && <ArchiveSheet open={archiveOpen} onOpenChange={setArchiveOpen} />}
         </>
       );
 

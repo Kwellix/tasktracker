@@ -54,5 +54,11 @@
 ## 8. Follow-up refinements (2026-12-17)
 
 - [x] 8.1 Make hidden detail fields a project-wide preference: schema v13 folds v12 per-task rows into `project_hidden_fields`, task hydration derives `hiddenFields` from the task's project, and the visibility PATCH updates the project. Verify migration from a populated v12 database, all tasks in the project update together, another project is unaffected, moving projects uses destination preferences, repeats inherit project preferences, deleting a task keeps preferences while deleting a project cascades, and board/Open tasks adapters update immediately.
-- [x] 8.2 Move the Home **Coming up** section below the **Projects** block; verify desktop and mobile layout and ordering.
+- [x] 8.2 Move the Home **Coming up** section below the **Projects** block; verify desktop and mobile layout and ordering. *(Superseded by 9.2: moved back above Projects and made collapsible.)*
 - [x] 8.3 Add a project **List** view alongside Board, Timeline and Calendar: compact column-grouped list with priority/deadline, search/tag/due filters, hidden columns excluded, empty/filter states and task-panel opening; persist the view choice like other views.
+
+## 9. Open tasks / List / Home refinements (2026-12-17)
+
+- [x] 9.1 Remove the standalone Open tasks list page and its card grid; keep only the project screen List tab, and add an **All projects** scope inside that screen (project switcher + `/tasks/open` in the shared TopBar shell, List-only in all-projects scope). Clicking Home **Open tasks** opens all-projects List by default, including at zero; project List stays project-scoped alongside Board/Timeline/Calendar; detail route `/tasks/open/:id` overlays the mounted list with deep links, history and live reconciliation.
+- [x] 9.2 Move Home **Coming up** back above **Projects** and make it collapsible with persisted state, `aria-expanded`, `aria-controls`, keyboard/touch toggle and hidden content while collapsed; verify desktop/mobile and reload persistence.
+- [x] 9.3 Update docs/specs/changelog for the List/all-projects/hidden behavior, run final format/lint/tests/build/OpenSpec validation, and record verified results.

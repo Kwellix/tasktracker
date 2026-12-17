@@ -248,13 +248,15 @@ Click ✨ in the top bar. Connect any OpenAI-compatible provider once (one-click
 <img src="docs/screenshots/home.png" alt="Task Tracker home page with every project, its priority, tags and status at a glance" width="100%" />
 
 - **Totals and status breakdown** for each project, with a progress ring, overdue and due-this-week counts
+- **Coming up** (collapsible strip above the projects): everything due in the next 7 days across *all* projects; click a card to open that task. The show/hide state is remembered on this device.
 - **Priority and tags on projects**: mark what matters most, and filter the home page by tag (`work`, `personal`, `Q4`…)
 - **Drag projects to reorder them**, or **sort by priority** (urgent first); create, edit, archive or delete them. New projects start with four columns, or copy another project's
-- **Coming up** (below the projects): everything due in the next 7 days across *all* projects; click a card to open that task
 
 ### 📋 List view: scan a project at a glance
 
 Every project switches between **Board · List · Timeline · Calendar**. **List** shows the project's tasks grouped by column in a compact vertical list with priority and deadline, keeping the same search, tag and due filters; click any row to open the shared task panel. Hidden columns stay hidden. It is handy on a phone or when you want to read down a long backlog instead of scanning columns.
+
+The same **List** tab also has an **All projects** scope: choose it in the project switcher on any project screen, or click the Home **Open tasks** tile, which opens this mode by default. It lists open tasks across active projects grouped by project as compact rows, with project headers that jump to the project board and the same shared detail overlay.
 
 ### 🗓️ Timeline: plan across time, drag to reschedule
 
@@ -348,7 +350,7 @@ Send invoice to Acme @fri !high #finance ~2h
 
 ### 📋 Open tasks across every project
 
-The **Open tasks** tile on the Home page opens `/tasks/open` — even when the count is zero. It lists exactly what the tile counts: every non-archived task in a non-done column of an active project, including tasks in hidden columns, grouped by project in your saved order and by column/task position inside each group. Cards show title, status (with hidden indicator), priority and deadline, and a direct link `/tasks/open/:id` refreshes or opens the same detail panel over the list using the task's own project columns and settings. Completing, moving, archiving, deleting or editing a task from here, another tab or an agent reconciles the list and detail live; Back/close keeps the list you came from, and a task that is no longer open shows an unavailable state with a way back.
+The **Open tasks** tile on the Home page links to `/tasks/open` — even when the count is zero — and opens the project screen in its **List** view with **All projects** selected. The same scope is reachable from **All projects** in any project's switcher, while each project's **List** tab stays project-scoped. It lists exactly what the tile counts: every non-archived task in a non-done column of an active project, including tasks in hidden columns, grouped by project in your saved order and by column/task position inside each group. Rows show title, status (with hidden indicator), priority and deadline; a project header opens that project, and **Load more** continues past the first page. A direct link `/tasks/open/:id` refreshes or opens the same detail panel over the list using the task's own project columns and settings. Completing, moving, archiving, deleting or editing a task from here, another tab or an agent reconciles the list and detail live; Back/close keeps the list you came from, and a task that is no longer open shows an unavailable state.
 
 ### 🙈 Hidden fields are presentation, not privacy
 
@@ -381,7 +383,7 @@ Task Tracker is a **Progressive Web App**: on desktop Chrome/Edge or Android Chr
 
 Phones can only install an app (and use push or offline data) from a **secure HTTPS address**. The server listens on localhost by default; for a phone, put it behind a private HTTPS endpoint you control — for example a reverse proxy or VPN with a trusted certificate that forwards `/` and keeps SSE streaming unbuffered (`proxy_buffering off` in nginx) — and keep the API itself on loopback or behind the same access control. There are no accounts: do not expose the API to the public internet.
 
-- **Offline data (opt-in, read-only)**: in the 🔔 panel turn on *Offline data* to keep the Home, Open tasks, project boards and task details you open on this device (up to 7 days / 20 MB, stored in IndexedDB). Without a connection they open marked as saved and read-only; edits are disabled until you reconnect, and nothing is queued. Turning the switch off or *Clear* removes them. Chat, settings, calendar, proposals and credentials are never saved offline.
+- **Offline data (opt-in, read-only)**: in the 🔔 panel turn on *Offline data* to keep the Home, the all-projects List pages, project boards and task details you open on this device (up to 7 days / 20 MB, stored in IndexedDB). Without a connection they open marked as saved and read-only; edits are disabled until you reconnect, and nothing is queued. Turning the switch off or *Clear* removes them. Chat, settings, calendar, proposals and credentials are never saved offline.
 - **Updates**: a new version is installed in the background while the app stays usable; use **Reload** in the toast when it suits you.
 
 | Reminder | When | Adjustable |

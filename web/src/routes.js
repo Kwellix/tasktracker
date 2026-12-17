@@ -5,13 +5,14 @@ export const OPEN_TASKS_PATH = '/tasks/open';
 export const projectPath = (id) => `/p/${id}`;
 export const openTaskPath = (id) => `${OPEN_TASKS_PATH}/${id}`;
 
-/** Stored in history.state when the Open tasks detail was pushed from the mounted list. */
+/** Stored in history.state when the all-projects detail was pushed from the mounted list. */
 export const LIST_ENTRY_STATE = { ttOpenTasksList: true };
 export const isListEntry = (state) => !!state && state.ttOpenTasksList === true;
 
 /**
  * What a pathname shows.
  * @returns {{name:'home'}|{name:'calendar'}|{name:'project',projectId:number}|{name:'open-tasks',taskId:number|null,invalid:boolean}}
+ * The `open-tasks` paths are the all-projects List scope of the project screen; the optional task id opens its detail overlay.
  */
 export function parsePath(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;

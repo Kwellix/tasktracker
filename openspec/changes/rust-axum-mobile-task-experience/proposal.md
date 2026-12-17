@@ -8,7 +8,7 @@ Task Tracker’s backend, reminder delivery, and MCP tooling currently share a N
 - **BREAKING (operator command only):** direct invocations of `node server/index.js` and `node mcp/index.js` move to the Rust commands. Preserve the `npm start`, `npm run dev`, and `npm run mcp` entry points by pointing them to Rust; Node remains a frontend build dependency, not a production backend dependency.
 - Make the PWA installable and usable in standalone mode on Android Chromium and on iOS/iPadOS Safari as well as desktop. Deliver safe updates, an offline shell and opt-in read-only offline viewing of recent task data; retain deadline notifications on supported platforms. Document secure mobile access to the local server without exposing its unauthenticated API publicly.
 - Make all Home header actions reachable without horizontal page overflow at mobile widths, including when Install and unread agent requests are visible.
-- Turn **Open tasks** into a route with cards grouped by project. Open the existing task details in place; users can follow direct links and return to their place in the list.
+- Replace the standalone **Open tasks** list with the project screen's **List** tab: add an **All projects** scope beside project-scoped lists, open it by default from the Home **Open tasks** tile, and keep shared task details at `/tasks/open/:id`. Keep the project List view alongside Board, Timeline and Calendar.
 - Let users hide optional fields from a task’s detail view and restore them individually through **Hidden**. Save visibility per project so the choice applies to every task in that project without changing the field values or behaviors elsewhere.
 
 ## Capabilities

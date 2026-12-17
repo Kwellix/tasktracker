@@ -48,7 +48,7 @@ async function request(method, url, body, signal) {
 export const api = {
   home: () => request('GET', '/api/home'),
   board: (projectId) => request('GET', `/api/projects/${projectId}/board`),
-  /** One page of the cross-project Open tasks list (`cursor` comes from the previous page's `nextCursor`). */
+  /** One page of the all-projects List scope (`cursor` comes from the previous page's `nextCursor`). */
   openTasks: ({ cursor, limit, signal } = {}) => {
     const q = new URLSearchParams();
     if (limit) q.set('limit', String(limit));
