@@ -1,42 +1,45 @@
 ## Purpose
 
-Make the dashboard’s open-task count actionable inside the project screen’s List view, with an all-projects scope and shared task details, without a separate Open tasks page.
+Make the Home open-task count and all-project work actionable inside the shared project screen at `/p/all`, with every project view and shared task details, without a separate Open tasks page.
 
 ## ADDED Requirements
 
-### Requirement: All-projects List scope matches the Home count
-The project screen SHALL keep its **Board · List · Timeline · Calendar** views for the selected project. Its **List** view SHALL also offer an **All projects** scope reachable from the project switcher and used by default when the Home **Open tasks** tile is activated (including at zero tasks), opening `/tasks/open` in the shared project shell with the project switcher, title/stats and task detail overlay. All-projects List SHALL include exactly the tasks counted by Home: non-archived tasks in non-done columns of non-archived projects, including non-done hidden columns. Home project-tag filters SHALL NOT scope this global tile or scope. Rows SHALL be grouped only under projects with matching tasks, in saved project order, and ordered within each project by column and task position with stable ID ties. A row SHALL include its title, status and meaningful existing priority/deadline metadata when present. The list MUST provide distinct loading, empty, and retryable failure states and pagination.
+### Requirement: All projects screen `/p/all` spans active projects in every view
+The application SHALL keep each project screen's **Board · List · Timeline · Calendar** views. Selecting the Home **Open tasks** tile, the project switcher's **All projects** entry, or visiting `/p/all` SHALL open the same shell in all-projects mode with all four views and the shared search/due/tag filters. All-projects mode SHALL load every active project's columns (respecting hidden columns in Board/List/Timeline) and every non-archived task, including done columns, and exclude archived projects and archived tasks. It SHALL hide project-only mutations (New task, Add column, column menus, Archive) and allow task details, completion, edits and drag movement through the task's real project. Legacy `/tasks/open` and `/tasks/open/:id` URLs SHALL redirect to `/p/all` and `/p/all?task=:id`.
 
-#### Scenario: Mixed project and task states
-- **WHEN** projects contain visible non-done, hidden non-done, done, and archived tasks, including tasks in an archived project
-- **THEN** only current Home-count members are displayed in the all-projects List scope, without duplicates, and the sum across the full loaded result matches the Home count for the same underlying data
+#### Scenario: Mixed project, column and task states
+- **WHEN** active projects contain visible non-done, hidden-column, done-column and archived tasks, and another project is archived
+- **THEN** Board, List, Timeline and Calendar under `/p/all` show tasks from active projects only, hide tasks in hidden columns where columns are hidden, exclude archived tasks and archived projects, and include done-column tasks in Board/List
 
-#### Scenario: More than one page of open tasks
-- **WHEN** a workspace contains more qualifying tasks than one response can hold, including a project that spans two pages
-- **THEN** subsequent pages continue the same project group with no lost or duplicated rows, and there is no silent cap from the generic search endpoint
+#### Scenario: Project-scoped views remain unchanged
+- **WHEN** a user opens a project `/p/:id` and switches among Board, List, Timeline and Calendar
+- **THEN** the views show only that project's tasks, keep project mutations, honour filters and hidden columns, and persist the selected view
 
-#### Scenario: Zero tasks or the API fails
-- **WHEN** the Open tasks tile is activated with zero tasks or the all-projects request fails
-- **THEN** the screen distinguishes an actual empty result from a failure and provides the appropriate recovery action
+#### Scenario: Legacy Open tasks URL
+- **WHEN** a browser opens `/tasks/open` or `/tasks/open/12`
+- **THEN** it lands on `/p/all` or `/p/all?task=12` without rendering a separate list page
 
-#### Scenario: Project-scoped List stays available
-- **WHEN** a user opens a project screen and selects **List**
-- **THEN** the list shows only that project’s tasks grouped by column, honours its search/tag/due filters, excludes hidden columns, and still offers the other project views; selecting **All projects** switches to the global scope
+### Requirement: Cards and rows in all-projects mode identify their project
+Every task card in all-projects Board (and dragging overlay) and every task row/chip in all-projects List, Timeline and Calendar SHALL show the task's project identity (icon and/or project name badge), using the task's own project even after moves or detail edits. Project headers in List/Timeline and the project switcher SHALL still navigate to that project's screen.
 
-### Requirement: Rows open shared task details in place
-Activating a row by pointer, touch or keyboard SHALL open its existing full-detail experience over the list, with the correct project’s columns, settings and task data. The task detail URL `/tasks/open/:id` SHALL support direct load and refresh, independent of which list pages have loaded. Browser Back or closing the sheet from a row SHALL return to the same list with scroll and focus restored where possible, without navigating to a project board. Directly loading a detail URL and closing it SHALL return to `/tasks/open`, not an unrelated previous page. Existing board and reminder task navigation SHALL continue to work.
+#### Scenario: Two projects with similar column names
+- **WHEN** Board under `/p/all` displays an Open column for project A and an Open column for project B
+- **THEN** each card visibly carries its own project's badge and opens details in that project's context
+
+### Requirement: Shared task details at `/p/all?task=:id`
+Activating a card, row, timeline item or calendar task under `/p/all` SHALL open the shared detail overlay over the mounted view with the task's own project columns, settings and fields. `/p/all?task=:id` SHALL support direct load and refresh for any non-archived task including done tasks; archived or missing tasks SHALL show a clear unavailable state with a return action. Closing a detail pushed from a view SHALL return to the previous view/history; closing a directly loaded detail SHALL return to `/p/all`. Edits, completion, archiving, deletion, project moves and project-wide field hiding SHALL reconcile the all-projects snapshot and open detail.
 
 #### Scenario: Switch from project A to details for project B
-- **WHEN** a user reaches all-projects List and opens a row in project B
-- **THEN** status and move options reflect project B, edits address only that task, and closing restores the list rather than showing project A or B’s board
+- **WHEN** a user opens a done or open task in project B from `/p/all`
+- **THEN** status, columns, move targets and hidden-field preferences reflect project B, edits address only that task, and closing restores the all-projects view and chosen view mode
 
-#### Scenario: Direct link, deleted task, or browser history
-- **WHEN** the browser refreshes a detail URL, moves Back/Forward after clicking a row, or the requested task is no longer open
-- **THEN** the app shows the matching open task or a clear unavailable-task state, respects history, and can always return to the list
+#### Scenario: Direct link, archived task, or history
+- **WHEN** the browser refreshes `/p/all?task=:id`, moves Back/Forward after opening a detail, or the task is archived/deleted elsewhere
+- **THEN** the matching task or a clear unavailable state is shown, history behaves consistently, and the user can return to `/p/all`
 
-### Requirement: Group membership updates after edits
-Successful edits affecting rows or list membership, whether local, in another tab, or from MCP, SHALL reconcile the list, including completion/reopen, archive/delete/restore, project moves and changes to column done flags. Local edits MUST NOT depend solely on receiving their own SSE event. An already open sheet SHALL keep a coherent task identity across project moves; when the task can no longer be viewed here, the screen SHALL clearly signal this and recover to the list rather than displaying stale actions.
+### Requirement: All-projects screen works offline read-only
+When offline data is enabled, the last successful `/api/all/board` and opened task contexts SHALL be saved under bounded snapshots; offline `/p/all` and `/p/all?task=:id` SHALL render saved data read-only with the offline banner, with no queued mutations, and authoritative 404/401/403 SHALL purge the affected snapshot.
 
-#### Scenario: Completing, moving, or deleting a task
-- **WHEN** a task is completed by the current window, moved across projects by another window, or deleted via another client
-- **THEN** it disappears or moves to the correct group, details never target a different task, and returning from details does not lose the list route
+#### Scenario: Offline reload of `/p/all`
+- **WHEN** the user visited `/p/all` while online, enabled offline data, then reloads it without connectivity
+- **THEN** the saved columns and tasks render with the offline banner and disabled edits, and clearing or disabling offline data removes them

@@ -667,3 +667,96 @@ async fn field_visibility_is_project_wide_idempotent_validated_and_does_not_touc
         "project deletion cascades hidden-field preferences"
     );
 }
+
+#[tokio::test]
+async fn all_board_spans_active_projects_and_task_context_opens_done_tasks() {
+    let e = env();
+    call(
+        &e.app,
+        "POST",
+        "/api/projects",
+        Some(json!({ "name": "Two" })),
+    )
+    .await;
+    call(
+        &e.app,
+        "POST",
+        "/api/projects",
+        Some(json!({ "name": "Archived" })),
+    )
+    .await;
+    sql(
+        &e,
+        "INSERT INTO columns (project_id, name, position, hidden) VALUES (2, 'Parked', 9000, 1);
+         INSERT INTO tasks (column_id, title, position) VALUES ((SELECT id FROM columns WHERE name = 'Parked'), 'parked in two', 1);
+         INSERT INTO tasks (column_id, title, position) VALUES ((SELECT id FROM columns WHERE project_id = 2 AND is_done = 1), 'done in two', 1);
+         INSERT INTO tasks (column_id, title, position, archived) VALUES ((SELECT id FROM columns WHERE project_id = 2 AND name = 'Open'), 'archived in two', 2, 1);
+         INSERT INTO tasks (column_id, title, position) VALUES ((SELECT id FROM columns WHERE project_id = 3 AND name = 'Open'), 'in archived project', 1);
+         UPDATE projects SET archived = 1 WHERE id = 3;",
+    )
+    .await;
+    let (st, body, _) = call(&e.app, "GET", "/api/all/board", None).await;
+    assert_eq!(st, StatusCode::OK, "{body}");
+    assert_eq!(
+        body["project"]["id"], "all",
+        "the payload identifies the all-projects scope"
+    );
+    let projects: Vec<i64> = body["projects"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| p["id"].as_i64().unwrap())
+        .collect();
+    assert_eq!(projects, vec![1, 2], "only active projects, in order");
+    let cols = body["columns"].as_array().unwrap();
+    assert!(cols
+        .iter()
+        .any(|c| c["projectId"] == 2 && c["name"] == "Parked"));
+    assert!(cols.iter().all(|c| c["projectId"] != 3));
+    let tasks = body["tasks"].as_array().unwrap();
+    let by_title = |title: &str| tasks.iter().find(|t| t["title"] == title).unwrap();
+    assert_eq!(by_title("done in two")["projectId"], 2);
+    assert_eq!(by_title("parked in two")["projectId"], 2);
+    assert!(tasks.iter().all(|t| t["title"] != "archived in two"));
+    assert!(tasks.iter().all(|t| t["title"] != "in archived project"));
+    assert!(tasks.iter().all(|t| t["projectId"].is_i64()));
+
+    let done_id = by_title("done in two")["id"].as_i64().unwrap();
+    let archived_id: i64 = e
+        .store
+        .run(|c| {
+            c.query_row(
+                "SELECT id FROM tasks WHERE title = 'archived in two'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+        })
+        .await
+        .unwrap();
+    let (st, ctx, _) = call(
+        &e.app,
+        "GET",
+        &format!("/api/tasks/{done_id}/context"),
+        None,
+    )
+    .await;
+    assert_eq!(st, StatusCode::OK, "{ctx}");
+    assert_eq!(ctx["task"]["title"], "done in two");
+    assert_eq!(ctx["project"]["id"], 2);
+    assert!(ctx["columns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|c| c["projectId"] == 2));
+    let (st, _, _) = call(
+        &e.app,
+        "GET",
+        &format!("/api/tasks/{archived_id}/context"),
+        None,
+    )
+    .await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+    let (st, _, _) = call(&e.app, "GET", "/api/tasks/99999/context", None).await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+}

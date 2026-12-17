@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { api } from '../api';
-import { navigate, projectPath } from '../router';
+import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate, projectPath } from '../router';
 import { tasksForColumn, useBoard } from '../store';
 import { dueMatches, matches, tagMatches } from './Board';
 import { span, Timeline, Undated, useZoom, ZoomToggle } from './Timeline';
@@ -65,6 +65,66 @@ export function BoardTimeline() {
           onOpen={(t) => select(t.id)}
           onReschedule={(t, patch) => updateTask(t.id, patch).catch(() => {})}
           footer={<Undated tasks={undated} onOpen={(t) => select(t.id)} />}
+          empty={undated.length ? 'None of these tasks has a deadline yet. Open one to give it a deadline, and optionally a start date.' : undefined}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** Every active project on one timeline, for /p/all: one section per project, honouring the filters. */
+export function AllProjectsTimeline() {
+  const columns = useBoard((s) => s.columns);
+  const tasks = useBoard((s) => s.tasks);
+  const projects = useBoard((s) => s.projects);
+  const query = useBoard((s) => s.query);
+  const dueFilter = useBoard((s) => s.dueFilter);
+  const tagFilter = useBoard((s) => s.tagFilter);
+  const updateTask = useBoard((s) => s.updateTask);
+  const [zoom, setZoom] = useZoom();
+  const open = (t) => navigate(allTaskPath(t.id), { state: ALL_TASK_ENTRY_STATE });
+
+  const { sections, undated } = useMemo(() => {
+    const sections = [];
+    const undated = [];
+    for (const p of projects.filter((x) => !x.archived)) {
+      const pcols = columns.filter((c) => c.projectId === p.id && !c.hidden);
+      const shown = [];
+      for (const c of pcols) {
+        const rows = tasksForColumn(tasks, c.id).filter((t) => matches(t, c, query) && dueMatches(t, dueFilter, c.isDone) && tagMatches(t, tagFilter));
+        for (const t of rows) shown.push({ t, c });
+      }
+      const dated = shown.filter(({ t }) => t.dueAt).sort((a, b) => byStart(a.t, b.t));
+      for (const { t, c } of shown) if (!c.isDone && !t.dueAt) undated.push(t);
+      if (dated.length)
+        sections.push({
+          id: p.id,
+          icon: p.icon,
+          label: p.name,
+          color: p.color,
+          hint: dated.length,
+          rows: dated.map(({ t, c }) => ({
+            task: t,
+            label: t.title,
+            color: c.color,
+            barColor: c.color,
+            done: c.isDone,
+          })),
+        });
+    }
+    return { sections, undated };
+  }, [columns, tasks, projects, query, dueFilter, tagFilter]);
+
+  return (
+    <div className="flex h-full flex-col">
+      <Toolbar zoom={zoom} setZoom={setZoom} />
+      <div className="flex min-h-0 flex-1 flex-col">
+        <Timeline
+          sections={sections}
+          zoom={zoom}
+          onOpen={open}
+          onReschedule={(t, patch) => updateTask(t.id, patch).catch(() => {})}
+          footer={<Undated tasks={undated} onOpen={open} />}
           empty={undated.length ? 'None of these tasks has a deadline yet. Open one to give it a deadline, and optionally a start date.' : undefined}
         />
       </div>

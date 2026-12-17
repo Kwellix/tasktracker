@@ -34,10 +34,15 @@ export function PriorityIcon({ priority, className }) {
   );
 }
 
-function CardBody({ task, isDone, overlay }) {
+function CardBody({ task, isDone, overlay, showProject }) {
   const archiveTask = useBoard((s) => s.archiveTask);
   const completeTask = useBoard((s) => s.completeTask);
   const tagFilter = useBoard((s) => s.tagFilter);
+  const project = useBoard((s) => {
+    if (!showProject) return null;
+    const pid = task.projectId ?? s.columns.find((c) => c.id === task.columnId)?.projectId;
+    return s.projects.find((p) => p.id === pid) ?? null;
+  });
   const total = task.subtasks.length;
   const done = task.subtasks.filter((s) => s.done).length;
 
@@ -84,6 +89,15 @@ function CardBody({ task, isDone, overlay }) {
           <Archive className="size-3.5" />
         </button>
       </div>
+
+      {showProject && project && (
+        <div className="mt-1.5 pl-6">
+          <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-hover px-1.5 py-0.5 text-[10.5px] font-medium text-muted">
+            {project.icon && <span className="leading-none">{project.icon}</span>}
+            <span className="truncate">{project.name}</span>
+          </span>
+        </div>
+      )}
 
       {task.claim && (
         <div className="mt-1.5 pl-6">
@@ -132,8 +146,9 @@ function CardBody({ task, isDone, overlay }) {
   );
 }
 
-export const TaskCard = memo(function TaskCard({ task, isDone }) {
+export const TaskCard = memo(function TaskCard({ task, isDone, onOpen, showProject }) {
   const select = useBoard((s) => s.select);
+  const open = () => (onOpen ? onOpen(task.id) : select(task.id));
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: task.id, data: { type: 'task' } });
 
   return (
@@ -142,23 +157,23 @@ export const TaskCard = memo(function TaskCard({ task, isDone }) {
       style={{ transform: CSS.Translate.toString(transform), transition }}
       {...attributes}
       {...listeners}
-      onClick={() => select(task.id)}
+      onClick={open}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') select(task.id);
+        if (e.key === 'Enter') open();
         else listeners?.onKeyDown?.(e);
       }}
       title="Click to open · drag to move"
       className={cx('anim-card cursor-grab rounded-[var(--radius)] outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing', isDragging && 'opacity-35')}
     >
-      <CardBody task={task} isDone={isDone} />
+      <CardBody task={task} isDone={isDone} showProject={showProject} />
     </div>
   );
 });
 
-export function TaskCardOverlay({ task, isDone }) {
+export function TaskCardOverlay({ task, isDone, showProject }) {
   return (
     <div className="w-[284px] cursor-grabbing">
-      <CardBody task={task} isDone={isDone} overlay />
+      <CardBody task={task} isDone={isDone} overlay showProject={showProject} />
     </div>
   );
 }

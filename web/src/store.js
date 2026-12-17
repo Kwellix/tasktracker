@@ -10,6 +10,7 @@ import { keepPendingHidden, keepPendingHiddenAll, visibility } from './visibilit
 const sortByPos = (a, b) => a.position - b.position;
 const replaceTask = (tasks, task) => tasks.map((t) => (t.id === task.id ? task : t));
 const patchTask = (tasks, id, patch) => tasks.map((t) => (t.id === id ? { ...t, ...patch } : t));
+const ALL_PROJECT = { id: 'all', name: 'All projects', icon: null, archived: false };
 
 /** Set by the agent inbox to announce requests that arrive while the app is open. */
 let onNewProposal = null;
@@ -30,13 +31,24 @@ export const useBoard = create((set, get) => {
     }
   }
 
-  const reconcileTask = (s, task) => ({
-    tasks: task.archived
-      ? s.tasks.filter((t) => t.id !== task.id)
-      : s.tasks.some((t) => t.id === task.id)
-        ? replaceTask(s.tasks, keepPendingHidden(s.tasks.find((t) => t.id === task.id) || s.tasks[0], task))
-        : [...s.tasks, task],
-  });
+  // All-projects tasks need their project id for badges and scoping; board responses omit it, so
+  // derive it from the task's column (or keep the explicit one the all-board payload carries).
+  const withProject = (s, task) => {
+    if (s.projectId !== 'all' || task == null) return task;
+    const col = s.columns.find((c) => c.id === task.columnId);
+    return { ...task, projectId: task.projectId ?? col?.projectId ?? null };
+  };
+  const reconcileTask = (s, raw) => {
+    const task = withProject(s, raw);
+    const current = s.tasks.find((t) => t.id === task.id);
+    return {
+      tasks: task.archived
+        ? s.tasks.filter((t) => t.id !== task.id)
+        : current
+          ? replaceTask(s.tasks, keepPendingHidden(current, task))
+          : [...s.tasks, task],
+    };
+  };
 
   return {
     // current route: null = home page, otherwise the open project's id
@@ -71,6 +83,15 @@ export const useBoard = create((set, get) => {
       get().loadProposals();
       if (dragging) return;
       if (projectId == null) return get().loadHome();
+      if (projectId === 'all') {
+        try {
+          const { project, projects, columns, tasks, tags } = await api.allBoard();
+          if (!get().dragging && get().projectId === 'all') set({ project: project ?? ALL_PROJECT, projects, columns, tasks: keepPendingHiddenAll(get().tasks, tasks), tags, loaded: true });
+        } catch (err) {
+          toast.error(`Could not load tasks: ${err.message}`);
+        }
+        return;
+      }
       try {
         const { project, columns, tasks, tags } = await api.board(projectId);
         if (!get().dragging && get().projectId === projectId) set({ project, columns, tasks: keepPendingHiddenAll(get().tasks, tasks), tags, loaded: true });
@@ -247,7 +268,8 @@ export const useBoard = create((set, get) => {
           const before = siblings[index - 1]?.position;
           const after = siblings[index]?.position;
           const position = before == null && after == null ? 1024 : before == null ? after - 1024 : after == null ? before + 1024 : (before + after) / 2;
-          return { tasks: patchTask(s.tasks, id, { columnId, position }) };
+          const projectId = s.columns.find((c) => c.id === columnId)?.projectId;
+          return { tasks: patchTask(s.tasks, id, { columnId, position, ...(s.projectId === 'all' && projectId != null ? { projectId } : {}) }) };
         },
         () => api.moveTask(id, columnId, index),
         reconcileTask
@@ -257,7 +279,9 @@ export const useBoard = create((set, get) => {
     async completeTask(id) {
       const s = get();
       const task = s.tasks.find((t) => t.id === id);
-      const doneCol = s.columns.find((c) => c.isDone && !c.hidden) || s.columns.find((c) => c.isDone);
+      const taskCol = s.columns.find((c) => c.id === task?.columnId);
+      const sameProject = (c) => taskCol?.projectId == null || c.projectId === taskCol.projectId;
+      const doneCol = s.columns.find((c) => c.isDone && !c.hidden && sameProject(c)) || s.columns.find((c) => c.isDone && sameProject(c));
       if (!task) return;
       if (!doneCol) return toast('No “done” column yet', { description: 'Open a column’s ⋯ menu and choose “Mark as done column”.' });
       const from = task.columnId;
@@ -282,8 +306,12 @@ export const useBoard = create((set, get) => {
       const from = task?.columnId;
       const fromIndex = tasksForColumn(s.tasks, from).findIndex((t) => t.id === id);
       const target = s.projects.find((p) => p.id === projectId);
-      const moved = await optimistic((s) => ({ tasks: s.tasks.filter((t) => t.id !== id), selectedId: s.selectedId === id ? null : s.selectedId }), () => api.moveTaskToProject(id, projectId));
-      get().loadHome();
+      const moved = await optimistic(
+        s.projectId === 'all' ? null : (s) => ({ tasks: s.tasks.filter((t) => t.id !== id), selectedId: s.selectedId === id ? null : s.selectedId }),
+        () => api.moveTaskToProject(id, projectId)
+      );
+      if (get().projectId === 'all') get().load();
+      else get().loadHome();
       toast.success(`Moved “${moved.title}” to ${target?.name ?? 'another project'}`, {
         action: { label: 'Undo', onClick: () => get().moveTask(id, from, fromIndex) },
       });
@@ -299,9 +327,14 @@ export const useBoard = create((set, get) => {
 
     /** Hide or restore an optional detail field across the project; the task id anchors the request. */
     setFieldHidden(taskId, field, hidden) {
-      const was = !!get().tasks.find((t) => t.id === taskId)?.hiddenFields?.includes(field);
+      const s = get();
+      const target = s.tasks.find((t) => t.id === taskId);
+      const targetPid = target?.projectId ?? s.columns.find((c) => c.id === target?.columnId)?.projectId;
+      const was = !!target?.hiddenFields?.includes(field);
+      const inProject = (state, t) =>
+        state.projectId !== 'all' || (t.projectId ?? state.columns.find((c) => c.id === t.columnId)?.projectId) === targetPid;
       return visibility.request(taskId, field, hidden, was, {
-        apply: (f, h) => set((s) => ({ tasks: s.tasks.map((t) => ({ ...t, hiddenFields: withHidden(t.hiddenFields, f, h) })) })),
+        apply: (f, h) => set((state) => ({ tasks: state.tasks.map((t) => (inProject(state, t) ? { ...t, hiddenFields: withHidden(t.hiddenFields, f, h) } : t)) })),
         fail: (err) => toast.error(`Couldn’t change whether ${FIELD_LABELS[field]} is hidden: ${err.message}`),
       });
     },

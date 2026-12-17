@@ -1133,6 +1133,19 @@
     height: 100%;
   }
 
+  /* The app scrolls inside its own panes; the document itself never scrolls or rubber-bands. */
+  html,
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html,
+  body,
+  #root {
+    overscroll-behavior: none;
+  }
+
   /* Dynamic viewport: follows mobile browser chrome and the on-screen keyboard. */
   @supports (height: 100dvh) {
     html,
@@ -1160,6 +1173,30 @@
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* On phones/tablets pin the page to the visual viewport so pull-to-refresh and bounce cannot move it. */
+  @media (pointer: coarse), (max-width: 767px) {
+    body,
+    /* Radix's scroll lock injects position: relative !important when a sheet opens */
+    body[data-scroll-locked] {
+      position: fixed !important;
+      inset: 0;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    #root {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    @supports (height: 100dvh) {
+      #root {
+        height: 100dvh;
+      }
+    }
   }
 
   ::selection {

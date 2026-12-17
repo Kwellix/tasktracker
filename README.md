@@ -256,7 +256,7 @@ Click ✨ in the top bar. Connect any OpenAI-compatible provider once (one-click
 
 Every project switches between **Board · List · Timeline · Calendar**. **List** shows the project's tasks grouped by column in a compact vertical list with priority and deadline, keeping the same search, tag and due filters; click any row to open the shared task panel. Hidden columns stay hidden. It is handy on a phone or when you want to read down a long backlog instead of scanning columns.
 
-The same **List** tab also has an **All projects** scope: choose it in the project switcher on any project screen, or click the Home **Open tasks** tile, which opens this mode by default. It lists open tasks across active projects grouped by project as compact rows, with project headers that jump to the project board and the same shared detail overlay.
+The project switcher's **All projects** entry (or the Home **Open tasks** tile) opens `/p/all`: the same project screen, but for every active project together. It has the same **Board · List · Timeline · Calendar** views and filters. Cards and list rows carry a small project badge; project headers and the switcher jump to that project; project-only controls such as New task, Add column, column menus and Archive are hidden. Details open over the screen at `/p/all?task=:id`, and old `/tasks/open` links redirect there.
 
 ### 🗓️ Timeline: plan across time, drag to reschedule
 
@@ -348,9 +348,9 @@ Send invoice to Acme @fri !high #finance ~2h
 <br /><sub>Every field autosaves. Status, priority, deadline, start date, estimate, timer, tags, subtasks and note live in one calm panel.</sub>
 </div>
 
-### 📋 Open tasks across every project
+### 📋 All projects screen (`/p/all`)
 
-The **Open tasks** tile on the Home page links to `/tasks/open` — even when the count is zero — and opens the project screen in its **List** view with **All projects** selected. The same scope is reachable from **All projects** in any project's switcher, while each project's **List** tab stays project-scoped. It lists exactly what the tile counts: every non-archived task in a non-done column of an active project, including tasks in hidden columns, grouped by project in your saved order and by column/task position inside each group. Rows show title, status (with hidden indicator), priority and deadline; a project header opens that project, and **Load more** continues past the first page. A direct link `/tasks/open/:id` refreshes or opens the same detail panel over the list using the task's own project columns and settings. Completing, moving, archiving, deleting or editing a task from here, another tab or an agent reconciles the list and detail live; Back/close keeps the list you came from, and a task that is no longer open shows an unavailable state.
+The **Open tasks** tile on the Home page links to `/p/all` — even when the count is zero — and opens the shared project screen in **Board** view (the saved view is respected) with **All projects** selected. `/p/all` shows every non-archived task of active projects, including done columns and hidden columns' tasks where their column is shown, with the same Board, List, Timeline and Calendar views as a single project. All-projects Board/List/Timeline/Calendar cards show a project badge (icon + name); project-only mutations (New task, Add column, column menus, Archive) are hidden, while filters remain available. Clicking a task opens its real project context in the detail overlay at `/p/all?task=:id` (direct load/refresh supported; done tasks can be opened); Back/close returns to the all-projects screen. Legacy `/tasks/open` and `/tasks/open/:id` URLs redirect to `/p/all` and `/p/all?task=:id`. Each project screen keeps its project-scoped Board · List · Timeline · Calendar views.
 
 ### 🙈 Hidden fields are presentation, not privacy
 
@@ -383,7 +383,9 @@ Task Tracker is a **Progressive Web App**: on desktop Chrome/Edge or Android Chr
 
 Phones can only install an app (and use push or offline data) from a **secure HTTPS address**. The server listens on localhost by default; for a phone, put it behind a private HTTPS endpoint you control — for example a reverse proxy or VPN with a trusted certificate that forwards `/` and keeps SSE streaming unbuffered (`proxy_buffering off` in nginx) — and keep the API itself on loopback or behind the same access control. There are no accounts: do not expose the API to the public internet.
 
-- **Offline data (opt-in, read-only)**: in the 🔔 panel turn on *Offline data* to keep the Home, the all-projects List pages, project boards and task details you open on this device (up to 7 days / 20 MB, stored in IndexedDB). Without a connection they open marked as saved and read-only; edits are disabled until you reconnect, and nothing is queued. Turning the switch off or *Clear* removes them. Chat, settings, calendar, proposals and credentials are never saved offline.
+On phones and tablets the document is pinned to the viewport: page scrolling, pull-to-refresh and rubber-band bounce are disabled while lists, boards, timelines and sheets scroll inside their own panes.
+
+- **Offline data (opt-in, read-only)**: in the 🔔 panel turn on *Offline data* to keep the Home, the all-projects screen (`/api/all/board`), project boards and task details you open on this device (up to 7 days / 20 MB, stored in IndexedDB). Without a connection they open marked as saved and read-only; edits are disabled until you reconnect, and nothing is queued. Turning the switch off or *Clear* removes them. Chat, settings, calendar, proposals and credentials are never saved offline.
 - **Updates**: a new version is installed in the background while the app stays usable; use **Reload** in the toast when it suits you.
 
 | Reminder | When | Adjustable |
@@ -609,8 +611,10 @@ The AI provider (and optional voice models) is configured in the app (✨ → se
 | `PATCH` / `DELETE` | `/api/projects/:id` | Edit (incl. priority and tags), archive or delete a project |
 | `POST` | `/api/projects/:id/move` | `{ index }` to reorder |
 | `GET` | `/api/timeline` | Active projects with their dated tasks, for the home-page timeline |
-| `GET` | `/api/tasks/open?cursor=&limit=` | Open tasks across projects, grouped by project (`{ groups, nextCursor }`; default 50, max 200 per page) |
-| `GET` | `/api/tasks/:id/detail` | `{ task, project, columns }` for an open task (404 when not open) |
+| `GET` | `/api/all/board` | Every active project with its columns, non-archived tasks (with `projectId`) and tags, for `/p/all` |
+| `GET` | `/api/tasks/open?cursor=&limit=` | Legacy grouped open-task page API (`{ groups, nextCursor }`; default 50, max 200 per page) |
+| `GET` | `/api/tasks/:id/context` | `{ task, project, columns }` for any non-archived task (404 when archived/missing), for the `/p/all` detail overlay |
+| `GET` | `/api/tasks/:id/detail` | Legacy `{ task, project, columns }` for an open task (404 when not open) |
 | `PATCH` | `/api/tasks/:id/field-visibility` | `{ field, hidden }` hides/restores one detail field for every task in the task's project (`hiddenFields` in task payloads) |
 | `GET` | `/api/tasks?project=&q=&tag=&column=&overdue=&dueWithinDays=&archived=` | Search and filter |
 | `POST` | `/api/tasks` | Create |

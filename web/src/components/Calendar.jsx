@@ -6,7 +6,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, GripVertical, Search, WandSpar
 import { dayCapacity, dayDate, dayOf, formatMinutes, unbooked, workload } from '../../../shared/calendar.js';
 import { MODES, useCalendar, visibleDays } from '../calendar';
 import { useBoard } from '../store';
-import { navigate, projectPath } from '../router';
+import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate, projectPath } from '../router';
 import { MonthGrid, taskDrag, TimeGrid } from './CalendarGrid';
 import { BlockEditor } from './BlockEditor';
 import { WorkHoursButton } from './WorkHours';
@@ -35,7 +35,7 @@ function openTask(task, boardProjectId) {
   navigate(projectPath(task.projectId));
 }
 
-export function CalendarView({ projectId = null }) {
+export function CalendarView({ projectId = null, allMode = false }) {
   const data = useCalendar((s) => s.data);
   const mode = useCalendar((s) => s.mode);
   const anchor = useCalendar((s) => s.anchor);
@@ -49,8 +49,8 @@ export function CalendarView({ projectId = null }) {
   }, []);
   // edits made on this board (estimates, deadlines) don't come back as live updates to this tab
   useEffect(() => {
-    if (projectId != null) useCalendar.getState().refresh();
-  }, [projectId, boardTasks]);
+    if (projectId != null || allMode) useCalendar.getState().refresh();
+  }, [projectId, allMode, boardTasks]);
 
   const days = useMemo(() => visibleDays(mode, anchor), [mode, anchor]);
   const tasks = useMemo(() => (data ? data.tasks.filter((t) => projectId == null || t.projectId === projectId) : []), [data, projectId]);
@@ -59,7 +59,7 @@ export function CalendarView({ projectId = null }) {
     if (!data) return {};
     return workload(days, { week: data.settings.week, occurrences: data.blocks, tasks: data.tasks.filter((t) => !t.done), booked: data.booked, now: now.getTime() });
   }, [data, days, now]);
-  const open = (t) => openTask(t, projectId);
+  const open = (t) => (allMode ? navigate(allTaskPath(t.id), { state: ALL_TASK_ENTRY_STATE }) : openTask(t, projectId));
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -285,10 +285,18 @@ function TaskList({ tasks, data, showProject, onOpen }) {
             <GripVertical className="mt-0.5 size-3.5 shrink-0 text-faint opacity-0 group-hover/task:opacity-100" />
             <div className="min-w-0 flex-1">
               <button type="button" onClick={() => onOpen(t)} className="block w-full truncate text-left text-[12.5px] text-fg hover:underline">
-                {showProject && <span className="mr-1">{projects.get(t.projectId)?.icon}</span>}
                 {t.title}
               </button>
               <div className="mt-1 flex flex-wrap items-center gap-1">
+                {showProject && (() => {
+                  const p = projects.get(t.projectId);
+                  return p ? (
+                    <span className="inline-flex max-w-full items-center gap-1 rounded bg-hover px-1.5 py-0.5 text-[10px] font-medium text-muted">
+                      {p.icon && <span className="leading-none">{p.icon}</span>}
+                      <span className="max-w-[90px] truncate">{p.name}</span>
+                    </span>
+                  ) : null;
+                })()}
                 {t.priority !== 'none' && <PriorityIcon priority={t.priority} />}
                 <span className={cx('inline-flex h-[18px] items-center rounded px-1.5 font-mono text-[10.5px]', left == null ? 'text-faint' : 'bg-hover text-muted')}>
                   {left == null ? 'no estimate' : `${formatMinutes(left)} left`}

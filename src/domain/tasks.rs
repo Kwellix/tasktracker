@@ -1194,6 +1194,67 @@ pub fn open_page(conn: &Connection, cursor: Option<&str>, limit: Option<&str>) -
     Ok(json!({ "groups": groups, "nextCursor": next }))
 }
 
+/// The active projects with all their columns and non-archived tasks, for the /p/all screen.
+/// Tasks carry `projectId` explicitly because the payload spans projects.
+pub fn all_board(conn: &Connection) -> Result<Value> {
+    let projects = projects::list(conn, false)?;
+    let order: HashMap<i64, usize> = projects
+        .iter()
+        .enumerate()
+        .filter_map(|(i, p)| p["id"].as_i64().map(|id| (id, i)))
+        .collect();
+    let mut cols: Vec<Column> = columns::list(conn, None)?
+        .into_iter()
+        .filter(|c| c.project_id.is_some_and(|pid| order.contains_key(&pid)))
+        .collect();
+    cols.sort_by(|a, b| {
+        let rank = |c: &Column| {
+            order
+                .get(&c.project_id.unwrap_or_default())
+                .copied()
+                .unwrap_or(usize::MAX)
+        };
+        rank(a)
+            .cmp(&rank(b))
+            .then_with(|| a.position.total_cmp(&b.position))
+    });
+    let rows = query_with_project(
+        conn,
+        "SELECT t.*, c.project_id AS project_id FROM tasks t JOIN columns c ON c.id = t.column_id JOIN projects p ON p.id = c.project_id WHERE t.archived = 0 AND p.archived = 0 ORDER BY p.position, p.id, c.position, c.id, t.position, t.id",
+        &[],
+    )?;
+    let tasks: Vec<Value> = rows
+        .into_iter()
+        .map(|(task, pid)| {
+            let mut v = task.to_json();
+            v["projectId"] = json!(pid);
+            v
+        })
+        .collect();
+    Ok(json!({
+        "project": { "id": "all", "name": "All projects", "icon": null, "archived": false },
+        "projects": projects,
+        "columns": cols.iter().map(Column::to_json).collect::<Vec<_>>(),
+        "tasks": tasks,
+        "tags": list_tags(conn)?,
+    }))
+}
+
+/// The task with its own project and columns, for the all-projects detail overlay.
+/// Archived tasks are not shown in any all-projects view, so they report 404.
+pub fn task_context(conn: &Connection, id: i64) -> Result<Value> {
+    let task = get(conn, id)?;
+    if task.archived {
+        return Err(AppError::not_found(format!("Task {id} not found")));
+    }
+    let column = columns::get(conn, task.column_id)?;
+    let project = projects::get(conn, column.project_id.unwrap_or_default())?;
+    let cols = columns::list(conn, Some(project.id))?;
+    Ok(
+        json!({ "task": task.to_json(), "project": project.to_json(), "columns": cols.iter().map(Column::to_json).collect::<Vec<_>>() }),
+    )
+}
+
 /// Everything the Open tasks overlay needs for one task: the task, its project and that project's
 /// columns. Fails with 404 unless the task is currently open (same predicate as the list).
 pub fn open_detail(conn: &Connection, id: i64) -> Result<Value> {
@@ -1203,11 +1264,5 @@ pub fn open_detail(conn: &Connection, id: i64) -> Result<Value> {
     if !open {
         return Err(AppError::not_found(format!("Task {id} not found")));
     }
-    let task = get(conn, id)?;
-    let column = columns::get(conn, task.column_id)?;
-    let project = projects::get(conn, column.project_id.unwrap_or_default())?;
-    let cols = columns::list(conn, Some(project.id))?;
-    Ok(
-        json!({ "task": task.to_json(), "project": project.to_json(), "columns": cols.iter().map(Column::to_json).collect::<Vec<_>>() }),
-    )
+    task_context(conn, id)
 }

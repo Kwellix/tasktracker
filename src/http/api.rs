@@ -23,6 +23,7 @@ pub fn routes() -> Router<AppState> {
     Router::new()
         .route("/api/health", get(|| async { ok(json!({ "ok": true })) }))
         .route("/api/board", get(board))
+        .route("/api/all/board", get(all_board))
         .route("/api/home", get(home))
         .route("/api/tags", get(list_tags))
         .route("/api/tags/{id}", patch(update_tag).delete(delete_tag))
@@ -36,6 +37,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/projects/{id}/move", post(move_project))
         .route("/api/tasks", get(list_tasks).post(create_task))
         .route("/api/tasks/open", get(open_tasks))
+        .route("/api/tasks/{id}/context", get(task_context))
         .route("/api/tasks/{id}/detail", get(task_detail))
         .route("/api/tasks/{id}/field-visibility", patch(field_visibility))
         .route(
@@ -112,6 +114,10 @@ fn list_json<T>(items: &[T], f: impl Fn(&T) -> Value) -> Value {
 
 async fn board(State(s): State<AppState>) -> ApiResult {
     ok(db(&s, |c| tasks::board(c, None)).await?)
+}
+
+async fn all_board(State(s): State<AppState>) -> ApiResult {
+    ok(db(&s, |c| tasks::all_board(c)).await?)
 }
 
 async fn home(State(s): State<AppState>) -> ApiResult {
@@ -234,7 +240,13 @@ async fn open_tasks(State(s): State<AppState>, Query(q): Q) -> ApiResult {
     .await?)
 }
 
-/// A task with its project and columns, for the Open tasks overlay (404 unless the task is open).
+/// A task with its project and columns for the all-projects detail overlay.
+async fn task_context(State(s): State<AppState>, Path(id): Path<String>) -> ApiResult {
+    let id = id_of(&id, "Task")?;
+    ok(db(&s, move |c| tasks::task_context(c, id)).await?)
+}
+
+/// A task with its project and columns, for the legacy Open tasks overlay (404 unless the task is open).
 async fn task_detail(State(s): State<AppState>, Path(id): Path<String>) -> ApiResult {
     let id = id_of(&id, "Task")?;
     ok(db(&s, move |c| tasks::open_detail(c, id)).await?)

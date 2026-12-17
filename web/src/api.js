@@ -48,15 +48,10 @@ async function request(method, url, body, signal) {
 export const api = {
   home: () => request('GET', '/api/home'),
   board: (projectId) => request('GET', `/api/projects/${projectId}/board`),
-  /** One page of the all-projects List scope (`cursor` comes from the previous page's `nextCursor`). */
-  openTasks: ({ cursor, limit, signal } = {}) => {
-    const q = new URLSearchParams();
-    if (limit) q.set('limit', String(limit));
-    if (cursor) q.set('cursor', cursor);
-    return request('GET', `/api/tasks/open${q.size ? `?${q}` : ''}`, undefined, signal);
-  },
-  /** `{ task, project, columns }` of an open task; rejects with status 404 when it is not open (any more). */
-  taskDetail: (id, signal) => request('GET', `/api/tasks/${id}/detail`, undefined, signal),
+  /** Every active project with its columns, non-archived tasks and tags, for the /p/all screen. */
+  allBoard: () => request('GET', '/api/all/board'),
+  /** `{ task, project, columns }` for the all-projects detail overlay; 404 when archived or missing. */
+  taskContext: (id, signal) => request('GET', `/api/tasks/${id}/context`, undefined, signal),
   setFieldVisibility: (id, field, hidden) => request('PATCH', `/api/tasks/${id}/field-visibility`, { field, hidden }),
   archived: (projectId) => request('GET', `/api/tasks?archived=true&limit=500&project=${projectId}`),
 

@@ -8,7 +8,7 @@ Task Tracker’s backend, reminder delivery, and MCP tooling currently share a N
 - **BREAKING (operator command only):** direct invocations of `node server/index.js` and `node mcp/index.js` move to the Rust commands. Preserve the `npm start`, `npm run dev`, and `npm run mcp` entry points by pointing them to Rust; Node remains a frontend build dependency, not a production backend dependency.
 - Make the PWA installable and usable in standalone mode on Android Chromium and on iOS/iPadOS Safari as well as desktop. Deliver safe updates, an offline shell and opt-in read-only offline viewing of recent task data; retain deadline notifications on supported platforms. Document secure mobile access to the local server without exposing its unauthenticated API publicly.
 - Make all Home header actions reachable without horizontal page overflow at mobile widths, including when Install and unread agent requests are visible.
-- Replace the standalone **Open tasks** list with the project screen's **List** tab: add an **All projects** scope beside project-scoped lists, open it by default from the Home **Open tasks** tile, and keep shared task details at `/tasks/open/:id`. Keep the project List view alongside Board, Timeline and Calendar.
+- Replace the standalone **Open tasks** screen with an **All projects** mode of the project screen at `/p/all`: open it from the Home **Open tasks** tile and the project switcher, keep all four views (Board, List, Timeline, Calendar) and filters, show a project badge on every card/row, hide project-only mutations, and open shared task details at `/p/all?task=:id`. Legacy `/tasks/open` URLs redirect to `/p/all`.
 - Let users hide optional fields from a task’s detail view and restore them individually through **Hidden**. Save visibility per project so the choice applies to every task in that project without changing the field values or behaviors elsewhere.
 
 ## Capabilities
@@ -18,7 +18,7 @@ Task Tracker’s backend, reminder delivery, and MCP tooling currently share a N
 - `backend-runtime`: Rust cutover, SQLite migration and rollback, HTTP/SSE and MCP compatibility, secure deployment defaults.
 - `installable-pwa`: platform-specific installation, versioned offline shell, opt-in offline task views, and push notifications.
 - `mobile-home-header`: responsive, accessible Home navigation without clipped actions.
-- `open-tasks`: dedicated grouped list, shared task details, and navigation/synchronization behavior.
+- `open-tasks`: the `/p/all` all-projects screen (all four views, project badges), shared task details, and navigation/synchronization behavior.
 - `task-field-visibility`: reversible, durable per-project presentation preferences for tasks.
 
 ### Modified Capabilities

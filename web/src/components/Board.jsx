@@ -3,6 +3,7 @@ import { closestCenter, closestCorners, DndContext, DragOverlay, KeyboardSensor,
 import { arrayMove, horizontalListSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { dueInfo } from '../../../shared/due.js';
 import { tasksForColumn, useBoard } from '../store';
+import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate } from '../router';
 import { AddColumn, Column, ColumnOverlay } from './Column';
 import { TaskCardOverlay } from './TaskCard';
 import { RemoveColumnDialog } from './RemoveColumnDialog';
@@ -80,8 +81,10 @@ export function Board() {
   const query = useBoard((s) => s.query);
   const dueFilter = useBoard((s) => s.dueFilter);
   const tagFilter = useBoard((s) => s.tagFilter);
+  const allMode = useBoard((s) => s.projectId === 'all');
   const { moveTask, setDragging, reorderColumn } = useBoard.getState();
   const [activeColumnId, setActiveColumnId] = useState(null);
+  const openTask = (id) => navigate(allTaskPath(id), { state: ALL_TASK_ENTRY_STATE });
 
   const visible = useMemo(() => columns.filter((c) => !c.hidden), [columns]);
   const tasksById = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
@@ -183,16 +186,19 @@ export function Board() {
               isFirst={i === 0}
               isLast={i === visible.length - 1}
               onRemove={() => setRemoving(c)}
+              allMode={allMode}
+              showProject={allMode}
+              onOpenTask={allMode ? openTask : undefined}
             />
           ))}
           </SortableContext>
-          <AddColumn />
+          {!allMode && <AddColumn />}
         </div>
         <DragOverlay dropAnimation={{ duration: 180, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1)' }}>
           {activeColumnId != null && (
             <ColumnOverlay column={columns.find((c) => c.id === activeColumnId)} tasks={tasksForColumn(tasks, activeColumnId)} />
           )}
-          {activeTask && <TaskCardOverlay task={activeTask} isDone={visible.find((c) => c.id === activeTask.columnId)?.isDone} />}
+          {activeTask && <TaskCardOverlay task={activeTask} isDone={visible.find((c) => c.id === activeTask.columnId)?.isDone} showProject={allMode} />}
         </DragOverlay>
       </DndContext>
       <RemoveColumnDialog column={removing} onClose={() => setRemoving(null)} />

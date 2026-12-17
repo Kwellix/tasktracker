@@ -3,7 +3,7 @@ import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, Hou
 import { dueInfo } from '../../../shared/due.js';
 import { useBoard } from '../store';
 import { THEMES } from '../themes';
-import { navigate, OPEN_TASKS_PATH, projectPath, useOpenTasksRoute } from '../router';
+import { ALL_PROJECTS_PATH, navigate, projectPath, useAllProjectsRoute } from '../router';
 import { InstallButton, RemindersButton } from './Reminders';
 import { ChatButton } from './Chat';
 import { AgentInboxButton } from './AgentInbox';
@@ -19,7 +19,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
   const projects = useBoard((s) => s.projects);
   const tagFilter = useBoard((s) => s.tagFilter);
   const view = useBoard((s) => s.view);
-  const allProjects = useOpenTasksRoute() != null;
+  const allProjects = useAllProjectsRoute();
   const [manageTags, setManageTags] = useState(false);
 
   // tags used on this board, most used first
@@ -80,22 +80,19 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
         <div className="inline-flex h-8 max-w-full items-center overflow-x-auto rounded-lg border border-line bg-card/70 p-0.5 text-[12px]" role="radiogroup" aria-label="View">
-          {(allProjects
-            ? [['list', 'List', List]]
-            : [
-                ['board', 'Board', SquareKanban],
-                ['list', 'List', List],
-                ['timeline', 'Timeline', GanttChart],
-                ['calendar', 'Calendar', CalendarDays],
-              ]
-          ).map(([key, label, Icon]) => (
+          {[
+            ['board', 'Board', SquareKanban],
+            ['list', 'List', List],
+            ['timeline', 'Timeline', GanttChart],
+            ['calendar', 'Calendar', CalendarDays],
+          ].map(([key, label, Icon]) => (
             <button
               key={key}
               type="button"
               role="radio"
-              aria-checked={allProjects ? key === 'list' : view === key}
-              onClick={() => !allProjects && useBoard.getState().setView(key)}
-              className={cx('inline-flex h-full shrink-0 items-center gap-1.5 rounded-md px-2.5 transition-colors', (allProjects ? key === 'list' : view === key) ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
+              aria-checked={view === key}
+              onClick={() => useBoard.getState().setView(key)}
+              className={cx('inline-flex h-full shrink-0 items-center gap-1.5 rounded-md px-2.5 transition-colors', view === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg')}
             >
               <Icon className="size-3.5" /> {label}
             </button>
@@ -103,7 +100,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         </div>
 
         {/* the calendar has its own list to filter; the board's filters don't apply to it */}
-        {!allProjects && view !== 'calendar' && (
+        {view !== 'calendar' && (
           <>
             {/* icon-only until used: click or press / to expand; searches every field of every task */}
             <label
@@ -194,7 +191,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 function ProjectSwitcher() {
   const project = useBoard((s) => s.project);
   const projects = useBoard((s) => s.projects);
-  const allProjects = useOpenTasksRoute() != null;
+  const allProjects = useAllProjectsRoute();
   const [open, setOpen] = useState(false);
   const active = useMemo(() => projects.filter((p) => !p.archived), [projects]);
   return (
@@ -226,7 +223,7 @@ function ProjectSwitcher() {
         </button>
         <button
           type="button"
-          onClick={() => (setOpen(false), navigate(OPEN_TASKS_PATH))}
+          onClick={() => (setOpen(false), navigate(ALL_PROJECTS_PATH))}
           className={cx('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] hover:bg-hover', allProjects ? 'font-medium text-fg' : 'text-muted hover:text-fg')}
         >
           <LayoutGrid className="size-4" /> All projects

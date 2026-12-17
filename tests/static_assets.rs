@@ -65,6 +65,8 @@ async fn application_routes_get_the_shell_revalidated() {
     for path in [
         "/",
         "/p/3?task=2",
+        "/p/all",
+        "/p/all?task=2",
         "/calendar",
         "/tasks/open",
         "/tasks/open/12",

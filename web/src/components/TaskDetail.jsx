@@ -1,5 +1,5 @@
 // The task details panel, shared by every entry point. It knows nothing about stores or routes: the board and the
-// Open tasks list each adapt their data and mutations to the `caps` interface below.
+// all-projects screen each adapt their data and mutations to the `caps` interface below.
 //
 // caps (all return promises; failures reject after the adapter has shown its own error):
 //   updateTask(patch), moveToColumn(columnId), startTimer(), stopTimer(),
@@ -599,8 +599,8 @@ export function TaskDetailSheet({ open, onClose, view, caps, projects = [], read
   } else if (view?.kind === 'loading') body = <Skeleton />;
   else if (view?.kind === 'unavailable')
     body = (
-      <Notice title="This task is no longer open" action={<Button onClick={view.onBack}>{view.backLabel || 'Back to the list'}</Button>}>
-        It may have been completed, archived or deleted, or it was moved somewhere it can’t be shown here.
+      <Notice title="This task is no longer available" action={<Button onClick={view.onBack}>{view.backLabel || 'Back to the list'}</Button>}>
+        It may have been archived or deleted, or it was moved somewhere it can’t be shown here.
       </Notice>
     );
   else if (view?.kind === 'error')

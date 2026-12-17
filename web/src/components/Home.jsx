@@ -30,7 +30,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useBoard } from '../store';
-import { CALENDAR_PATH, navigate, OPEN_TASKS_PATH, projectPath } from '../router';
+import { ALL_PROJECTS_PATH, CALENDAR_PATH, navigate, projectPath } from '../router';
 import { COLUMN_COLORS } from '../themes';
 import { DueChip } from './Due';
 import { Logo, ThemeGrid, ThemePicker } from './TopBar';
@@ -251,7 +251,7 @@ export default function Home() {
 
         {/* stat tiles */}
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatTile icon={CircleDot} label="Open tasks" value={totals.open} href={OPEN_TASKS_PATH} />
+          <StatTile icon={CircleDot} label="Open tasks" value={totals.open} href={ALL_PROJECTS_PATH} />
           <StatTile icon={CalendarClock} label="Due today" value={totals.dueToday} tone={totals.dueToday ? 'warn' : null} />
           <StatTile icon={AlertTriangle} label="Overdue" value={totals.overdue} tone={totals.overdue ? 'danger' : null} />
           <StatTile icon={CheckCircle2} label="Done this week" value={totals.completed} tone={totals.completed ? 'ok' : null} />

@@ -13,14 +13,15 @@ import { TagChip, useTagColor } from './Tags';
 import { formatHours, formatMoney, costOf } from '../../../shared/estimate.js';
 import { ColorDot, cx, IconButton, Kbd, Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from './ui';
 
-export function Column({ column, taskIds, tasksById, totalCount, filtered, isFirst, isLast, onRemove }) {
+export function Column({ column, taskIds, tasksById, totalCount, filtered, isFirst, isLast, onRemove, allMode = false, showProject = false, onOpenTask }) {
   const { setNodeRef, isOver } = useDroppable({ id: `col-${column.id}`, data: { type: 'column' } });
   const [renaming, setRenaming] = useState(false);
   const quickAddOpen = useBoard((s) => s.quickAddColumn === column.id);
   const setQuickAdd = useBoard((s) => s.setQuickAdd);
   const dragging = useBoard((s) => s.dragging);
   const empty = taskIds.length === 0;
-  const sortable = useSortable({ id: `colsort-${column.id}`, data: { type: 'column-sort', columnId: column.id }, disabled: renaming });
+  const sortable = useSortable({ id: `colsort-${column.id}`, data: { type: 'column-sort', columnId: column.id }, disabled: renaming || allMode });
+  const sortableProps = allMode ? {} : { ...sortable.attributes, ...sortable.listeners };
 
   return (
     <section
@@ -32,21 +33,23 @@ export function Column({ column, taskIds, tasksById, totalCount, filtered, isFir
         sortable.isDragging && 'opacity-40'
       )}
     >
-      {/* the header is the drag handle for reordering columns */}
+      {/* the header is the drag handle for reordering columns (single-project boards only) */}
       <header
-        {...sortable.attributes}
-        {...sortable.listeners}
-        aria-roledescription="sortable column"
-        aria-label={`${column.name} column, drag to reorder`}
-        title="Drag to reorder · double-click name to rename"
-        className="relative flex cursor-grab items-center gap-2 rounded-t-[calc(var(--radius)+6px)] px-3 pb-2 pt-3 outline-none focus-visible:ring-2 focus-visible:ring-accent active:cursor-grabbing"
+        {...sortableProps}
+        aria-roledescription={allMode ? undefined : 'sortable column'}
+        aria-label={allMode ? `${column.name} column` : `${column.name} column, drag to reorder`}
+        title={allMode ? undefined : 'Drag to reorder · double-click name to rename'}
+        className={cx(
+          'relative flex items-center gap-2 rounded-t-[calc(var(--radius)+6px)] px-3 pb-2 pt-3 outline-none focus-visible:ring-2 focus-visible:ring-accent',
+          !allMode && 'cursor-grab active:cursor-grabbing'
+        )}
       >
-        <GripVertical aria-hidden className="absolute left-0 top-[15px] size-3.5 text-faint opacity-0 transition-opacity group-hover/col:opacity-70" />
+        {!allMode && <GripVertical aria-hidden className="absolute left-0 top-[15px] size-3.5 text-faint opacity-0 transition-opacity group-hover/col:opacity-70" />}
         <ColorDot color={column.color} />
-        {renaming ? (
+        {renaming && !allMode ? (
           <RenameInput column={column} onDone={() => setRenaming(false)} />
         ) : (
-          <h2 onDoubleClick={() => setRenaming(true)} className="font-display min-w-0 truncate text-[15px] text-fg">
+          <h2 onDoubleClick={allMode ? undefined : () => setRenaming(true)} className="font-display min-w-0 truncate text-[15px] text-fg">
             {column.name}
           </h2>
         )}
@@ -57,9 +60,11 @@ export function Column({ column, taskIds, tasksById, totalCount, filtered, isFir
           <IconButton size="sm" label="Add task" onClick={() => setQuickAdd(column.id)}>
             <Plus className="size-4" />
           </IconButton>
-          <div className="opacity-0 transition-opacity focus-within:opacity-100 group-hover/col:opacity-100 has-[[data-state=open]]:opacity-100">
-            <ColumnMenu column={column} isFirst={isFirst} isLast={isLast} onRename={() => setRenaming(true)} onRemove={onRemove} />
-          </div>
+          {!allMode && (
+            <div className="opacity-0 transition-opacity focus-within:opacity-100 group-hover/col:opacity-100 has-[[data-state=open]]:opacity-100">
+              <ColumnMenu column={column} isFirst={isFirst} isLast={isLast} onRename={() => setRenaming(true)} onRemove={onRemove} />
+            </div>
+          )}
         </div>
       </header>
 
@@ -72,7 +77,7 @@ export function Column({ column, taskIds, tasksById, totalCount, filtered, isFir
       <div ref={setNodeRef} className={cx('flex min-h-6 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2 transition-colors', isOver && !empty && 'rounded-lg bg-accent-soft/40')}>
         <SortableContext id={`col-${column.id}`} items={taskIds} strategy={verticalListSortingStrategy}>
           {taskIds.map((id) => (
-            <TaskCard key={id} task={tasksById.get(id)} isDone={column.isDone} />
+            <TaskCard key={id} task={tasksById.get(id)} isDone={column.isDone} onOpen={onOpenTask} showProject={showProject} />
           ))}
         </SortableContext>
         {/* empty columns: a quiet, text-free drop slot that wakes up while dragging */}

@@ -20,15 +20,11 @@ export function snapshotKey(method, url) {
   }
   const p = u.pathname;
   if (p === '/api/home' && !u.search) return 'home';
+  if (p === '/api/all/board' && !u.search) return 'all-board';
   let m = /^\/api\/projects\/(\d+)\/board$/.exec(p);
   if (m && !u.search) return `board:${m[1]}`;
-  m = /^\/api\/tasks\/(\d+)\/detail$/.exec(p);
+  m = /^\/api\/tasks\/(\d+)\/(?:context|detail)$/.exec(p);
   if (m && !u.search) return `task:${m[1]}`;
-  if (p === '/api/tasks/open') {
-    // pages are separate snapshots; the query is part of the identity but normalised
-    const q = [...u.searchParams].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-    return `open-tasks:${new URLSearchParams(q).toString()}`;
-  }
   return null;
 }
 
