@@ -1,34 +1,72 @@
-// Minimal client-side routing: "/" is the home page, "/p/:id" a project board, "/calendar" the calendar.
+// Minimal client-side routing: "/" is the home page, "/p/:id" a project board, "/calendar" the calendar,
+// "/tasks/open" the cross-project list and "/tasks/open/:id" its detail overlay.
 import { useSyncExternalStore } from 'react';
+import { CALENDAR_PATH, isListEntry, LIST_ENTRY_STATE, OPEN_TASKS_PATH, openTaskPath, parsePath, projectPath } from './routes';
+
+export { CALENDAR_PATH, LIST_ENTRY_STATE, OPEN_TASKS_PATH, openTaskPath, projectPath };
 
 const listeners = new Set();
+let snapshot = null;
+
+/** One immutable { pathname, search, query, state } object per distinct location, so it is a stable store snapshot. */
+function readSnapshot() {
+  const { pathname, search } = location;
+  const state = history.state ?? null;
+  const key = `${pathname}${search}\n${state ? JSON.stringify(state) : ''}`;
+  if (!snapshot || snapshot.key !== key) snapshot = { key, pathname, search, query: new URLSearchParams(search), state };
+  return snapshot;
+}
+
+const notify = () => listeners.forEach((fn) => fn());
 
 function subscribe(fn) {
   listeners.add(fn);
-  window.addEventListener('popstate', fn);
+  if (listeners.size === 1) window.addEventListener('popstate', notify);
   return () => {
     listeners.delete(fn);
-    window.removeEventListener('popstate', fn);
+    if (!listeners.size) window.removeEventListener('popstate', notify);
   };
 }
 
-export function navigate(path) {
-  if (location.pathname === path) return;
-  history.pushState(null, '', path);
-  listeners.forEach((fn) => fn());
+export const getRoute = readSnapshot;
+
+/**
+ * Go to `path` (may carry a query). `replace` swaps the current history entry instead of adding one;
+ * `state` is stored on the entry. Navigating to the URL already shown is a no-op.
+ */
+export function navigate(path, { replace = false, state = null } = {}) {
+  const target = new URL(path, location.href);
+  if (target.pathname === location.pathname && target.search === location.search && !replace) return;
+  history[replace ? 'replaceState' : 'pushState'](state, '', `${target.pathname}${target.search}`);
+  notify();
 }
 
-export const projectPath = (id) => `/p/${id}`;
-export const CALENDAR_PATH = '/calendar';
+/** Close an entry that was pushed from the list by going back; any other entry is replaced so Back never leaves the app. */
+export function closeOpenTaskDetail() {
+  if (isListEntry(history.state)) history.back();
+  else navigate(OPEN_TASKS_PATH, { replace: true });
+}
+
+/** The current { pathname, search, query, state } snapshot, re-rendering on push/replace/popstate. */
+export function useRoute() {
+  return useSyncExternalStore(subscribe, readSnapshot);
+}
 
 /** @returns {number|null} the project id in the URL, or null on the home page */
 export function useProjectRoute() {
-  const path = useSyncExternalStore(subscribe, () => location.pathname);
-  const m = /^\/p\/(\d+)/.exec(path);
-  return m ? Number(m[1]) : null;
+  const { pathname } = useRoute();
+  const r = parsePath(pathname);
+  return r.name === 'project' ? r.projectId : null;
 }
 
 /** @returns {boolean} whether the full-page calendar is open */
 export function useCalendarRoute() {
-  return useSyncExternalStore(subscribe, () => location.pathname === CALENDAR_PATH);
+  return parsePath(useRoute().pathname).name === 'calendar';
+}
+
+/** @returns {{taskId:number|null, invalid:boolean, fromList:boolean}|null} null unless the Open tasks list is on screen */
+export function useOpenTasksRoute() {
+  const { pathname, state } = useRoute();
+  const r = parsePath(pathname);
+  return r.name === 'open-tasks' ? { taskId: r.taskId, invalid: r.invalid, fromList: isListEntry(state) } : null;
 }

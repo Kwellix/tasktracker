@@ -1,0 +1,3225 @@
+[
+  {
+    "op": "getCalendarSettings",
+    "value": {
+      "week": [
+        [],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        []
+      ],
+      "sessionMinutes": 120
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "value": {
+      "week": [
+        [],
+        [
+          [
+            "08:00",
+            "16:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "15:30"
+          ]
+        ],
+        []
+      ],
+      "sessionMinutes": 90
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "Working hours need a list of times for each of the 7 days."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "Working hours need a list of times for each of the 7 days."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "The working hours for Sat should be a list of times."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "Working hours look like 09:00–17:00 (check Mon)."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "On Mon, 17:00–09:00 ends before it starts."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "value": {
+      "week": [
+        [],
+        [
+          [
+            "09:00",
+            "24:00"
+          ]
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "sessionMinutes": 90
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "Mon has too many time ranges (at most 6)."
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "sessionMinutes must be between 30 and 480"
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "error": {
+      "status": 400,
+      "message": "sessionMinutes must be between 30 and 480"
+    }
+  },
+  {
+    "op": "updateCalendarSettings",
+    "value": {
+      "week": [
+        [],
+        [
+          [
+            "09:00",
+            "24:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        []
+      ],
+      "sessionMinutes": 60
+    }
+  },
+  {
+    "op": "getCalendarSettings",
+    "value": {
+      "week": [
+        [],
+        [
+          [
+            "09:00",
+            "24:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        []
+      ],
+      "sessionMinutes": 60
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Welcome to your board 👋",
+      "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+      "note": "Tip: press N anywhere to add a task, / to search.",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": 240,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 1,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": 90,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "low",
+      "startAt": "<date>",
+      "estimateMinutes": 600,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 4,
+      "columnId": 3,
+      "title": "Waiting on someone? Park it here",
+      "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 4096,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 5,
+      "columnId": 1,
+      "title": "Huge",
+      "description": "",
+      "note": "",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": 3000,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 6,
+      "columnId": 1,
+      "title": "Later",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": 45,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 4096,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 1,
+      "kind": "busy",
+      "title": "Standup",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 2,
+      "kind": "off",
+      "title": "Holiday",
+      "note": "",
+      "taskId": null,
+      "allDay": true,
+      "startAt": "<date>",
+      "endAt": "<date>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 3,
+      "kind": "busy",
+      "title": "Trip",
+      "note": "n",
+      "taskId": null,
+      "allDay": true,
+      "startAt": "<date>",
+      "endAt": "<date>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 4,
+      "kind": "task",
+      "title": "",
+      "note": "",
+      "taskId": 1,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 5,
+      "kind": "busy",
+      "title": "Daily DST",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": "daily",
+      "repeatUntil": "<date>",
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 6,
+      "kind": "busy",
+      "title": "Weekly",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": "weekly",
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "value": {
+      "id": 7,
+      "kind": "busy",
+      "title": "Weekdays all-day",
+      "note": "",
+      "taskId": null,
+      "allDay": true,
+      "startAt": "<date>",
+      "endAt": "<date>",
+      "repeat": "weekdays",
+      "repeatUntil": "<date>",
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "The start time is missing"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "The start needs a time of day, like <date>T09:00 (or make it an all-day block)"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "The end time is missing"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "A block has to end after it starts"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "A timed block can be at most 24 hours. Use an all-day block for longer."
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "kind must be one of busy, task, off"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "Task time needs a task to book it for"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "repeat must be one of daily, weekdays, weekly, biweekly, monthly, yearly (or \"\" for none)"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "The repeat can’t end before the first one"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "The block ends before it starts"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "An all-day block can be at most a year long"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "Invalid start date:  (use YYYY-MM-DD)"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "Invalid start date: nope (use YYYY-MM-DD)"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "Invalid start time: garbage (use YYYY-MM-DDTHH:MM)"
+    }
+  },
+  {
+    "op": "createBlock",
+    "error": {
+      "status": 400,
+      "message": "title is too long (max 200)"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 7
+      }
+    ]
+  },
+  {
+    "op": "createBlocks",
+    "error": {
+      "status": 400,
+      "message": "Invalid start time: x (use YYYY-MM-DDTHH:MM)"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 7
+      }
+    ]
+  },
+  {
+    "op": "createBlocks",
+    "error": {
+      "status": 400,
+      "message": "blocks must be a non-empty list"
+    }
+  },
+  {
+    "op": "createBlocks",
+    "error": {
+      "status": 400,
+      "message": "blocks must be a non-empty list"
+    }
+  },
+  {
+    "op": "createBlocks",
+    "error": {
+      "status": 400,
+      "message": "That’s too many blocks at once (at most 200)"
+    }
+  },
+  {
+    "op": "createBlocks",
+    "value": [
+      {
+        "id": 8,
+        "kind": "busy",
+        "title": "p1",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>"
+      },
+      {
+        "id": 9,
+        "kind": "busy",
+        "title": "p2",
+        "note": "",
+        "taskId": null,
+        "allDay": true,
+        "startAt": "<date>",
+        "endAt": "<date>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>"
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "kind": "busy",
+        "title": "Standup",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 2,
+        "kind": "off",
+        "title": "Holiday",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 3,
+        "kind": "busy",
+        "title": "Trip",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 4,
+        "kind": "task",
+        "title": "",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": "daily",
+        "repeat_until": "<date>",
+        "skips": "[]"
+      },
+      {
+        "id": 6,
+        "kind": "busy",
+        "title": "Weekly",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": "weekly",
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 7,
+        "kind": "busy",
+        "title": "Weekdays all-day",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": "weekdays",
+        "repeat_until": "<date>",
+        "skips": "[]"
+      },
+      {
+        "id": 8,
+        "kind": "busy",
+        "title": "p1",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 9,
+        "kind": "busy",
+        "title": "p2",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      }
+    ]
+  },
+  {
+    "op": "getBlock",
+    "value": {
+      "id": 1,
+      "kind": "busy",
+      "title": "Standup",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "getBlock",
+    "error": {
+      "status": 404,
+      "message": "Calendar block 99 not found"
+    }
+  },
+  {
+    "op": "listBlocks",
+    "value": [
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932517800000,
+        "end": 1932521400000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932600600000,
+        "end": 1932604200000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932687000000,
+        "end": 1932690600000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 1,
+        "kind": "busy",
+        "title": "Standup",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932706800000,
+        "end": 1932708600000,
+        "blockId": 1,
+        "day": "<date>",
+        "key": "1:<date>"
+      },
+      {
+        "id": 4,
+        "kind": "task",
+        "title": "",
+        "note": "",
+        "taskId": 1,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932728400000,
+        "end": 1932735600000,
+        "blockId": 4,
+        "day": "<date>",
+        "key": "4:<date>",
+        "task": {
+          "id": 1,
+          "title": "Welcome to your board 👋",
+          "priority": "high",
+          "projectId": 1,
+          "done": false,
+          "archived": false
+        }
+      },
+      {
+        "id": 2,
+        "kind": "off",
+        "title": "Holiday",
+        "note": "",
+        "taskId": null,
+        "allDay": true,
+        "startAt": "<date>",
+        "endAt": "<date>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932757200000,
+        "end": 1932843600000,
+        "blockId": 2,
+        "day": "<date>",
+        "key": "2:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932773400000,
+        "end": 1932777000000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932859800000,
+        "end": 1932863400000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 3,
+        "kind": "busy",
+        "title": "Trip",
+        "note": "n",
+        "taskId": null,
+        "allDay": true,
+        "startAt": "<date>",
+        "endAt": "<date>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932930000000,
+        "end": 1933102800000,
+        "blockId": 3,
+        "day": "<date>",
+        "key": "3:<date>"
+      }
+    ]
+  },
+  {
+    "op": "listBlocks",
+    "value": [
+      {
+        "id": 6,
+        "kind": "busy",
+        "title": "Weekly",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "weekly",
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1950764400000,
+        "end": 1950768000000,
+        "blockId": 6,
+        "day": "<date>",
+        "key": "6:<date>"
+      },
+      {
+        "id": 6,
+        "kind": "busy",
+        "title": "Weekly",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "weekly",
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1951369200000,
+        "end": 1951372800000,
+        "blockId": 6,
+        "day": "<date>",
+        "key": "6:<date>"
+      },
+      {
+        "id": 6,
+        "kind": "busy",
+        "title": "Weekly",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "weekly",
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1951974000000,
+        "end": 1951977600000,
+        "blockId": 6,
+        "day": "<date>",
+        "key": "6:<date>"
+      }
+    ]
+  },
+  {
+    "op": "bookedMinutes",
+    "value": {
+      "1": 60
+    }
+  },
+  {
+    "op": "bookedMinutes",
+    "value": {}
+  },
+  {
+    "op": "calendar",
+    "value": {
+      "settings": {
+        "week": [
+          [],
+          [
+            [
+              "09:00",
+              "24:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          []
+        ],
+        "sessionMinutes": 60
+      },
+      "blocks": [
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Daily DST",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": "daily",
+          "repeatUntil": "<date>",
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932517800000,
+          "end": 1932521400000,
+          "blockId": 5,
+          "day": "<date>",
+          "key": "5:<date>"
+        },
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Daily DST",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": "daily",
+          "repeatUntil": "<date>",
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932600600000,
+          "end": 1932604200000,
+          "blockId": 5,
+          "day": "<date>",
+          "key": "5:<date>"
+        },
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Daily DST",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": "daily",
+          "repeatUntil": "<date>",
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932687000000,
+          "end": 1932690600000,
+          "blockId": 5,
+          "day": "<date>",
+          "key": "5:<date>"
+        },
+        {
+          "id": 1,
+          "kind": "busy",
+          "title": "Standup",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": null,
+          "repeatUntil": null,
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932706800000,
+          "end": 1932708600000,
+          "blockId": 1,
+          "day": "<date>",
+          "key": "1:<date>"
+        },
+        {
+          "id": 4,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "taskId": 1,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": null,
+          "repeatUntil": null,
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932728400000,
+          "end": 1932735600000,
+          "blockId": 4,
+          "day": "<date>",
+          "key": "4:<date>",
+          "task": {
+            "id": 1,
+            "title": "Welcome to your board 👋",
+            "priority": "high",
+            "projectId": 1,
+            "done": false,
+            "archived": false
+          }
+        },
+        {
+          "id": 2,
+          "kind": "off",
+          "title": "Holiday",
+          "note": "",
+          "taskId": null,
+          "allDay": true,
+          "startAt": "<date>",
+          "endAt": "<date>",
+          "repeat": null,
+          "repeatUntil": null,
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932757200000,
+          "end": 1932843600000,
+          "blockId": 2,
+          "day": "<date>",
+          "key": "2:<date>"
+        },
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Daily DST",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": "daily",
+          "repeatUntil": "<date>",
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932773400000,
+          "end": 1932777000000,
+          "blockId": 5,
+          "day": "<date>",
+          "key": "5:<date>"
+        },
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Daily DST",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": "daily",
+          "repeatUntil": "<date>",
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932859800000,
+          "end": 1932863400000,
+          "blockId": 5,
+          "day": "<date>",
+          "key": "5:<date>"
+        },
+        {
+          "id": 3,
+          "kind": "busy",
+          "title": "Trip",
+          "note": "n",
+          "taskId": null,
+          "allDay": true,
+          "startAt": "<date>",
+          "endAt": "<date>",
+          "repeat": null,
+          "repeatUntil": null,
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "start": 1932930000000,
+          "end": 1933102800000,
+          "blockId": 3,
+          "day": "<date>",
+          "key": "3:<date>"
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": 240,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "urgent",
+          "startAt": null,
+          "estimateMinutes": 90,
+          "repeat": null,
+          "dueAt": "<ts>",
+          "dueHasTime": true,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        },
+        {
+          "id": 5,
+          "columnId": 1,
+          "title": "Huge",
+          "description": "",
+          "note": "",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": 3000,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        },
+        {
+          "id": 6,
+          "columnId": 1,
+          "title": "Later",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": 45,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "low",
+          "startAt": "<date>",
+          "estimateMinutes": 600,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null,
+          "projectId": 1,
+          "done": false
+        }
+      ],
+      "projects": [
+        {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      ],
+      "booked": {}
+    }
+  },
+  {
+    "op": "calendar",
+    "error": {
+      "status": 400,
+      "message": "The end of the range is before its start"
+    }
+  },
+  {
+    "op": "calendar",
+    "error": {
+      "status": 400,
+      "message": "Ask for at most 120 days at a time"
+    }
+  },
+  {
+    "op": "calendar",
+    "error": {
+      "status": 400,
+      "message": "Invalid from date: x (use YYYY-MM-DD)"
+    }
+  },
+  {
+    "op": "calendar",
+    "error": {
+      "status": 400,
+      "message": "Invalid from date:  (use YYYY-MM-DD)"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 1,
+      "kind": "busy",
+      "title": "Standup moved",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "error": {
+      "status": 400,
+      "message": "A block has to end after it starts"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "error": {
+      "status": 404,
+      "message": "Calendar block 99 not found"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "error": {
+      "status": 400,
+      "message": "Task time needs a task to book it for"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 10,
+      "kind": "busy",
+      "title": "only this one",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "error": {
+      "status": 404,
+      "message": "“Daily DST” doesn’t happen on <date>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 5,
+      "kind": "busy",
+      "title": "Daily DST",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": "daily",
+      "repeatUntil": "<date>",
+      "skips": [
+        "<date>"
+      ],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 6,
+      "kind": "busy",
+      "title": "Weekly moved",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": "weekly",
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 7,
+      "kind": "busy",
+      "title": "Weekdays all-day",
+      "note": "",
+      "taskId": null,
+      "allDay": true,
+      "startAt": "<date>",
+      "endAt": "<date>",
+      "repeat": "weekdays",
+      "repeatUntil": "<date>",
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 11,
+      "kind": "busy",
+      "title": "one all-day",
+      "note": "",
+      "taskId": null,
+      "allDay": true,
+      "startAt": "<date>",
+      "endAt": "<date>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "updateBlock",
+    "value": {
+      "id": 6,
+      "kind": "busy",
+      "title": "Weekly moved",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null,
+      "skips": [],
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "kind": "busy",
+        "title": "Standup moved",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 2,
+        "kind": "off",
+        "title": "Holiday",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 3,
+        "kind": "busy",
+        "title": "Trip",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 4,
+        "kind": "task",
+        "title": "",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": "daily",
+        "repeat_until": "<date>",
+        "skips": "[\"<date>\"]"
+      },
+      {
+        "id": 6,
+        "kind": "busy",
+        "title": "Weekly moved",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 7,
+        "kind": "busy",
+        "title": "Weekdays all-day",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": "weekdays",
+        "repeat_until": "<date>",
+        "skips": "[\"<date>\"]"
+      },
+      {
+        "id": 8,
+        "kind": "busy",
+        "title": "p1",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 9,
+        "kind": "busy",
+        "title": "p2",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 10,
+        "kind": "busy",
+        "title": "only this one",
+        "all_day": 0,
+        "start_at": "<ts>",
+        "end_at": "<ts>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      },
+      {
+        "id": 11,
+        "kind": "busy",
+        "title": "one all-day",
+        "all_day": 1,
+        "start_at": "<date>",
+        "end_at": "<date>",
+        "repeat": null,
+        "repeat_until": null,
+        "skips": "[]"
+      }
+    ]
+  },
+  {
+    "op": "checkBlock",
+    "value": {
+      "kind": "busy",
+      "title": "x",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null
+    }
+  },
+  {
+    "op": "checkBlock",
+    "error": {
+      "status": 400,
+      "message": "The start time is missing"
+    }
+  },
+  {
+    "op": "checkBlockUpdate",
+    "value": {
+      "kind": "busy",
+      "title": "checked",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null
+    }
+  },
+  {
+    "op": "checkBlockUpdate",
+    "value": {
+      "kind": "busy",
+      "title": "c",
+      "note": "",
+      "taskId": null,
+      "allDay": false,
+      "startAt": "<ts>",
+      "endAt": "<ts>",
+      "repeat": null,
+      "repeatUntil": null
+    }
+  },
+  {
+    "op": "deleteBlock",
+    "value": {
+      "skipped": "<date>",
+      "blockId": 5
+    }
+  },
+  {
+    "op": "deleteBlock",
+    "error": {
+      "status": 404,
+      "message": "“Daily DST” doesn’t happen on <date>"
+    }
+  },
+  {
+    "op": "deleteBlock",
+    "value": {
+      "deleted": 3
+    }
+  },
+  {
+    "op": "deleteBlock",
+    "error": {
+      "status": 404,
+      "message": "Calendar block 3 not found"
+    }
+  },
+  {
+    "op": "deleteBlock",
+    "error": {
+      "status": 404,
+      "message": "Calendar block 99 not found"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 5,
+        "skips": "[\"<date>\",\"<date>\"]"
+      },
+      {
+        "id": 7,
+        "skips": "[\"<date>\"]"
+      }
+    ]
+  },
+  {
+    "op": "listBlocks",
+    "value": [
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [
+          "<date>",
+          "<date>"
+        ],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932516900000,
+        "end": 1932520500000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 10,
+        "kind": "busy",
+        "title": "only this one",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932602400000,
+        "end": 1932606000000,
+        "blockId": 10,
+        "day": "<date>",
+        "key": "10:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [
+          "<date>",
+          "<date>"
+        ],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932686100000,
+        "end": 1932689700000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      },
+      {
+        "id": 1,
+        "kind": "busy",
+        "title": "Standup moved",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932710400000,
+        "end": 1932713100000,
+        "blockId": 1,
+        "day": "<date>",
+        "key": "1:<date>"
+      },
+      {
+        "id": 4,
+        "kind": "task",
+        "title": "",
+        "note": "",
+        "taskId": 1,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932728400000,
+        "end": 1932735600000,
+        "blockId": 4,
+        "day": "<date>",
+        "key": "4:<date>",
+        "task": {
+          "id": 1,
+          "title": "Welcome to your board 👋",
+          "priority": "high",
+          "projectId": 1,
+          "done": false,
+          "archived": false
+        }
+      },
+      {
+        "id": 2,
+        "kind": "off",
+        "title": "Holiday",
+        "note": "",
+        "taskId": null,
+        "allDay": true,
+        "startAt": "<date>",
+        "endAt": "<date>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932757200000,
+        "end": 1932843600000,
+        "blockId": 2,
+        "day": "<date>",
+        "key": "2:<date>"
+      },
+      {
+        "id": 5,
+        "kind": "busy",
+        "title": "Daily DST",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "daily",
+        "repeatUntil": "<date>",
+        "skips": [
+          "<date>",
+          "<date>"
+        ],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "start": 1932858900000,
+        "end": 1932862500000,
+        "blockId": 5,
+        "day": "<date>",
+        "key": "5:<date>"
+      }
+    ]
+  },
+  {
+    "op": "deleteTask",
+    "value": {
+      "deleted": 1
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "task_id": null
+      },
+      {
+        "id": 2,
+        "task_id": null
+      },
+      {
+        "id": 5,
+        "task_id": null
+      },
+      {
+        "id": 6,
+        "task_id": null
+      },
+      {
+        "id": 7,
+        "task_id": null
+      },
+      {
+        "id": 8,
+        "task_id": null
+      },
+      {
+        "id": 9,
+        "task_id": null
+      },
+      {
+        "id": 10,
+        "task_id": null
+      },
+      {
+        "id": 11,
+        "task_id": null
+      }
+    ]
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 5,
+      "bookings": [
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 6,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 45,
+          "title": "Later",
+          "projectId": 1,
+          "priority": "none"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        }
+      ],
+      "unplaced": [
+        {
+          "taskId": 5,
+          "minutes": 2610,
+          "reason": "deadline",
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        }
+      ],
+      "needsEstimate": [
+        {
+          "taskId": 4,
+          "title": "Waiting on someone? Park it here",
+          "projectId": 1,
+          "priority": "none"
+        }
+      ]
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 5,
+      "bookings": [
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        }
+      ],
+      "unplaced": [
+        {
+          "taskId": 5,
+          "minutes": 2610,
+          "reason": "deadline",
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 3,
+          "minutes": 600,
+          "reason": "time",
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 6,
+          "minutes": 45,
+          "reason": "time",
+          "title": "Later",
+          "projectId": 1,
+          "priority": "none"
+        }
+      ],
+      "needsEstimate": [
+        {
+          "taskId": 4,
+          "title": "Waiting on someone? Park it here",
+          "projectId": 1,
+          "priority": "none"
+        }
+      ]
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 1,
+      "bookings": [
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        }
+      ],
+      "unplaced": [],
+      "needsEstimate": []
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 2,
+      "bookings": [
+        {
+          "taskId": 6,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 45,
+          "title": "Later",
+          "projectId": 1,
+          "priority": "none"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 3,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        }
+      ],
+      "unplaced": [],
+      "needsEstimate": []
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "error": {
+      "status": 400,
+      "message": "priority must be one of none, low, medium, high, urgent"
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "error": {
+      "status": 400,
+      "message": "Ask for at most 62 days at a time"
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 5,
+      "bookings": [
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 45,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 2,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Try a theme",
+          "projectId": 1,
+          "priority": "urgent"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 30,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 5,
+          "start": "<ts>",
+          "end": "<ts>",
+          "minutes": 60,
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        }
+      ],
+      "unplaced": [
+        {
+          "taskId": 5,
+          "minutes": 1125,
+          "reason": "time",
+          "title": "Huge",
+          "projectId": 1,
+          "priority": "medium"
+        },
+        {
+          "taskId": 3,
+          "minutes": 600,
+          "reason": "time",
+          "title": "Connect your AI agent",
+          "projectId": 1,
+          "priority": "low"
+        },
+        {
+          "taskId": 6,
+          "minutes": 45,
+          "reason": "time",
+          "title": "Later",
+          "projectId": 1,
+          "priority": "none"
+        }
+      ],
+      "needsEstimate": [
+        {
+          "taskId": 4,
+          "title": "Waiting on someone? Park it here",
+          "projectId": 1,
+          "priority": "none"
+        }
+      ]
+    }
+  },
+  {
+    "op": "suggestSchedule",
+    "value": {
+      "from": "<date>",
+      "to": "<date>",
+      "considered": 0,
+      "bookings": [],
+      "unplaced": [],
+      "needsEstimate": []
+    }
+  },
+  {
+    "op": "timeline",
+    "value": {
+      "projects": [
+        {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue",
+          "description": "",
+          "priority": "none",
+          "hourlyRate": null,
+          "currency": "USD",
+          "position": 1024,
+          "archived": false,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "tags": [],
+          "columns": [
+            {
+              "id": 1,
+              "projectId": 1,
+              "name": "Open",
+              "color": "blue",
+              "position": 1024,
+              "hidden": false,
+              "isDone": false
+            },
+            {
+              "id": 2,
+              "projectId": 1,
+              "name": "In Progress",
+              "color": "amber",
+              "position": 2048,
+              "hidden": false,
+              "isDone": false
+            },
+            {
+              "id": 3,
+              "projectId": 1,
+              "name": "Follow-up",
+              "color": "violet",
+              "position": 3072,
+              "hidden": false,
+              "isDone": false
+            },
+            {
+              "id": 4,
+              "projectId": 1,
+              "name": "Done",
+              "color": "green",
+              "position": 4096,
+              "hidden": false,
+              "isDone": true
+            }
+          ],
+          "undated": 1
+        }
+      ],
+      "tasks": [
+        {
+          "id": 5,
+          "columnId": 1,
+          "title": "Huge",
+          "description": "",
+          "note": "",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": 3000,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "urgent",
+          "startAt": null,
+          "estimateMinutes": 90,
+          "repeat": null,
+          "dueAt": "<ts>",
+          "dueHasTime": true,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "low",
+          "startAt": "<date>",
+          "estimateMinutes": 600,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        }
+      ]
+    }
+  }
+]

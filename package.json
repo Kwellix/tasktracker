@@ -9,19 +9,12 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,web -c blue,magenta \"node --watch server/index.js\" \"vite\"",
+    "dev": "concurrently -k -n api,web -c blue,magenta \"cargo run --locked -- serve\" \"vite\"",
     "build": "vite build",
     "postinstall": "vite build",
-    "start": "node server/index.js",
-    "mcp": "node mcp/index.js",
-    "test": "node --test test/*.test.js"
-  },
-  "dependencies": {
-    "@fastify/static": "^10.1.5",
-    "@modelcontextprotocol/sdk": "^1.32.0",
-    "fastify": "^5.12.5",
-    "web-push": "^3.6.7",
-    "zod": "^4.6.5"
+    "start": "cargo run --locked --release -- serve",
+    "mcp": "cargo run --locked --release -- mcp",
+    "test": "cargo test --locked"
   },
   "devDependencies": {
     "@dnd-kit/core": "^6.3.1",

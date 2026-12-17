@@ -1,19 +1,63 @@
+import { isOfflineView, loadSnapshot, markOnline, saveSnapshot } from './offline';
+
 export const CLIENT_ID = Math.random().toString(36).slice(2);
 
-async function request(method, url, body) {
-  const res = await fetch(url, {
-    method,
-    headers: { 'x-client-id': CLIENT_ID, ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+const OFFLINE_WRITE_ERROR = 'You are offline. Changes are disabled until you reconnect.';
+
+async function request(method, url, body, signal) {
+  const m = String(method).toUpperCase();
+  const isRead = m === 'GET';
+  // Offline is read-only: never queue or silently drop a write.
+  if (!isRead && isOfflineView()) throw Object.assign(new Error(OFFLINE_WRITE_ERROR), { status: 0, offline: true });
+
+  let res;
+  try {
+    res = await fetch(url, {
+      method: m,
+      signal,
+      headers: { 'x-client-id': CLIENT_ID, ...(body !== undefined ? { 'content-type': 'application/json' } : {}) },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch (err) {
+    if (signal?.aborted || err?.name === 'AbortError') throw err;
+    if (isRead) {
+      const hit = await loadSnapshot(m, url, err);
+      if (hit) return hit.data;
+    }
+    throw err;
+  }
   const data = res.status === 204 ? null : await res.json().catch(() => null);
-  if (!res.ok) throw Object.assign(new Error(data?.error || `Request failed (${res.status})`), { status: res.status });
+  if (!res.ok) {
+    const err = Object.assign(new Error(data?.error || `Request failed (${res.status})`), {
+      status: res.status,
+      json: !!res.headers.get('content-type')?.includes('json'),
+    });
+    if (isRead) {
+      const hit = await loadSnapshot(m, url, err);
+      if (hit) return hit.data;
+    }
+    throw err;
+  }
+  if (isRead) {
+    markOnline();
+    saveSnapshot(m, url, data);
+  }
   return data;
 }
 
 export const api = {
   home: () => request('GET', '/api/home'),
   board: (projectId) => request('GET', `/api/projects/${projectId}/board`),
+  /** One page of the cross-project Open tasks list (`cursor` comes from the previous page's `nextCursor`). */
+  openTasks: ({ cursor, limit, signal } = {}) => {
+    const q = new URLSearchParams();
+    if (limit) q.set('limit', String(limit));
+    if (cursor) q.set('cursor', cursor);
+    return request('GET', `/api/tasks/open${q.size ? `?${q}` : ''}`, undefined, signal);
+  },
+  /** `{ task, project, columns }` of an open task; rejects with status 404 when it is not open (any more). */
+  taskDetail: (id, signal) => request('GET', `/api/tasks/${id}/detail`, undefined, signal),
+  setFieldVisibility: (id, field, hidden) => request('PATCH', `/api/tasks/${id}/field-visibility`, { field, hidden }),
   archived: (projectId) => request('GET', `/api/tasks?archived=true&limit=500&project=${projectId}`),
 
   createProject: (body) => request('POST', '/api/projects', body),
@@ -69,6 +113,9 @@ export function subscribe(onChange, onReminder) {
     if (origin !== CLIENT_ID) onChange();
   });
   // after a reconnect we may have missed events
-  es.addEventListener('open', () => onChange());
+  es.addEventListener('open', () => {
+    markOnline();
+    onChange();
+  });
   return () => es.close();
 }

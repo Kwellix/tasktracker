@@ -1,0 +1,912 @@
+[
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "getProject",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "resolveProject",
+  "args": [
+   "my tasks"
+  ]
+ },
+ {
+  "op": "resolveProject",
+  "args": [
+   ""
+  ]
+ },
+ {
+  "op": "resolveProject",
+  "args": [
+   "zzz"
+  ]
+ },
+ {
+  "op": "resolveProject",
+  "args": [
+   "1"
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Alpha",
+    "icon": "🚀",
+    "hourlyRate": "50",
+    "currency": "eur",
+    "tags": [
+     "x",
+     "#Y",
+     "y"
+    ],
+    "description": "d"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "  "
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "B",
+    "priority": "bogus"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "C",
+    "currency": "EURO"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "D",
+    "hourlyRate": -1
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "E",
+    "hourlyRate": 100001
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "F",
+    "icon": ""
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "H",
+    "tags": "abc"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "I",
+    "tags": [
+     "a,b"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "J",
+    "tags": [
+     "ttttttttttttttttttttttttttttttttttttttttt"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "G",
+    "color": "nope",
+    "hourlyRate": 0
+   }
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Beta",
+    "copyColumnsFrom": 1,
+    "priority": "high",
+    "tags": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Gamma",
+    "copyColumnsFrom": 999
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "name": "Alpha2",
+    "color": "rose",
+    "hourlyRate": 0,
+    "tags": [
+     "y",
+     "z"
+    ],
+    "priority": "low",
+    "currency": "gbp",
+    "description": null
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "color": "nope"
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "tags": "x"
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "icon": null
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "priority": "nope"
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "currency": "US"
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "name": ""
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   99,
+   {}
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {}
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "hourlyRate": null
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "hourlyRate": 75.5
+   }
+  ]
+ },
+ {
+  "op": "moveProject",
+  "args": [
+   4,
+   0
+  ]
+ },
+ {
+  "op": "moveProject",
+  "args": [
+   2,
+   99
+  ]
+ },
+ {
+  "op": "moveProject",
+  "args": [
+   2,
+   -5
+  ]
+ },
+ {
+  "op": "moveProject",
+  "args": [
+   99,
+   0
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET archived = 1 WHERE id = 2"
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET due_at = '2000-01-01', due_has_time = 0 WHERE id = 3"
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET estimate_minutes = 30, time_spent = 100 WHERE id = 1"
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET column_id = 4, completed_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = 4"
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": [
+   {
+    "includeArchived": false
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   1,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": [
+   {
+    "includeArchived": false
+   }
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   1,
+   {
+    "archived": false
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   3,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   4,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   1,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   2,
+   {
+    "archived": false
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   3,
+   {
+    "archived": false
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   4,
+   {
+    "archived": false
+   }
+  ]
+ },
+ {
+  "op": "listColumns",
+  "args": []
+ },
+ {
+  "op": "listColumns",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getColumn",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getColumn",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "resolveColumn",
+  "args": [
+   "follow",
+   1
+  ]
+ },
+ {
+  "op": "resolveColumn",
+  "args": [
+   "",
+   1
+  ]
+ },
+ {
+  "op": "resolveColumn",
+  "args": [
+   "nope",
+   1
+  ]
+ },
+ {
+  "op": "resolveColumn",
+  "args": [
+   3,
+   1
+  ]
+ },
+ {
+  "op": "resolveColumn",
+  "args": [
+   "in prog",
+   1
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "projectId": 2,
+    "name": "Review",
+    "color": "bogus",
+    "isDone": true
+   }
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "name": ""
+   }
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "projectId": 99,
+    "name": "x"
+   }
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "name": "Default project col"
+   }
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "name": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "name": "Backlog",
+    "color": "rose",
+    "isDone": false
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "color": "x"
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "name": " "
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   99,
+   {}
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   2,
+   {
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   3,
+   {
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   4,
+   {
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   2,
+   {
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   3,
+   {
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "op": "moveColumn",
+  "args": [
+   1,
+   2
+  ]
+ },
+ {
+  "op": "moveColumn",
+  "args": [
+   1,
+   -3
+  ]
+ },
+ {
+  "op": "moveColumn",
+  "args": [
+   1,
+   99
+  ]
+ },
+ {
+  "op": "moveColumn",
+  "args": [
+   999,
+   0
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   1,
+   {
+    "moveTo": 1
+   }
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   1,
+   {
+    "moveTo": 99
+   }
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   2,
+   {
+    "moveTo": ""
+   }
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   1,
+   {
+    "moveTo": 4
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, column_id, position, completed_at, archived FROM tasks ORDER BY id"
+  ]
+ },
+ {
+  "op": "listColumns",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   5
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   6
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   7
+  ]
+ },
+ {
+  "op": "deleteColumn",
+  "args": [
+   8
+  ]
+ },
+ {
+  "op": "listColumns",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "deleteProject",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "deleteProject",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "deleteProject",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM tasks"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM subtasks"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, project_id FROM columns ORDER BY id"
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "deleteProject",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "deleteProject",
+  "args": [
+   4
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": []
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Tagged",
+    "tags": [
+     "Red",
+     "blue",
+     "Green"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "updateTag",
+  "args": [
+   "red",
+   {
+    "name": "Crimson",
+    "color": "rose"
+   }
+  ]
+ },
+ {
+  "op": "updateTag",
+  "args": [
+   "blue",
+   {
+    "name": "green"
+   }
+  ]
+ },
+ {
+  "op": "updateTag",
+  "args": [
+   "nope",
+   {}
+  ]
+ },
+ {
+  "op": "updateTag",
+  "args": [
+   "Green",
+   {
+    "color": "bad"
+   }
+  ]
+ },
+ {
+  "op": "deleteTag",
+  "args": [
+   "Crimson"
+  ]
+ },
+ {
+  "op": "deleteTag",
+  "args": [
+   "missing"
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "resolveTag",
+  "args": [
+   "blue"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT * FROM project_tags"
+  ]
+ }
+]

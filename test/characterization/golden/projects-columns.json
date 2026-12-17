@@ -1,0 +1,3273 @@
+[
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 4,
+          "done": 0,
+          "open": 4,
+          "overdue": 0,
+          "dueToday": 1,
+          "dueWeek": 3,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 2
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "getProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "resolveProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>"
+    }
+  },
+  {
+    "op": "resolveProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "resolveProject",
+    "error": {
+      "status": 404,
+      "message": "No project matching \"zzz\". Projects: My Tasks"
+    }
+  },
+  {
+    "op": "resolveProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "createProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha",
+      "icon": "🚀",
+      "color": "blue",
+      "description": "d",
+      "priority": "none",
+      "hourlyRate": 50,
+      "currency": "EUR",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "x",
+        "Y"
+      ]
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "name cannot be empty"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "priority must be one of none, low, medium, high, urgent"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "Currency must be a 3-letter code like USD, EUR or INR"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "The hourly rate must be a number between 0 and 100,000"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "The hourly rate must be a number between 0 and 100,000"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "icon cannot be empty"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "name is required"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "name is too long (max 80)"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "tags must be a list of names"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "Tag names can’t contain commas"
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 400,
+      "message": "The tag “tttttttttttttttttttt…” is too long (max 40 characters)"
+    }
+  },
+  {
+    "op": "createProject",
+    "value": {
+      "id": 3,
+      "name": "G",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 3072,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 4,
+          "done": 0,
+          "open": 4,
+          "overdue": 0,
+          "dueToday": 1,
+          "dueWeek": 3,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 2
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "name": "Alpha",
+        "icon": "🚀",
+        "color": "blue",
+        "description": "d",
+        "priority": "none",
+        "hourlyRate": 50,
+        "currency": "EUR",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x",
+          "Y"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 3072,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "createProject",
+    "value": {
+      "id": 4,
+      "name": "Beta",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "high",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 4096,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "x"
+      ]
+    }
+  },
+  {
+    "op": "createProject",
+    "error": {
+      "status": 404,
+      "message": "Project 999 not found"
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": null,
+      "currency": "GBP",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "color must be one of slate, blue, teal, green, amber, orange, rose, violet"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "tags must be a list of names"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "icon is required"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "priority must be one of none, low, medium, high, urgent"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "Currency must be a 3-letter code like USD, EUR or INR"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "name cannot be empty"
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": null,
+      "currency": "GBP",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": null,
+      "currency": "GBP",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": 75.5,
+      "currency": "GBP",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "moveProject",
+    "value": {
+      "id": 4,
+      "name": "Beta",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "high",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "x"
+      ]
+    }
+  },
+  {
+    "op": "moveProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": 75.5,
+      "currency": "GBP",
+      "position": 4096,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "moveProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": 75.5,
+      "currency": "GBP",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "moveProject",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 2,
+        "name": "Alpha2",
+        "icon": "🚀",
+        "color": "rose",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 75.5,
+        "currency": "GBP",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "Y",
+          "z"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 3072,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 4,
+          "done": 0,
+          "open": 4,
+          "overdue": 0,
+          "dueToday": 1,
+          "dueWeek": 3,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 2
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 1,
+        "name": "x",
+        "color": "slate",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 2,
+        "name": "Y",
+        "color": "blue",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 3,
+        "name": "z",
+        "color": "teal",
+        "tasks": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 2,
+        "name": "Alpha2",
+        "icon": "🚀",
+        "color": "rose",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 75.5,
+        "currency": "GBP",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "Y",
+          "z"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 3072,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 3,
+          "done": 1,
+          "open": 2,
+          "overdue": 1,
+          "dueToday": 1,
+          "dueWeek": 2,
+          "completedThisWeek": 1,
+          "estimateLeft": 30,
+          "estimatedOpen": 1,
+          "tracked": 100,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 3072,
+      "archived": true,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 2,
+        "name": "Alpha2",
+        "icon": "🚀",
+        "color": "rose",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 75.5,
+        "currency": "GBP",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "Y",
+          "z"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 2,
+        "name": "Alpha2",
+        "icon": "🚀",
+        "color": "rose",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 75.5,
+        "currency": "GBP",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "Y",
+          "z"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 3072,
+        "archived": true,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 3,
+          "done": 1,
+          "open": 2,
+          "overdue": 1,
+          "dueToday": 1,
+          "dueWeek": 2,
+          "completedThisWeek": 1,
+          "estimateLeft": 30,
+          "estimatedOpen": 1,
+          "tracked": 100,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 1,
+      "name": "My Tasks",
+      "icon": "✅",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 3072,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": 75.5,
+      "currency": "GBP",
+      "position": 1024,
+      "archived": true,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 3,
+      "name": "G",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 4096,
+      "archived": true,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 4,
+      "name": "Beta",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "high",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 2048,
+      "archived": true,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "x"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "error": {
+      "status": 400,
+      "message": "At least one project must stay active"
+    }
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 3072,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 3,
+          "done": 1,
+          "open": 2,
+          "overdue": 1,
+          "dueToday": 1,
+          "dueWeek": 2,
+          "completedThisWeek": 1,
+          "estimateLeft": 30,
+          "estimatedOpen": 1,
+          "tracked": 100,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 1,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 2,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 1
+            },
+            {
+              "id": 3,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 4,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "name": "Alpha2",
+        "icon": "🚀",
+        "color": "rose",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 75.5,
+        "currency": "GBP",
+        "position": 1024,
+        "archived": true,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "Y",
+          "z"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 5,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 6,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 7,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 8,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": true,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": true,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 2,
+      "name": "Alpha2",
+      "icon": "🚀",
+      "color": "rose",
+      "description": "",
+      "priority": "low",
+      "hourlyRate": 75.5,
+      "currency": "GBP",
+      "position": 1024,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "Y",
+        "z"
+      ]
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 3,
+      "name": "G",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 4096,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "updateProject",
+    "value": {
+      "id": 4,
+      "name": "Beta",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "high",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "x"
+      ]
+    }
+  },
+  {
+    "op": "listColumns",
+    "value": [
+      {
+        "id": 1,
+        "projectId": 1,
+        "name": "Open",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      },
+      {
+        "id": 5,
+        "projectId": 2,
+        "name": "Open",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 6,
+        "projectId": 2,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 7,
+        "projectId": 2,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 8,
+        "projectId": 2,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      },
+      {
+        "id": 9,
+        "projectId": 3,
+        "name": "Open",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 10,
+        "projectId": 3,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 11,
+        "projectId": 3,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 12,
+        "projectId": 3,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      },
+      {
+        "id": 13,
+        "projectId": 4,
+        "name": "Open",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 14,
+        "projectId": 4,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 15,
+        "projectId": 4,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 16,
+        "projectId": 4,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      }
+    ]
+  },
+  {
+    "op": "listColumns",
+    "value": [
+      {
+        "id": 1,
+        "projectId": 1,
+        "name": "Open",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      }
+    ]
+  },
+  {
+    "op": "getColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Open",
+      "color": "blue",
+      "position": 1024,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "getColumn",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "resolveColumn",
+    "value": {
+      "id": 3,
+      "projectId": 1,
+      "name": "Follow-up",
+      "color": "violet",
+      "position": 3072,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "resolveColumn",
+    "value": null
+  },
+  {
+    "op": "resolveColumn",
+    "error": {
+      "status": 404,
+      "message": "No column matching \"nope\". Columns: Open, In Progress, Follow-up, Done"
+    }
+  },
+  {
+    "op": "resolveColumn",
+    "value": {
+      "id": 3,
+      "projectId": 1,
+      "name": "Follow-up",
+      "color": "violet",
+      "position": 3072,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "resolveColumn",
+    "value": {
+      "id": 2,
+      "projectId": 1,
+      "name": "In Progress",
+      "color": "amber",
+      "position": 2048,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "createColumn",
+    "value": {
+      "id": 17,
+      "projectId": 2,
+      "name": "Review",
+      "color": "slate",
+      "position": 5120,
+      "hidden": false,
+      "isDone": true
+    }
+  },
+  {
+    "op": "createColumn",
+    "error": {
+      "status": 400,
+      "message": "name cannot be empty"
+    }
+  },
+  {
+    "op": "createColumn",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "createColumn",
+    "value": {
+      "id": 18,
+      "projectId": 2,
+      "name": "Default project col",
+      "color": "slate",
+      "position": 6144,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "createColumn",
+    "error": {
+      "status": 400,
+      "message": "name is too long (max 60)"
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Backlog",
+      "color": "rose",
+      "position": 1024,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "error": {
+      "status": 400,
+      "message": "color must be one of slate, blue, teal, green, amber, orange, rose, violet"
+    }
+  },
+  {
+    "op": "updateColumn",
+    "error": {
+      "status": 400,
+      "message": "name cannot be empty"
+    }
+  },
+  {
+    "op": "updateColumn",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Backlog",
+      "color": "rose",
+      "position": 1024,
+      "hidden": true,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 2,
+      "projectId": 1,
+      "name": "In Progress",
+      "color": "amber",
+      "position": 2048,
+      "hidden": true,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 3,
+      "projectId": 1,
+      "name": "Follow-up",
+      "color": "violet",
+      "position": 3072,
+      "hidden": true,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "error": {
+      "status": 400,
+      "message": "At least one column must stay visible"
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Backlog",
+      "color": "rose",
+      "position": 1024,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 2,
+      "projectId": 1,
+      "name": "In Progress",
+      "color": "amber",
+      "position": 2048,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 3,
+      "projectId": 1,
+      "name": "Follow-up",
+      "color": "violet",
+      "position": 3072,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "moveColumn",
+    "value": [
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 1,
+        "projectId": 1,
+        "name": "Backlog",
+        "color": "rose",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      }
+    ]
+  },
+  {
+    "op": "moveColumn",
+    "value": [
+      {
+        "id": 1,
+        "projectId": 1,
+        "name": "Backlog",
+        "color": "rose",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 3072,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 4096,
+        "hidden": false,
+        "isDone": true
+      }
+    ]
+  },
+  {
+    "op": "moveColumn",
+    "value": [
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 3072,
+        "hidden": false,
+        "isDone": true
+      },
+      {
+        "id": 1,
+        "projectId": 1,
+        "name": "Backlog",
+        "color": "rose",
+        "position": 4096,
+        "hidden": false,
+        "isDone": false
+      }
+    ]
+  },
+  {
+    "op": "moveColumn",
+    "error": {
+      "status": 404,
+      "message": "Column 999 not found"
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "error": {
+      "status": 409,
+      "message": "Column \"Backlog\" has 1 task(s). Choose a column to move them to, or hide the column instead."
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "error": {
+      "status": 400,
+      "message": "Cannot move tasks into the column being deleted"
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "error": {
+      "status": 409,
+      "message": "Column \"In Progress\" has 1 task(s). Choose a column to move them to, or hide the column instead."
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "value": {
+      "deleted": 1,
+      "movedTo": 4
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "column_id": 4,
+        "position": 5120,
+        "completed_at": "<ts>",
+        "archived": 0
+      },
+      {
+        "id": 2,
+        "column_id": 4,
+        "position": 6144,
+        "completed_at": "<ts>",
+        "archived": 1
+      },
+      {
+        "id": 3,
+        "column_id": 2,
+        "position": 3072,
+        "completed_at": null,
+        "archived": 0
+      },
+      {
+        "id": 4,
+        "column_id": 4,
+        "position": 4096,
+        "completed_at": "<ts>",
+        "archived": 0
+      }
+    ]
+  },
+  {
+    "op": "listColumns",
+    "value": [
+      {
+        "id": 2,
+        "projectId": 1,
+        "name": "In Progress",
+        "color": "amber",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 3,
+        "projectId": 1,
+        "name": "Follow-up",
+        "color": "violet",
+        "position": 2048,
+        "hidden": false,
+        "isDone": false
+      },
+      {
+        "id": 4,
+        "projectId": 1,
+        "name": "Done",
+        "color": "green",
+        "position": 3072,
+        "hidden": false,
+        "isDone": true
+      }
+    ]
+  },
+  {
+    "op": "deleteColumn",
+    "value": {
+      "deleted": 5,
+      "movedTo": null
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "value": {
+      "deleted": 6,
+      "movedTo": null
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "value": {
+      "deleted": 7,
+      "movedTo": null
+    }
+  },
+  {
+    "op": "deleteColumn",
+    "value": {
+      "deleted": 8,
+      "movedTo": null
+    }
+  },
+  {
+    "op": "listColumns",
+    "value": [
+      {
+        "id": 17,
+        "projectId": 2,
+        "name": "Review",
+        "color": "slate",
+        "position": 5120,
+        "hidden": false,
+        "isDone": true
+      },
+      {
+        "id": 18,
+        "projectId": 2,
+        "name": "Default project col",
+        "color": "slate",
+        "position": 6144,
+        "hidden": false,
+        "isDone": false
+      }
+    ]
+  },
+  {
+    "op": "deleteProject",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "deleteProject",
+    "value": {
+      "deleted": 2,
+      "tasksDeleted": 0
+    }
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 1,
+        "name": "x",
+        "color": "slate",
+        "tasks": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "op": "deleteProject",
+    "value": {
+      "deleted": 1,
+      "tasksDeleted": 4
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 0
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 0
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 9,
+        "project_id": 3
+      },
+      {
+        "id": 10,
+        "project_id": 3
+      },
+      {
+        "id": 11,
+        "project_id": 3
+      },
+      {
+        "id": 12,
+        "project_id": 3
+      },
+      {
+        "id": 13,
+        "project_id": 4
+      },
+      {
+        "id": 14,
+        "project_id": 4
+      },
+      {
+        "id": 15,
+        "project_id": 4
+      },
+      {
+        "id": 16,
+        "project_id": 4
+      }
+    ]
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 1,
+        "name": "x",
+        "color": "slate",
+        "tasks": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "name": "G",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 4096,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 9,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 10,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 11,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 12,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "deleteProject",
+    "value": {
+      "deleted": 3,
+      "tasksDeleted": 0
+    }
+  },
+  {
+    "op": "deleteProject",
+    "error": {
+      "status": 400,
+      "message": "Cannot delete the only project"
+    }
+  },
+  {
+    "op": "listProjects",
+    "value": [
+      {
+        "id": 4,
+        "name": "Beta",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "high",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "x"
+        ],
+        "stats": {
+          "total": 0,
+          "done": 0,
+          "open": 0,
+          "overdue": 0,
+          "dueToday": 0,
+          "dueWeek": 0,
+          "completedThisWeek": 0,
+          "estimateLeft": 0,
+          "estimatedOpen": 0,
+          "tracked": 0,
+          "lastActivity": "<ts>",
+          "columns": [
+            {
+              "id": 13,
+              "name": "Open",
+              "color": "blue",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 14,
+              "name": "In Progress",
+              "color": "amber",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 15,
+              "name": "Follow-up",
+              "color": "violet",
+              "isDone": false,
+              "hidden": false,
+              "count": 0
+            },
+            {
+              "id": 16,
+              "name": "Done",
+              "color": "green",
+              "isDone": true,
+              "hidden": false,
+              "count": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "op": "createProject",
+    "value": {
+      "id": 5,
+      "name": "Tagged",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 3072,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": [
+        "blue",
+        "Green",
+        "Red"
+      ]
+    }
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 3,
+        "name": "blue",
+        "color": "teal",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 4,
+        "name": "Green",
+        "color": "green",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 2,
+        "name": "Red",
+        "color": "blue",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 1,
+        "name": "x",
+        "color": "slate",
+        "tasks": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "op": "updateTag",
+    "value": {
+      "id": 2,
+      "name": "Crimson",
+      "color": "rose",
+      "tasks": 0,
+      "projects": 1
+    }
+  },
+  {
+    "op": "updateTag",
+    "error": {
+      "status": 409,
+      "message": "There’s already a tag called “green”"
+    }
+  },
+  {
+    "op": "updateTag",
+    "error": {
+      "status": 404,
+      "message": "No tag called “nope”"
+    }
+  },
+  {
+    "op": "updateTag",
+    "error": {
+      "status": 400,
+      "message": "color must be one of slate, blue, teal, green, amber, orange, rose, violet"
+    }
+  },
+  {
+    "op": "deleteTag",
+    "value": {
+      "deleted": 2
+    }
+  },
+  {
+    "op": "deleteTag",
+    "error": {
+      "status": 404,
+      "message": "No tag called “missing”"
+    }
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 3,
+        "name": "blue",
+        "color": "teal",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 4,
+        "name": "Green",
+        "color": "green",
+        "tasks": 0,
+        "projects": 1
+      },
+      {
+        "id": 1,
+        "name": "x",
+        "color": "slate",
+        "tasks": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "op": "resolveTag",
+    "value": {
+      "id": 3,
+      "name": "blue",
+      "color": "teal"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "project_id": 4,
+        "tag_id": 1
+      },
+      {
+        "project_id": 5,
+        "tag_id": 3
+      },
+      {
+        "project_id": 5,
+        "tag_id": 4
+      }
+    ]
+  }
+]

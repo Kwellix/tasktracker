@@ -25,7 +25,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useBoard } from '../store';
-import { CALENDAR_PATH, navigate, projectPath } from '../router';
+import { CALENDAR_PATH, navigate, OPEN_TASKS_PATH, projectPath } from '../router';
 import { COLUMN_COLORS } from '../themes';
 import { DueChip } from './Due';
 import { Logo, ThemePicker } from './TopBar';
@@ -122,10 +122,10 @@ export default function Home() {
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-[1240px] px-6 pb-16 sm:px-10">
         {/* top bar */}
-        <header className="flex items-center gap-3 py-5">
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-2 py-4 sm:py-5">
           <Logo />
-          <span className="font-display text-[20px] text-fg">Task Tracker</span>
-          <div className="ml-auto flex items-center gap-2">
+          <span className="font-display min-w-0 truncate text-[20px] text-fg">Task Tracker</span>
+          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
             <Button variant="ghost" onClick={() => navigate(CALENDAR_PATH)}>
               <CalendarDays className="size-4" /> <span className="hidden sm:inline">Calendar</span>
             </Button>
@@ -167,7 +167,7 @@ export default function Home() {
 
         {/* stat tiles */}
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <StatTile icon={CircleDot} label="Open tasks" value={totals.open} />
+          <StatTile icon={CircleDot} label="Open tasks" value={totals.open} href={OPEN_TASKS_PATH} />
           <StatTile icon={CalendarClock} label="Due today" value={totals.dueToday} tone={totals.dueToday ? 'warn' : null} />
           <StatTile icon={AlertTriangle} label="Overdue" value={totals.overdue} tone={totals.overdue ? 'danger' : null} />
           <StatTile icon={CheckCircle2} label="Done this week" value={totals.completed} tone={totals.completed ? 'ok' : null} />
@@ -331,9 +331,23 @@ const TONE = {
 };
 
 /** A headline number. Text stays in text colours; status colour lives only on the icon chip. */
-function StatTile({ icon: Icon, label, value, tone }) {
+function StatTile({ icon: Icon, label, value, tone, href }) {
+  const Wrapper = href ? 'a' : 'div';
+  const link = href
+    ? {
+        href,
+        onClick: (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          navigate(href);
+        },
+      }
+    : {};
   return (
-    <div className="rounded-2xl border border-line bg-card px-5 py-4 shadow-card">
+    <Wrapper
+      {...link}
+      className={cx('block rounded-2xl border border-line bg-card px-5 py-4 shadow-card', href && 'transition hover:border-line-strong hover:shadow-lift focus-visible:outline-2 focus-visible:outline-accent')}
+    >
       <div className="flex items-center gap-2.5">
         <span className={cx('flex size-7 items-center justify-center rounded-lg', tone ? TONE[tone] : 'bg-hover text-muted')}>
           <Icon className="size-4" />
@@ -341,7 +355,7 @@ function StatTile({ icon: Icon, label, value, tone }) {
         <span className="text-[13px] text-muted">{label}</span>
       </div>
       <div className="font-display mt-3 text-[34px] leading-none tabular-nums text-fg">{value}</div>
-    </div>
+    </Wrapper>
   );
 }
 

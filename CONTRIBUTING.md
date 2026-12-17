@@ -30,35 +30,33 @@ npm run dev
 
 ## 🗺️ Project map
 
-```
-server/db.js        ← all data & business rules: projects, columns, tasks, settings (start here)
-server/index.js     ← REST API, live updates (SSE), serves the UI
-server/reminders.js ← deadline reminder engine + Web Push delivery
-server/chat.js      ← AI chat: board snapshot, streaming proxy, voice (speech-to-text / text-to-speech)
-server/actions.js   ← proposed changes (assistant + agents in "ask first" mode): preview, approve, apply in one transaction
-mcp/index.js        ← MCP server for AI agents: reads directly, writes become approval requests by default, claims
-shared/due.js       ← "Due tomorrow" / "Overdue 2d" labels, shared by UI + MCP
-shared/tags.js      ← tag colours and add/remove helpers, shared by UI, chat + MCP
+src/main.rs         ← `tasktracker serve` (HTTP) and `tasktracker mcp` (stdio) entry points
+src/domain/         ← all data & business rules: projects, columns, tasks, calendar, claims, settings (start here)
+src/db/             ← SQLite connection, migrations, transactions
+src/http/           ← Axum REST routes, static app serving, SSE, assistant/voice, push endpoints
+src/reminders.rs    ← deadline reminder engine + Web Push delivery (VAPID)
+src/assistant.rs    ← AI chat: board snapshot, streaming proxy, voice (speech-to-text / text-to-speech)
+src/mcp.rs, src/mcp/ ← MCP server for AI agents: reads directly, writes become approval requests by default, claims
+shared/due.js       ← "Due tomorrow" / "Overdue 2d" labels, shared by UI
+shared/tags.js      ← tag colours and add/remove helpers
 shared/estimate.js  ← estimate sizes, parsing ("M", "2.5h", "1d") and money formatting
-shared/repeat.js    ← repeating tasks: repeat names and the next one's dates, shared by UI + server
+shared/repeat.js    ← repeating tasks: repeat names and the next one's dates (also mirrored in Rust)
 shared/calendar.js  ← working hours, block repeats, free time, "does the work fit", and the plan suggester
 web/public/
-  sw.js             ← service worker: notifications, installable app shell
+  sw.js             ← service worker: versioned precache, offline shell, push & notification clicks
   manifest.webmanifest, icons/
 web/src/
   store.js          ← Zustand store with optimistic updates
-  router.js         ← "/" home page, "/p/:id" project boards, "/calendar"
-  calendar.js       ← calendar state: range on screen, blocks being edited, a suggested plan
-  pwa.js            ← install prompt, push subscription, notification clicks
-  voice.js          ← mic recording, browser speech fallback, reading answers aloud
-  themes.js         ← theme list for the picker (and which themes are dark)
-  styles.css        ← theme colours (CSS variables) + global styles
-  dates.js          ← date presets & quick-add parser (@fri !high)
-  components/       ← Home, Board, Timeline, Calendar (+ CalendarGrid, BlockEditor, WorkHours), AgentInbox, Chat, Note, …
-test/               ← node:test suite
+  router.js, routes.js ← "/" home, "/p/:id" board, "/calendar", "/tasks/open[/:id]"
+  api.js            ← fetch client, SSE subscription, offline snapshot fallback
+  offline.js        ← opt-in read-only IndexedDB snapshots + offline state
+  pwa.js, pwa/      ← SW registration & updates, install plan, push/reminder policy (pure helpers in pwa/)
+  components/       ← Home, OpenTasks, TaskDetail (+ board TaskSheet adapter), Board, Timeline, Calendar, AgentInbox, Chat, Reminders, …
+tests/              ← cargo integration tests (migrations, domain parity, REST matrix, SSE, MCP, reminders, open tasks)
+test/characterization/ ← recorded legacy fixtures/golden data used by the Rust parity tests
 ```
 
-**Golden rule:** business logic belongs in `server/db.js`, so the web UI and the MCP server always behave the same way. If you add a capability, consider exposing it in **both** the REST API and the MCP server.
+**Golden rule:** business logic belongs in `src/domain/`, so the web UI and the MCP server always behave the same way. If you add a capability, consider exposing it in **both** the REST API and the MCP server. The browser's `shared/*.js` helpers must stay in sync with the Rust rules they mirror (dates, repeats, estimates).
 
 ## 🎨 Adding a theme (a great first PR)
 
@@ -70,8 +68,8 @@ test/               ← node:test suite
 
 ## ✅ Before you open a pull request
 
-- [ ] `npm test` passes, and you've added tests for new data-layer behaviour
-- [ ] `npm run build` succeeds
+- [ ] `npm test` (`cargo test --locked`) passes, and you've added tests for new data-layer behaviour; `cargo fmt --all -- --check` and `cargo clippy --locked --all-targets -- -D warnings` are clean
+- [ ] `npm run build` succeeds (and for service-worker changes, offline launch and an update with an old tab open still work)
 - [ ] You tried your change in the browser, ideally in a light theme **and** a dark one
 - [ ] UI changes include a screenshot or short GIF
 - [ ] The PR is focused on one thing (smaller PRs get merged faster)
@@ -122,9 +120,8 @@ The [roadmap in the README](README.md#-roadmap) has the bigger picture. These ar
 | Planning agent: propose deadline, priority and breakdown changes as a diff you approve | 🟠 Advanced |
 | Semantic search with local embeddings | 🟠 Advanced |
 | Streamable-HTTP transport for the MCP server | 🟠 Advanced |
-| HTTPS on the local network, so phones can install the app | 🟠 Advanced |
-
-**Working on AI features?** Business logic still belongs in `server/db.js`; the chat (`server/chat.js`) and MCP server should call it, never write SQL themselves. Test against a local model (Ollama or LM Studio) so you don't need an API key, and never commit keys or provider URLs.
+-
+**Working on AI features?** Business logic still belongs in `src/domain/`; the chat (`src/assistant.rs`) and MCP server (`src/mcp/`) should call it, never write SQL themselves. Test against a local model (Ollama or LM Studio) so you don't need an API key, and never commit keys or provider URLs.
 
 Want to take one? Comment on (or open) an issue so nobody duplicates work, and feel free to ask questions there.
 

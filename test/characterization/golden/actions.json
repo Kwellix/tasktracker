@@ -1,0 +1,2366 @@
+[
+  {
+    "op": "getAgentSettings",
+    "value": {
+      "approval": "ask"
+    }
+  },
+  {
+    "op": "updateAgentSettings",
+    "value": {
+      "approval": "auto"
+    }
+  },
+  {
+    "op": "updateAgentSettings",
+    "error": {
+      "status": 400,
+      "message": "approval must be \"ask\" or \"auto\""
+    }
+  },
+  {
+    "op": "updateAgentSettings",
+    "value": {
+      "approval": "ask"
+    }
+  },
+  {
+    "op": "getAgentSettings",
+    "value": {
+      "approval": "ask"
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 1,
+        "agent": "Bot",
+        "session": "s1",
+        "note": "working",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "heldBy": {
+        "taskId": 1,
+        "agent": "Bot",
+        "session": "s1",
+        "note": "working",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 1,
+        "agent": "Bot",
+        "session": "s1",
+        "note": "still",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "getClaim",
+    "value": {
+      "taskId": 1,
+      "agent": "Bot",
+      "session": "s1",
+      "note": "still",
+      "claimedAt": "<ts>",
+      "expiresAt": "<ts>"
+    }
+  },
+  {
+    "op": "getClaim",
+    "value": null
+  },
+  {
+    "op": "getTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Welcome to your board 👋",
+      "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+      "note": "Tip: press N anywhere to add a task, / to search.",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": {
+        "taskId": 1,
+        "agent": "Bot",
+        "session": "s1",
+        "note": "still",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "refreshClaim",
+    "value": true
+  },
+  {
+    "op": "refreshClaim",
+    "value": false
+  },
+  {
+    "op": "refreshClaim",
+    "value": false
+  },
+  {
+    "op": "claimTask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "heldBy": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "claimTask",
+    "error": {
+      "status": 400,
+      "message": "#4 is already done."
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "claimTask",
+    "error": {
+      "status": 400,
+      "message": "#3 is archived."
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "getClaim",
+    "value": null
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 3,
+        "agent": "Other",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "task_id": 2,
+        "agent": "An agent",
+        "session": "s2"
+      },
+      {
+        "task_id": 3,
+        "agent": "Other",
+        "session": "s2"
+      }
+    ]
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 1,
+        "agent": "Late",
+        "session": "s9",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "task_id": 1,
+        "agent": "Late",
+        "session": "s9"
+      },
+      {
+        "task_id": 2,
+        "agent": "An agent",
+        "session": "s2"
+      },
+      {
+        "task_id": 3,
+        "agent": "Other",
+        "session": "s2"
+      }
+    ]
+  },
+  {
+    "op": "releaseClaim",
+    "value": {
+      "released": false
+    }
+  },
+  {
+    "op": "releaseClaim",
+    "value": {
+      "released": true
+    }
+  },
+  {
+    "op": "releaseClaim",
+    "value": {
+      "released": true
+    }
+  },
+  {
+    "op": "releaseClaim",
+    "value": {
+      "released": false
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 1,
+        "agent": "A",
+        "session": "x1",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "heldBy": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "claim": {
+        "taskId": 3,
+        "agent": "B",
+        "session": "x2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "releaseSession",
+    "value": 1
+  },
+  {
+    "op": "releaseSession",
+    "value": 0
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "task_id": 2,
+        "session": "s2"
+      },
+      {
+        "task_id": 3,
+        "session": "x2"
+      }
+    ]
+  },
+  {
+    "op": "releaseSession",
+    "value": 1
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": true,
+        "verb": "Create",
+        "summary": "“New thing” in ✅ My Tasks › In Progress · medium priority · ~2h · starts Tue, May 20 · due Jun 1, 2031 · every week · 2 subtasks · #x #y"
+      },
+      {
+        "ok": true,
+        "verb": "Edit",
+        "summary": "#1 Welcome to your board 👋: title → “Renamed”, priority → high, due Jul 1, 2031, estimate → M (4h), repeat every day, tags: add #z"
+      },
+      {
+        "ok": true,
+        "verb": "Edit",
+        "summary": "#2 Try a theme: tags: add #q"
+      },
+      {
+        "ok": true,
+        "verb": "Move",
+        "summary": "#3 Connect your AI agent: In Progress → Done (top)"
+      },
+      {
+        "ok": true,
+        "verb": "Complete",
+        "summary": "#2 Try a theme"
+      },
+      {
+        "ok": true,
+        "verb": "Archive",
+        "summary": "#2 Try a theme (you can restore it from the archive)"
+      },
+      {
+        "ok": true,
+        "verb": "Add subtasks",
+        "summary": "#1 Welcome to your board 👋: “s1”, “s2”"
+      },
+      {
+        "ok": true,
+        "verb": "Add note",
+        "summary": "#1 Welcome to your board 👋: “xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…”"
+      },
+      {
+        "ok": true,
+        "verb": "Create project",
+        "summary": "🚀 Proj (with the four default columns) · high priority · #k"
+      },
+      {
+        "ok": true,
+        "verb": "Edit project",
+        "summary": "✅ My Tasks: rename to “Home”, rate → €120/h, tags: add #a"
+      },
+      {
+        "ok": true,
+        "verb": "Block time",
+        "summary": "“Standup” · Mon, Mar 31, 10:00 AM – 10:30 AM (30m) · every day · until Sat, Apr 5"
+      },
+      {
+        "ok": true,
+        "verb": "Time off",
+        "summary": "“Holiday” · Tue, Apr 1 – Thu, Apr 3"
+      },
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#1 Welcome to your board 👋 · Mon, Mar 31, 4:00 PM – 6:00 PM (2h)"
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": true,
+        "verb": "Create",
+        "summary": "“New thing” in ✅ My Tasks › In Progress · medium priority · ~2h · starts Tue, May 20 · due Jun 1, 2031 · every week · 2 subtasks · #x #y"
+      },
+      {
+        "ok": true,
+        "verb": "Edit",
+        "summary": "#1 Welcome to your board 👋: title → “Renamed”, priority → high, due Jul 1, 2031, estimate → M (4h), repeat every day, tags: add #z"
+      },
+      {
+        "ok": true,
+        "verb": "Edit",
+        "summary": "#2 Try a theme: tags: add #q"
+      },
+      {
+        "ok": true,
+        "verb": "Move",
+        "summary": "#3 Connect your AI agent: In Progress → Done (top)"
+      },
+      {
+        "ok": true,
+        "verb": "Complete",
+        "summary": "#2 Try a theme"
+      },
+      {
+        "ok": true,
+        "verb": "Archive",
+        "summary": "#2 Try a theme (you can restore it from the archive)"
+      },
+      {
+        "ok": true,
+        "verb": "Add subtasks",
+        "summary": "#1 Welcome to your board 👋: “s1”, “s2”"
+      },
+      {
+        "ok": true,
+        "verb": "Add note",
+        "summary": "#1 Welcome to your board 👋: “xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…”"
+      },
+      {
+        "ok": true,
+        "verb": "Create project",
+        "summary": "🚀 Proj (with the four default columns) · high priority · #k"
+      },
+      {
+        "ok": true,
+        "verb": "Edit project",
+        "summary": "✅ My Tasks: rename to “Home”, rate → €120/h, tags: add #a"
+      },
+      {
+        "ok": true,
+        "verb": "Block time",
+        "summary": "“Standup” · Mon, Mar 31, 10:00 AM – 10:30 AM (30m) · every day · until Sat, Apr 5"
+      },
+      {
+        "ok": true,
+        "verb": "Time off",
+        "summary": "“Holiday” · Tue, Apr 1 – Thu, Apr 3"
+      },
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#1 Welcome to your board 👋 · Mon, Mar 31, 4:00 PM – 6:00 PM (2h)"
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "This change couldn’t be read."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "This change couldn’t be read."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "This change couldn’t be read."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "This change couldn’t be read."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“fly” isn’t something the assistant can do."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "It didn’t say which task to change."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "Task #99 doesn’t exist."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#1 Welcome to your board 👋 already looks like that."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#1 Welcome to your board 👋 already looks like that."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“bogus” isn’t a priority. Use low, medium, high or urgent."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“nonsense” isn’t a date this app understands."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“abc” isn’t an estimate. Try M, 2h, 90m or 1d."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“never-ish” isn’t a repeat. Use daily, weekdays, weekly, biweekly, monthly or yearly."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“nope” isn’t a start date this app understands."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The task title should be text."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The task title is missing."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "Tag names can’t contain commas"
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The tags should be names."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The start date can’t be after the deadline."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "It didn’t say which column or project to move to."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "There’s no column called “nope” here. Columns: Open, In Progress, Follow-up, Done."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "There’s no project called “zzz”."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#1 Welcome to your board 👋 is already in Open."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#4 Waiting on someone? Park it here is already done."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "Task #99 doesn’t exist."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#1 Welcome to your board 👋 isn’t archived."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "No subtasks to add to #1 Welcome to your board 👋."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "That’s too many subtasks at once."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "#1 Welcome to your board 👋 has no subtask like “nothing like it”."
+      },
+      {
+        "ok": true,
+        "verb": "Tick",
+        "summary": "“Open this card” on #1 Welcome to your board 👋"
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“Open this card” is already unticked."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“Open this card” already looks like that."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "Subtask 999 doesn’t exist."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "It didn’t say which subtask to change."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“delete_subtask” isn’t something the assistant can do."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "It didn’t say which task to change."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The project name is missing."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The icon should be text."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "There’s no project called “nothing”."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "✅ My Tasks already looks like that."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“EU” isn’t a currency code. Use one like USD, EUR or INR."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The hourly rate must be a number between 0 and 100,000."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "✅ My Tasks already looks like that."
+      },
+      {
+        "ok": true,
+        "verb": "Edit project",
+        "summary": "✅ My Tasks: tags: add #t1"
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "The start time is missing."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“party” isn’t a kind of block. Use busy (meetings), task (task time) or off (time off)."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "A block has to end after it starts."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "Calendar block 99 doesn’t exist."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "It didn’t say which calendar block to change."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“delete_block” isn’t something the assistant can do."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Not planned",
+        "summary": "Left over"
+      },
+      {
+        "ok": false,
+        "verb": "Not planned",
+        "summary": "Part of the plan didn’t fit."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "error": {
+      "status": 400,
+      "message": "There are no changes to review."
+    }
+  },
+  {
+    "op": "preview",
+    "error": {
+      "status": 400,
+      "message": "There are no changes to review."
+    }
+  },
+  {
+    "op": "preview",
+    "error": {
+      "status": 400,
+      "message": "That’s too many changes at once (the limit is 20)."
+    }
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“delete_subtask” isn’t something the assistant can do."
+      },
+      {
+        "ok": false,
+        "verb": "Can’t do",
+        "summary": "“delete_block” isn’t something the assistant can do."
+      }
+    ]
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": true,
+        "verb": "Delete subtask",
+        "summary": "“Open this card” from #1 Welcome to your board 👋"
+      }
+    ]
+  },
+  {
+    "op": "apply",
+    "value": {
+      "applied": [
+        {
+          "verb": "Create",
+          "summary": "“Applied” in ✅ My Tasks › Open · high priority · ~1h 30m · due Jun 1, 2031 · 1 subtask · #t",
+          "taskId": 5
+        },
+        {
+          "verb": "Add note",
+          "summary": "#5 Applied: “hello”",
+          "taskId": 5
+        },
+        {
+          "verb": "Edit",
+          "summary": "#5 Applied: priority → urgent",
+          "taskId": 5
+        }
+      ]
+    }
+  },
+  {
+    "op": "apply",
+    "error": {
+      "status": 400,
+      "message": "Nothing was changed. Task #99 doesn’t exist."
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "title": "Welcome to your board 👋",
+        "column_id": 1,
+        "archived": 0
+      },
+      {
+        "id": 2,
+        "title": "Try a theme",
+        "column_id": 1,
+        "archived": 0
+      },
+      {
+        "id": 3,
+        "title": "Connect your AI agent",
+        "column_id": 2,
+        "archived": 0
+      },
+      {
+        "id": 4,
+        "title": "Waiting on someone? Park it here",
+        "column_id": 4,
+        "archived": 0
+      },
+      {
+        "id": 5,
+        "title": "Applied",
+        "column_id": 1,
+        "archived": 0
+      }
+    ]
+  },
+  {
+    "op": "apply",
+    "error": {
+      "status": 400,
+      "message": "only a note"
+    }
+  },
+  {
+    "op": "apply",
+    "value": {
+      "applied": [
+        {
+          "verb": "Create project",
+          "summary": "📋 Zed (with the four default columns)",
+          "projectId": 2
+        },
+        {
+          "verb": "Edit project",
+          "summary": "📋 Zed: rate → $10/h",
+          "projectId": 2
+        },
+        {
+          "verb": "Block time",
+          "summary": "“Mtg” · Fri, Apr 4, 9:00 AM – 10:00 AM (1h)",
+          "blockId": 1
+        }
+      ]
+    }
+  },
+  {
+    "op": "apply",
+    "value": {
+      "applied": [
+        {
+          "verb": "Edit block",
+          "summary": "“Mtg”: title → “Mtg 2”",
+          "blockId": 1
+        },
+        {
+          "verb": "Remove block",
+          "summary": "“Mtg 2” · Fri, Apr 4, 9:00 AM – 10:00 AM"
+        }
+      ]
+    }
+  },
+  {
+    "op": "apply",
+    "error": {
+      "status": 400,
+      "message": "Nothing was changed. “delete_subtask” isn’t something the assistant can do."
+    }
+  },
+  {
+    "op": "apply",
+    "value": {
+      "applied": [
+        {
+          "verb": "Delete subtask",
+          "summary": "“Open this card” from #1 Welcome to your board 👋"
+        }
+      ]
+    }
+  },
+  {
+    "op": "apply",
+    "error": {
+      "status": 400,
+      "message": "Nothing was changed. #1 Welcome to your board 👋 isn’t archived."
+    }
+  },
+  {
+    "op": "getTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Welcome to your board 👋",
+      "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+      "note": "Tip: press N anywhere to add a task, / to search.",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 1,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": 240,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": 90,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "preview",
+    "value": [
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#3 Connect your AI agent · Fri, Mar 28, 9:00 AM – 10:30 AM (1h 30m)"
+      },
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#5 Applied · Fri, Mar 28, 10:30 AM – 12:00 PM (1h 30m)"
+      },
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#2 Try a theme · Fri, Mar 28, 12:00 PM – 2:00 PM (2h)"
+      },
+      {
+        "ok": true,
+        "verb": "Book time",
+        "summary": "#2 Try a theme · Mon, Mar 31, 9:00 AM – 11:00 AM (2h)"
+      },
+      {
+        "ok": false,
+        "verb": "Not planned",
+        "summary": "No estimate, so not planned: #1 Welcome to your board 👋"
+      }
+    ]
+  },
+  {
+    "op": "review",
+    "value": {
+      "items": [
+        {
+          "ok": true,
+          "verb": "Book time",
+          "summary": "#3 Connect your AI agent · Fri, Mar 28, 9:00 AM – 10:30 AM (1h 30m)"
+        },
+        {
+          "ok": true,
+          "verb": "Book time",
+          "summary": "#5 Applied · Fri, Mar 28, 10:30 AM – 12:00 PM (1h 30m)"
+        },
+        {
+          "ok": true,
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Fri, Mar 28, 12:00 PM – 2:00 PM (2h)"
+        },
+        {
+          "ok": true,
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Mon, Mar 31, 9:00 AM – 11:00 AM (2h)"
+        },
+        {
+          "ok": false,
+          "verb": "Not planned",
+          "summary": "No estimate, so not planned: #1 Welcome to your board 👋"
+        }
+      ],
+      "actions": [
+        {
+          "type": "create_block",
+          "kind": "task",
+          "task": 3,
+          "start": "<ts>",
+          "end": "<ts>"
+        },
+        {
+          "type": "create_block",
+          "kind": "task",
+          "task": 5,
+          "start": "<ts>",
+          "end": "<ts>"
+        },
+        {
+          "type": "create_block",
+          "kind": "task",
+          "task": 2,
+          "start": "<ts>",
+          "end": "<ts>"
+        },
+        {
+          "type": "create_block",
+          "kind": "task",
+          "task": 2,
+          "start": "<ts>",
+          "end": "<ts>"
+        },
+        {
+          "type": "schedule_note",
+          "text": "No estimate, so not planned: #1 Welcome to your board 👋"
+        }
+      ]
+    }
+  },
+  {
+    "op": "review",
+    "value": {
+      "items": [
+        {
+          "ok": false,
+          "verb": "Not planned",
+          "summary": "There’s no project called “nothing”."
+        }
+      ],
+      "actions": [
+        {
+          "type": "schedule_note",
+          "text": "There’s no project called “nothing”."
+        }
+      ]
+    }
+  },
+  {
+    "op": "review",
+    "value": {
+      "items": [
+        {
+          "ok": false,
+          "verb": "Not planned",
+          "summary": "“bogus” isn’t a priority. Use low, medium, high or urgent."
+        }
+      ],
+      "actions": [
+        {
+          "type": "schedule_note",
+          "text": "“bogus” isn’t a priority. Use low, medium, high or urgent."
+        }
+      ]
+    }
+  },
+  {
+    "op": "review",
+    "value": {
+      "items": [
+        {
+          "ok": false,
+          "verb": "Not planned",
+          "summary": "Task #99 doesn’t exist."
+        }
+      ],
+      "actions": [
+        {
+          "type": "schedule_note",
+          "text": "Task #99 doesn’t exist."
+        }
+      ]
+    }
+  },
+  {
+    "op": "apply",
+    "value": {
+      "applied": [
+        {
+          "verb": "Book time",
+          "summary": "#3 Connect your AI agent · Fri, Mar 28, 9:00 AM – 10:30 AM (1h 30m)",
+          "blockId": 1
+        },
+        {
+          "verb": "Book time",
+          "summary": "#5 Applied · Fri, Mar 28, 10:30 AM – 12:00 PM (1h 30m)",
+          "blockId": 2
+        },
+        {
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Fri, Mar 28, 12:00 PM – 2:00 PM (2h)",
+          "blockId": 3
+        },
+        {
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Mon, Mar 31, 9:00 AM – 11:00 AM (2h)",
+          "blockId": 4
+        }
+      ],
+      "notes": [
+        "No estimate, so not planned: #1 Welcome to your board 👋"
+      ]
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "kind": "task",
+        "task_id": 3,
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "kind": "task",
+        "task_id": 5,
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "kind": "task",
+        "task_id": 2,
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      },
+      {
+        "kind": "task",
+        "task_id": 2,
+        "start_at": "<ts>",
+        "end_at": "<ts>"
+      }
+    ]
+  },
+  {
+    "op": "propose",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low"
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”"
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "listProposals",
+    "value": [
+      {
+        "id": 1,
+        "agent": "claude-code",
+        "actions": [
+          {
+            "type": "update_task",
+            "task": 2,
+            "title": "Agent title",
+            "priority": "low"
+          },
+          {
+            "type": "update_task",
+            "task": 99,
+            "title": "x"
+          },
+          {
+            "type": "add_note",
+            "task": 2,
+            "text": "agent note"
+          }
+        ],
+        "items": [
+          {
+            "ok": true,
+            "verb": "Edit",
+            "summary": "#2 Try a theme: title → “Agent title”, priority → low"
+          },
+          {
+            "ok": false,
+            "verb": "Can’t do",
+            "summary": "Task #99 doesn’t exist."
+          },
+          {
+            "ok": true,
+            "verb": "Add note",
+            "summary": "#2 Try a theme: “agent note”"
+          }
+        ],
+        "status": "pending",
+        "result": null,
+        "session": "agent-1",
+        "basis": [
+          {
+            "title": "Try a theme",
+            "priority": "high"
+          },
+          null,
+          null
+        ],
+        "createdAt": "<ts>",
+        "decidedAt": null
+      }
+    ]
+  },
+  {
+    "op": "listProposals",
+    "value": []
+  },
+  {
+    "op": "getProposal",
+    "error": {
+      "status": 404,
+      "message": "Request 99 not found"
+    }
+  },
+  {
+    "op": "annotateProposal",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”",
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "claimTask",
+    "value": {
+      "heldBy": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "annotateProposal",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”",
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 1,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": 240,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": {
+        "taskId": 2,
+        "agent": "An agent",
+        "session": "s2",
+        "note": "",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "annotateProposal",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+          "changed": [
+            "priority"
+          ],
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”",
+          "claimedBy": {
+            "agent": "An agent",
+            "since": "<ts>",
+            "note": ""
+          }
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "title": "Try a theme",
+        "priority": "urgent"
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low"
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”"
+        }
+      ],
+      "status": "applied",
+      "result": {
+        "applied": [
+          {
+            "verb": "Edit",
+            "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+            "taskId": 2
+          },
+          {
+            "verb": "Add note",
+            "summary": "#2 Agent title: “agent note”",
+            "taskId": 2
+          }
+        ]
+      },
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "title": "Agent title",
+        "priority": "low",
+        "note": "agent note"
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "error": {
+      "status": 409,
+      "message": "This request was already applied."
+    }
+  },
+  {
+    "op": "dismiss",
+    "error": {
+      "status": 409,
+      "message": "This request was already applied."
+    }
+  },
+  {
+    "op": "getProposal",
+    "value": {
+      "id": 1,
+      "agent": "claude-code",
+      "actions": [
+        {
+          "type": "update_task",
+          "task": 2,
+          "title": "Agent title",
+          "priority": "low"
+        },
+        {
+          "type": "update_task",
+          "task": 99,
+          "title": "x"
+        },
+        {
+          "type": "add_note",
+          "task": 2,
+          "text": "agent note"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Edit",
+          "summary": "#2 Try a theme: title → “Agent title”, priority → low"
+        },
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Task #99 doesn’t exist."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “agent note”"
+        }
+      ],
+      "status": "applied",
+      "result": {
+        "applied": [
+          {
+            "verb": "Edit",
+            "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+            "taskId": 2
+          },
+          {
+            "verb": "Add note",
+            "summary": "#2 Agent title: “agent note”",
+            "taskId": 2
+          }
+        ]
+      },
+      "session": "agent-1",
+      "basis": [
+        {
+          "title": "Try a theme",
+          "priority": "high"
+        },
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "listProposals",
+    "value": [
+      {
+        "id": 1,
+        "agent": "claude-code",
+        "actions": [
+          {
+            "type": "update_task",
+            "task": 2,
+            "title": "Agent title",
+            "priority": "low"
+          },
+          {
+            "type": "update_task",
+            "task": 99,
+            "title": "x"
+          },
+          {
+            "type": "add_note",
+            "task": 2,
+            "text": "agent note"
+          }
+        ],
+        "items": [
+          {
+            "ok": true,
+            "verb": "Edit",
+            "summary": "#2 Try a theme: title → “Agent title”, priority → low"
+          },
+          {
+            "ok": false,
+            "verb": "Can’t do",
+            "summary": "Task #99 doesn’t exist."
+          },
+          {
+            "ok": true,
+            "verb": "Add note",
+            "summary": "#2 Try a theme: “agent note”"
+          }
+        ],
+        "status": "applied",
+        "result": {
+          "applied": [
+            {
+              "verb": "Edit",
+              "summary": "#2 Try a theme: title → “Agent title”, priority → low",
+              "taskId": 2
+            },
+            {
+              "verb": "Add note",
+              "summary": "#2 Agent title: “agent note”",
+              "taskId": 2
+            }
+          ]
+        },
+        "session": "agent-1",
+        "basis": [
+          {
+            "title": "Try a theme",
+            "priority": "high"
+          },
+          null,
+          null
+        ],
+        "createdAt": "<ts>",
+        "decidedAt": "<ts>"
+      }
+    ]
+  },
+  {
+    "op": "propose",
+    "error": {
+      "status": 400,
+      "message": "Task #99 doesn’t exist."
+    }
+  },
+  {
+    "op": "propose",
+    "error": {
+      "status": 400,
+      "message": "There are no changes to review."
+    }
+  },
+  {
+    "op": "propose",
+    "value": {
+      "id": 2,
+      "agent": "An agent",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "n"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “n”"
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": null,
+      "basis": [
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "approve",
+    "value": {
+      "id": 2,
+      "agent": "An agent",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "n"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “n”"
+        }
+      ],
+      "status": "dismissed",
+      "result": null,
+      "session": null,
+      "basis": [
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "getProposal",
+    "value": {
+      "id": 2,
+      "agent": "An agent",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "n"
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “n”"
+        }
+      ],
+      "status": "dismissed",
+      "result": null,
+      "session": null,
+      "basis": [
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "propose",
+    "value": {
+      "id": 3,
+      "agent": "B",
+      "actions": [
+        {
+          "type": "create_block",
+          "title": "x",
+          "start": "bad",
+          "end": "bad"
+        },
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "ok"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Invalid start time: bad (use YYYY-MM-DDTHH:MM)."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “ok”"
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": null,
+      "basis": [
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "approve",
+    "value": {
+      "id": 3,
+      "agent": "B",
+      "actions": [
+        {
+          "type": "create_block",
+          "title": "x",
+          "start": "bad",
+          "end": "bad"
+        },
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "ok"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Invalid start time: bad (use YYYY-MM-DDTHH:MM)."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “ok”"
+        }
+      ],
+      "status": "applied",
+      "result": {
+        "applied": [
+          {
+            "verb": "Add note",
+            "summary": "#3 Connect your AI agent: “ok”",
+            "taskId": 3
+          }
+        ]
+      },
+      "session": null,
+      "basis": [
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "getProposal",
+    "value": {
+      "id": 3,
+      "agent": "B",
+      "actions": [
+        {
+          "type": "create_block",
+          "title": "x",
+          "start": "bad",
+          "end": "bad"
+        },
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "ok"
+        }
+      ],
+      "items": [
+        {
+          "ok": false,
+          "verb": "Can’t do",
+          "summary": "Invalid start time: bad (use YYYY-MM-DDTHH:MM)."
+        },
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “ok”"
+        }
+      ],
+      "status": "applied",
+      "result": {
+        "applied": [
+          {
+            "verb": "Add note",
+            "summary": "#3 Connect your AI agent: “ok”",
+            "taskId": 3
+          }
+        ]
+      },
+      "session": null,
+      "basis": [
+        null,
+        null
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "propose",
+    "value": {
+      "id": 4,
+      "agent": "C",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "will fail"
+        },
+        {
+          "type": "archive_task",
+          "task": 3
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “will fail”"
+        },
+        {
+          "ok": true,
+          "verb": "Archive",
+          "summary": "#3 Connect your AI agent (you can restore it from the archive)"
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": null,
+      "basis": [
+        null,
+        {
+          "archived": false
+        }
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "archiveTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "ok",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": 90,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": true,
+      "archivedAt": "<ts>",
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "approve",
+    "error": {
+      "status": 400,
+      "message": "Nothing was changed. #3 Connect your AI agent is already archived."
+    }
+  },
+  {
+    "op": "getProposal",
+    "value": {
+      "id": 4,
+      "agent": "C",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "will fail"
+        },
+        {
+          "type": "archive_task",
+          "task": 3
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “will fail”"
+        },
+        {
+          "ok": true,
+          "verb": "Archive",
+          "summary": "#3 Connect your AI agent (you can restore it from the archive)"
+        }
+      ],
+      "status": "pending",
+      "result": null,
+      "session": null,
+      "basis": [
+        null,
+        {
+          "archived": false
+        }
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": null
+    }
+  },
+  {
+    "op": "dismiss",
+    "value": {
+      "id": 4,
+      "agent": "C",
+      "actions": [
+        {
+          "type": "add_note",
+          "task": 3,
+          "text": "will fail"
+        },
+        {
+          "type": "archive_task",
+          "task": 3
+        }
+      ],
+      "items": [
+        {
+          "ok": true,
+          "verb": "Add note",
+          "summary": "#3 Connect your AI agent: “will fail”"
+        },
+        {
+          "ok": true,
+          "verb": "Archive",
+          "summary": "#3 Connect your AI agent (you can restore it from the archive)"
+        }
+      ],
+      "status": "dismissed",
+      "result": null,
+      "session": null,
+      "basis": [
+        null,
+        {
+          "archived": false
+        }
+      ],
+      "createdAt": "<ts>",
+      "decidedAt": "<ts>"
+    }
+  },
+  {
+    "op": "dismiss",
+    "error": {
+      "status": 404,
+      "message": "Request 99 not found"
+    }
+  },
+  {
+    "op": "propose",
+    "error": {
+      "status": 400,
+      "message": "agent is too long (max 80)"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 1,
+        "agent": "claude-code",
+        "status": "applied"
+      },
+      {
+        "id": 2,
+        "agent": "An agent",
+        "status": "dismissed"
+      },
+      {
+        "id": 3,
+        "agent": "B",
+        "status": "applied"
+      },
+      {
+        "id": 4,
+        "agent": "C",
+        "status": "dismissed"
+      }
+    ]
+  }
+]

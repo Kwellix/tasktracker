@@ -89,11 +89,12 @@ I wanted the opposite: a task board that gets **calmer** as AI gets more capable
 ```bash
 git clone https://github.com/Parv17k/tasktracker.git
 cd tasktracker
-npm install      # installs dependencies and builds the UI
-npm start        # → http://localhost:1717
+npm install                 # installs UI dependencies and builds the UI
+cargo build --release --locked
+npm start                   # → http://localhost:1717
 ```
 
-That's it. No database to install and no config files. SQLite is built into Node 22.13+, so there's nothing native to compile either.
+That's it. No database to install and no config files. The backend is Rust (Axum) with SQLite bundled into the binary; Node is needed only to build the React UI. An existing `~/.tasktracker/tasktracker.db` from the Node version is opened and upgraded in place.
 
 ## 🤖 Work with your AI agents (MCP)
 
@@ -102,7 +103,7 @@ Task Tracker ships with a [Model Context Protocol](https://modelcontextprotocol.
 **Claude Code**
 
 ```bash
-claude mcp add tasktracker -- node /absolute/path/to/tasktracker/mcp/index.js
+claude mcp add tasktracker -- /absolute/path/to/tasktracker/target/release/tasktracker mcp
 ```
 
 **Claude Desktop, Cursor, Windsurf and other MCP clients**
@@ -111,8 +112,8 @@ claude mcp add tasktracker -- node /absolute/path/to/tasktracker/mcp/index.js
 {
   "mcpServers": {
     "tasktracker": {
-      "command": "node",
-      "args": ["/absolute/path/to/tasktracker/mcp/index.js"]
+      "command": "/absolute/path/to/tasktracker/target/release/tasktracker",
+      "args": ["mcp"]
     }
   }
 }
@@ -364,7 +365,12 @@ Send invoice to Acme @fri !high #finance ~2h
 
 ### 📲 Install it, and get reminders
 
-Task Tracker is a **Progressive Web App**: click **Install** in the top bar (Chrome, Edge, or Safari's *Add to Dock*) and it gets its own window and Dock/taskbar icon. Turn on reminders from the 🔔 bell:
+Task Tracker is a **Progressive Web App**: on desktop Chrome/Edge or Android Chrome click **Install** in the top bar for its own window and taskbar/launcher icon; on iPhone and iPad open it in Safari and choose **Share → Add to Home Screen** (the Install button explains the steps). Turn on reminders from the 🔔 bell:
+
+Phones can only install an app (and use push or offline data) from a **secure HTTPS address**. The server listens on localhost by default; for a phone, put it behind a private HTTPS endpoint you control — for example a reverse proxy or VPN with a trusted certificate that forwards `/` and keeps SSE streaming unbuffered (`proxy_buffering off` in nginx) — and keep the API itself on loopback or behind the same access control. There are no accounts: do not expose the API to the public internet.
+
+- **Offline data (opt-in, read-only)**: in the 🔔 panel turn on *Offline data* to keep the Home, Open tasks, project boards and task details you open on this device (up to 7 days / 20 MB, stored in IndexedDB). Without a connection they open marked as saved and read-only; edits are disabled until you reconnect, and nothing is queued. Turning the switch off or *Clear* removes them. Chat, settings, calendar, proposals and credentials are never saved offline.
+- **Updates**: a new version is installed in the background while the app stays usable; use **Reload** in the toast when it suits you.
 
 | Reminder | When | Adjustable |
 | --- | --- | --- |
@@ -378,7 +384,7 @@ Task Tracker is a **Progressive Web App**: click **Install** in the top bar (Chr
 - **Calm by design**: each reminder fires once, done tasks never remind you, and a burst (say, after your laptop wakes) arrives as one summary.
 - **Click a notification** to jump straight to that task.
 
-> Reminders while the app is closed need the Task Tracker server running and an internet connection for the browser's push service. Open windows also receive them over the local live-update stream.
+> Reminders while the app is closed need the Task Tracker server running and an internet connection for the browser's push service. Open windows also receive them over the local live-update stream (a reminder is not shown twice). On iPhone/iPad push reminders require the app to be installed from the Home Screen.
 
 ## 🎨 Themes
 
@@ -403,12 +409,12 @@ flowchart LR
         AGENT["🤖 <b>AI Agent</b><br/><small>Claude · Cursor · any MCP client</small>"]
     end
 
-    subgraph node["&nbsp;⚙️ Node.js&nbsp;"]
+    subgraph node["&nbsp;⚙️ Rust binary&nbsp;"]
         direction TB
-        API["⚡ <b>Fastify API</b><br/><small>server/index.js · REST + SSE</small>"]
-        CHAT["✨ <b>Assistant</b><br/><small>chat.js · actions.js · voice</small>"]
-        MCP["🔌 <b>MCP Server</b><br/><small>mcp/index.js · 26 tools</small>"]
-        CORE["🧠 <b>Shared data layer</b><br/><small>server/db.js · rules &amp; validation</small>"]
+        API["⚡ <b>Axum API</b><br/><small>tasktracker serve · REST + SSE + web app</small>"]
+        CHAT["✨ <b>Assistant</b><br/><small>assistant · actions · voice</small>"]
+        MCP["🔌 <b>MCP Server</b><br/><small>tasktracker mcp · 26 tools</small>"]
+        CORE["🧠 <b>Shared domain layer</b><br/><small>src/domain · rules &amp; validation</small>"]
         WATCH["👀 <b>Change watcher</b><br/><small>PRAGMA data_version</small>"]
     end
 
@@ -447,7 +453,7 @@ flowchart LR
     style node fill:transparent,stroke:#94a3b8,stroke-width:1px,stroke-dasharray:6 4,color:#64748b
 ```
 
-- **One data layer** (`server/db.js`) holds every business rule, shared by the API, the assistant and the MCP server, so humans and agents always behave the same way.
+- **One data layer** (`src/domain`) holds every business rule, shared by the API, the assistant and the MCP server, so humans and agents always behave the same way. The HTTP server (`tasktracker serve`) and the MCP server (`tasktracker mcp`) are two modes of the same Rust binary and need no Node runtime.
 - **Grounded chat without tool calling:** the server sends the model a compact, budgeted snapshot of your board, and the model proposes changes as a small structured block that the app validates and shows for approval. It works even with small local models. Your API key never reaches the browser.
 - **Live sync without polling the API:** the server watches SQLite's `PRAGMA data_version` and pushes changes from other processes to browsers over Server-Sent Events.
 - **WAL mode** lets the web app and an agent write at the same time.
@@ -549,9 +555,9 @@ sequenceDiagram
 | Layer | Tech |
 | --- | --- |
 | Frontend | React 19 · Vite · Tailwind CSS v4 · Radix UI · dnd-kit · Zustand · Sonner |
-| Backend | Node.js · Fastify · `node:sqlite` · `web-push` |
-| AI | Any OpenAI-compatible API: `/chat/completions` (streaming), `/audio/transcriptions`, `/audio/speech` · `@modelcontextprotocol/sdk` · Zod |
-| App | Web App Manifest · Service Worker · Push & Notifications · MediaRecorder & Web Speech |
+| Backend | Rust · Axum · Tokio · `rusqlite` (bundled SQLite) · `reqwest` · Web Push (VAPID) |
+| AI | Any OpenAI-compatible API: `/chat/completions` (streaming), `/audio/transcriptions`, `/audio/speech` · MCP over stdio (`tasktracker mcp`) |
+| App | Web App Manifest · versioned Service Worker precache · Push & Notifications · opt-in read-only offline snapshots · MediaRecorder & Web Speech |
 
 <details>
 <summary><b>Configuration</b></summary>
@@ -561,6 +567,16 @@ sequenceDiagram
 | `PORT` | `1717` | Web server port |
 | `HOST` | `127.0.0.1` | Bound to localhost only by default |
 | `TASKTRACKER_DB` | `~/.tasktracker/tasktracker.db` | Shared by the web app and the MCP server |
+| `TASKTRACKER_DIST` | `web/dist` beside the binary/repo | Built UI directory served by `tasktracker serve` |
+
+**Backup and restore** (stop the server and any MCP session first, or use SQLite's backup API):
+```bash
+sqlite3 ~/.tasktracker/tasktracker.db ".backup tasktracker-backup.db"
+# restore: keep a copy of the current file, stop all writers, then
+rm -f ~/.tasktracker/tasktracker.db-wal ~/.tasktracker/tasktracker.db-shm
+cp tasktracker-backup.db ~/.tasktracker/tasktracker.db
+```
+Before upgrading from an older Node backend, back up the database; the Rust server upgrades the schema in place and never downgrades a database written by a newer version.
 
 The AI provider (and optional voice models) is configured in the app (✨ → settings) and stored in the same database.
 
@@ -577,6 +593,9 @@ The AI provider (and optional voice models) is configured in the app (✨ → se
 | `PATCH` / `DELETE` | `/api/projects/:id` | Edit (incl. priority and tags), archive or delete a project |
 | `POST` | `/api/projects/:id/move` | `{ index }` to reorder |
 | `GET` | `/api/timeline` | Active projects with their dated tasks, for the home-page timeline |
+| `GET` | `/api/tasks/open?cursor=&limit=` | Open tasks across projects, grouped by project (`{ groups, nextCursor }`; default 50, max 200 per page) |
+| `GET` | `/api/tasks/:id/detail` | `{ task, project, columns }` for an open task (404 when not open) |
+| `PATCH` | `/api/tasks/:id/field-visibility` | `{ field, hidden }` hides/restores one detail field (`hiddenFields` in task payloads) |
 | `GET` | `/api/tasks?project=&q=&tag=&column=&overdue=&dueWithinDays=&archived=` | Search and filter |
 | `POST` | `/api/tasks` | Create |
 | `PATCH` | `/api/tasks/:id` | Update fields (incl. `startAt`, `dueAt`, `tags`), archive or restore |
@@ -669,10 +688,14 @@ Task Tracker is young and moving fast. Here's where it's heading, and **every it
 ## 🛠️ Development
 
 ```bash
-npm run dev     # API on :1717 + Vite with hot reload on :5173
-npm test        # data layer, reminders, tags, timeline, repeats, chat, actions and voice tests (node:test)
-npm run build   # production build of the UI
+npm run dev              # Rust API on :1717 + Vite with hot reload on :5173
+npm test                 # cargo test: migrations, domain, REST matrix, SSE/watch, reminders, MCP, UI data endpoints
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+npm run build            # production build of the UI (writes web/dist + sw-precache.json)
 ```
+
+The Rust entry point has two subcommands: `tasktracker serve` (HTTP API, SSE, reminders, built UI) and `tasktracker mcp` (stdio MCP server, no web server needed). `cargo run --locked -- serve` and `cargo run --locked --release -- serve` work for development and release builds; `npm start` and `npm run mcp` wrap them.
 
 ## 🤝 Contributing
 

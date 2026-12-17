@@ -1,0 +1,4418 @@
+{
+  "rest": [
+    {
+      "req": "GET /api/health",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "req": "POST /api/health",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "GET /api/board",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue",
+          "description": "",
+          "priority": "none",
+          "hourlyRate": null,
+          "currency": "USD",
+          "position": 1024,
+          "archived": false,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "tags": []
+        },
+        "columns": [
+          {
+            "id": 1,
+            "projectId": 1,
+            "name": "Open",
+            "color": "blue",
+            "position": 1024,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 2,
+            "projectId": 1,
+            "name": "In Progress",
+            "color": "amber",
+            "position": 2048,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 3,
+            "projectId": 1,
+            "name": "Follow-up",
+            "color": "violet",
+            "position": 3072,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 4,
+            "projectId": 1,
+            "name": "Done",
+            "color": "green",
+            "position": 4096,
+            "hidden": false,
+            "isDone": true
+          }
+        ],
+        "tasks": [
+          {
+            "id": 1,
+            "columnId": 1,
+            "title": "Welcome to your board 👋",
+            "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+            "note": "Tip: press N anywhere to add a task, / to search.",
+            "priority": "medium",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 1024,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 1,
+                "taskId": 1,
+                "title": "Open this card",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 2,
+                "taskId": 1,
+                "title": "Tick this subtask",
+                "done": false,
+                "position": 2048
+              },
+              {
+                "id": 3,
+                "taskId": 1,
+                "title": "Drag the card to another column",
+                "done": false,
+                "position": 3072
+              }
+            ],
+            "tags": [],
+            "claim": null
+          },
+          {
+            "id": 2,
+            "columnId": 1,
+            "title": "Try a theme",
+            "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+            "note": "",
+            "priority": "low",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 2048,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null
+          },
+          {
+            "id": 3,
+            "columnId": 2,
+            "title": "Connect your AI agent",
+            "description": "Run the MCP server so your agent can read and update this board. See the README.",
+            "note": "",
+            "priority": "high",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 3072,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 4,
+                "taskId": 3,
+                "title": "Add the MCP server to your agent",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 5,
+                "taskId": 3,
+                "title": "Ask it: \"what is on my board?\"",
+                "done": false,
+                "position": 2048
+              }
+            ],
+            "tags": [],
+            "claim": null
+          },
+          {
+            "id": 4,
+            "columnId": 3,
+            "title": "Waiting on someone? Park it here",
+            "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+            "note": "",
+            "priority": "none",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": null,
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 4096,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null
+          }
+        ],
+        "tags": []
+      }
+    },
+    {
+      "req": "GET /api/home",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "projects": [
+          {
+            "id": 1,
+            "name": "My Tasks",
+            "icon": "✅",
+            "color": "blue",
+            "description": "",
+            "priority": "none",
+            "hourlyRate": null,
+            "currency": "USD",
+            "position": 1024,
+            "archived": false,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "tags": [],
+            "stats": {
+              "total": 4,
+              "done": 0,
+              "open": 4,
+              "overdue": 0,
+              "dueToday": 1,
+              "dueWeek": 3,
+              "completedThisWeek": 0,
+              "estimateLeft": 0,
+              "estimatedOpen": 0,
+              "tracked": 0,
+              "lastActivity": "<ts>",
+              "columns": [
+                {
+                  "id": 1,
+                  "name": "Open",
+                  "color": "blue",
+                  "isDone": false,
+                  "hidden": false,
+                  "count": 2
+                },
+                {
+                  "id": 2,
+                  "name": "In Progress",
+                  "color": "amber",
+                  "isDone": false,
+                  "hidden": false,
+                  "count": 1
+                },
+                {
+                  "id": 3,
+                  "name": "Follow-up",
+                  "color": "violet",
+                  "isDone": false,
+                  "hidden": false,
+                  "count": 1
+                },
+                {
+                  "id": 4,
+                  "name": "Done",
+                  "color": "green",
+                  "isDone": true,
+                  "hidden": false,
+                  "count": 0
+                }
+              ]
+            }
+          }
+        ],
+        "dueSoon": [
+          {
+            "id": 1,
+            "columnId": 1,
+            "title": "Welcome to your board 👋",
+            "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+            "note": "Tip: press N anywhere to add a task, / to search.",
+            "priority": "medium",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 1024,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 1,
+                "taskId": 1,
+                "title": "Open this card",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 2,
+                "taskId": 1,
+                "title": "Tick this subtask",
+                "done": false,
+                "position": 2048
+              },
+              {
+                "id": 3,
+                "taskId": 1,
+                "title": "Drag the card to another column",
+                "done": false,
+                "position": 3072
+              }
+            ],
+            "tags": [],
+            "claim": null,
+            "columnName": "Open",
+            "project": {
+              "id": 1,
+              "name": "My Tasks",
+              "icon": "✅",
+              "color": "blue"
+            }
+          },
+          {
+            "id": 2,
+            "columnId": 1,
+            "title": "Try a theme",
+            "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+            "note": "",
+            "priority": "low",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 2048,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null,
+            "columnName": "Open",
+            "project": {
+              "id": 1,
+              "name": "My Tasks",
+              "icon": "✅",
+              "color": "blue"
+            }
+          },
+          {
+            "id": 3,
+            "columnId": 2,
+            "title": "Connect your AI agent",
+            "description": "Run the MCP server so your agent can read and update this board. See the README.",
+            "note": "",
+            "priority": "high",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 3072,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 4,
+                "taskId": 3,
+                "title": "Add the MCP server to your agent",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 5,
+                "taskId": 3,
+                "title": "Ask it: \"what is on my board?\"",
+                "done": false,
+                "position": 2048
+              }
+            ],
+            "tags": [],
+            "claim": null,
+            "columnName": "In Progress",
+            "project": {
+              "id": 1,
+              "name": "My Tasks",
+              "icon": "✅",
+              "color": "blue"
+            }
+          }
+        ],
+        "tags": []
+      }
+    },
+    {
+      "req": "GET /api/projects",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue",
+          "description": "",
+          "priority": "none",
+          "hourlyRate": null,
+          "currency": "USD",
+          "position": 1024,
+          "archived": false,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "tags": [],
+          "stats": {
+            "total": 4,
+            "done": 0,
+            "open": 4,
+            "overdue": 0,
+            "dueToday": 1,
+            "dueWeek": 3,
+            "completedThisWeek": 0,
+            "estimateLeft": 0,
+            "estimatedOpen": 0,
+            "tracked": 0,
+            "lastActivity": "<ts>",
+            "columns": [
+              {
+                "id": 1,
+                "name": "Open",
+                "color": "blue",
+                "isDone": false,
+                "hidden": false,
+                "count": 2
+              },
+              {
+                "id": 2,
+                "name": "In Progress",
+                "color": "amber",
+                "isDone": false,
+                "hidden": false,
+                "count": 1
+              },
+              {
+                "id": 3,
+                "name": "Follow-up",
+                "color": "violet",
+                "isDone": false,
+                "hidden": false,
+                "count": 1
+              },
+              {
+                "id": 4,
+                "name": "Done",
+                "color": "green",
+                "isDone": true,
+                "hidden": false,
+                "count": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "req": "GET /api/tags",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "GET /api/timeline",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "projects": [
+          {
+            "id": 1,
+            "name": "My Tasks",
+            "icon": "✅",
+            "color": "blue",
+            "description": "",
+            "priority": "none",
+            "hourlyRate": null,
+            "currency": "USD",
+            "position": 1024,
+            "archived": false,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "tags": [],
+            "columns": [
+              {
+                "id": 1,
+                "projectId": 1,
+                "name": "Open",
+                "color": "blue",
+                "position": 1024,
+                "hidden": false,
+                "isDone": false
+              },
+              {
+                "id": 2,
+                "projectId": 1,
+                "name": "In Progress",
+                "color": "amber",
+                "position": 2048,
+                "hidden": false,
+                "isDone": false
+              },
+              {
+                "id": 3,
+                "projectId": 1,
+                "name": "Follow-up",
+                "color": "violet",
+                "position": 3072,
+                "hidden": false,
+                "isDone": false
+              },
+              {
+                "id": 4,
+                "projectId": 1,
+                "name": "Done",
+                "color": "green",
+                "position": 4096,
+                "hidden": false,
+                "isDone": true
+              }
+            ],
+            "undated": 1
+          }
+        ],
+        "tasks": [
+          {
+            "id": 1,
+            "columnId": 1,
+            "title": "Welcome to your board 👋",
+            "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+            "note": "Tip: press N anywhere to add a task, / to search.",
+            "priority": "medium",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 1024,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 1,
+                "taskId": 1,
+                "title": "Open this card",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 2,
+                "taskId": 1,
+                "title": "Tick this subtask",
+                "done": false,
+                "position": 2048
+              },
+              {
+                "id": 3,
+                "taskId": 1,
+                "title": "Drag the card to another column",
+                "done": false,
+                "position": 3072
+              }
+            ],
+            "tags": [],
+            "claim": null
+          },
+          {
+            "id": 2,
+            "columnId": 1,
+            "title": "Try a theme",
+            "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+            "note": "",
+            "priority": "low",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 2048,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null
+          },
+          {
+            "id": 3,
+            "columnId": 2,
+            "title": "Connect your AI agent",
+            "description": "Run the MCP server so your agent can read and update this board. See the README.",
+            "note": "",
+            "priority": "high",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 3072,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 4,
+                "taskId": 3,
+                "title": "Add the MCP server to your agent",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 5,
+                "taskId": 3,
+                "title": "Ask it: \"what is on my board?\"",
+                "done": false,
+                "position": 2048
+              }
+            ],
+            "tags": [],
+            "claim": null
+          }
+        ]
+      }
+    },
+    {
+      "req": "GET /api/columns",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 2,
+          "projectId": 1,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 3,
+          "projectId": 1,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 4,
+          "projectId": 1,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        }
+      ]
+    },
+    {
+      "req": "GET /api/columns?project=1",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 2,
+          "projectId": 1,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 3,
+          "projectId": 1,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 4,
+          "projectId": 1,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        }
+      ]
+    },
+    {
+      "req": "GET /api/columns?project=nothing",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "No project matching \"nothing\". Projects: My Tasks"
+      }
+    },
+    {
+      "req": "GET /api/tasks",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ]
+    },
+    {
+      "req": "GET /api/tasks?archived=all&limit=2",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ]
+    },
+    {
+      "req": "GET /api/tasks?project=my%20tasks&column=done",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "GET /api/tasks?q=theme",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ]
+    },
+    {
+      "req": "GET /api/tasks?overdue=true",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "GET /api/tasks?dueWithinDays=30",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        }
+      ]
+    },
+    {
+      "req": "GET /api/tasks?tag=nothing",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "GET /api/tasks/1",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    },
+    {
+      "req": "GET /api/tasks/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task NaN not found"
+      }
+    },
+    {
+      "req": "GET /api/tasks/99999",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 99999 not found"
+      }
+    },
+    {
+      "req": "GET /api/tasks/1.5",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 1.5 not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 201,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 1,
+        "title": "Char task",
+        "description": "",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "title cannot be empty"
+      }
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "priority must be one of none, low, medium, high, urgent"
+      }
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Column 99 not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 400,
+      "type": "application/json",
+      "statusOnly": true
+    },
+    {
+      "req": "POST /api/tasks",
+      "status": 400,
+      "type": "application/json",
+      "statusOnly": true
+    },
+    {
+      "req": "PATCH /api/tasks/5",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 1,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "PATCH /api/tasks/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task NaN not found"
+      }
+    },
+    {
+      "req": "PATCH /api/tasks/99999",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 99999 not found"
+      }
+    },
+    {
+      "req": "PATCH /api/tasks/5",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "Invalid due date: nonsense (use YYYY-MM-DD or an ISO datetime)"
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/timer/start",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 1,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": "<ts>",
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/timer/start",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 1,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": "<ts>",
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/timer/stop",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 1,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks/abc/timer/start",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task NaN not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/subtasks",
+      "status": 201,
+      "type": "application/json",
+      "body": {
+        "id": 7,
+        "taskId": 5,
+        "title": "extra",
+        "done": false,
+        "position": 2048
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/subtasks",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "title cannot be empty"
+      }
+    },
+    {
+      "req": "POST /api/tasks/99999/subtasks",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 99999 not found"
+      }
+    },
+    {
+      "req": "PATCH /api/subtasks/1",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 1,
+        "taskId": 1,
+        "title": "Open this card",
+        "done": true,
+        "position": 1024
+      }
+    },
+    {
+      "req": "PATCH /api/subtasks/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Subtask NaN not found"
+      }
+    },
+    {
+      "req": "DELETE /api/subtasks/99999",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Subtask 99999 not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/move",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 2,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 7,
+            "taskId": 5,
+            "title": "extra",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/move",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Column 99 not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks/abc/move",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task NaN not found"
+      }
+    },
+    {
+      "req": "POST /api/tasks/5/complete",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "columnId": 4,
+        "title": "Char task",
+        "description": "d",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": "<ts>",
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 6,
+            "taskId": 5,
+            "title": "s1",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 7,
+            "taskId": 5,
+            "title": "extra",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [
+          "Work"
+        ],
+        "claim": null
+      }
+    },
+    {
+      "req": "POST /api/tasks/99999/complete",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 99999 not found"
+      }
+    },
+    {
+      "req": "GET /api/tasks?query=Char",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": true,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 5,
+          "columnId": 4,
+          "title": "Char task",
+          "description": "d",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": "<ts>",
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 6,
+              "taskId": 5,
+              "title": "s1",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 7,
+              "taskId": 5,
+              "title": "extra",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [
+            "Work"
+          ],
+          "claim": null
+        }
+      ]
+    },
+    {
+      "req": "DELETE /api/tasks/5/claim",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "released": false
+      }
+    },
+    {
+      "req": "DELETE /api/tasks/abc/claim",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "released": false
+      }
+    },
+    {
+      "req": "POST /api/projects",
+      "status": 201,
+      "type": "application/json",
+      "body": {
+        "id": 2,
+        "name": "Char project",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": []
+      }
+    },
+    {
+      "req": "POST /api/projects",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "name is required"
+      }
+    },
+    {
+      "req": "GET /api/projects/2/board",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "project": {
+          "id": 2,
+          "name": "Char project",
+          "icon": "📋",
+          "color": "blue",
+          "description": "",
+          "priority": "none",
+          "hourlyRate": null,
+          "currency": "USD",
+          "position": 2048,
+          "archived": false,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "tags": []
+        },
+        "columns": [
+          {
+            "id": 5,
+            "projectId": 2,
+            "name": "Open",
+            "color": "blue",
+            "position": 1024,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 6,
+            "projectId": 2,
+            "name": "In Progress",
+            "color": "amber",
+            "position": 2048,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 7,
+            "projectId": 2,
+            "name": "Follow-up",
+            "color": "violet",
+            "position": 3072,
+            "hidden": false,
+            "isDone": false
+          },
+          {
+            "id": 8,
+            "projectId": 2,
+            "name": "Done",
+            "color": "green",
+            "position": 4096,
+            "hidden": false,
+            "isDone": true
+          }
+        ],
+        "tasks": [],
+        "tags": [
+          {
+            "id": 1,
+            "name": "Work",
+            "color": "blue",
+            "tasks": 1,
+            "projects": 0
+          }
+        ]
+      }
+    },
+    {
+      "req": "GET /api/projects/abc/board",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project NaN not found"
+      }
+    },
+    {
+      "req": "GET /api/projects/99/board",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project 99 not found"
+      }
+    },
+    {
+      "req": "PATCH /api/projects/2",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 2,
+        "name": "Char project",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 10,
+        "currency": "USD",
+        "position": 2048,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "t1"
+        ]
+      }
+    },
+    {
+      "req": "PATCH /api/projects/2",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "color must be one of slate, blue, teal, green, amber, orange, rose, violet"
+      }
+    },
+    {
+      "req": "PATCH /api/projects/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project NaN not found"
+      }
+    },
+    {
+      "req": "POST /api/projects/2/move",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 2,
+        "name": "Char project",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 10,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "t1"
+        ]
+      }
+    },
+    {
+      "req": "POST /api/projects/2/move",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 2,
+        "name": "Char project",
+        "icon": "📋",
+        "color": "blue",
+        "description": "",
+        "priority": "low",
+        "hourlyRate": 10,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": [
+          "t1"
+        ]
+      }
+    },
+    {
+      "req": "POST /api/projects/99/move",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project 99 not found"
+      }
+    },
+    {
+      "req": "GET /api/tags",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 2,
+          "name": "t1",
+          "color": "orange",
+          "tasks": 0,
+          "projects": 1
+        },
+        {
+          "id": 1,
+          "name": "Work",
+          "color": "blue",
+          "tasks": 1,
+          "projects": 0
+        }
+      ]
+    },
+    {
+      "req": "PATCH /api/tags/1",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 1,
+        "name": "Renamed",
+        "color": "rose",
+        "tasks": 1,
+        "projects": 0
+      }
+    },
+    {
+      "req": "PATCH /api/tags/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "No tag called “NaN”"
+      }
+    },
+    {
+      "req": "PATCH /api/tags/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "No tag called “99”"
+      }
+    },
+    {
+      "req": "DELETE /api/tags/1",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "deleted": 1
+      }
+    },
+    {
+      "req": "DELETE /api/tags/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "No tag called “99”"
+      }
+    },
+    {
+      "req": "POST /api/columns",
+      "status": 201,
+      "type": "application/json",
+      "body": {
+        "id": 9,
+        "projectId": 2,
+        "name": "Extra",
+        "color": "slate",
+        "position": 5120,
+        "hidden": false,
+        "isDone": false
+      }
+    },
+    {
+      "req": "POST /api/columns",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "name cannot be empty"
+      }
+    },
+    {
+      "req": "PATCH /api/columns/5",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 5,
+        "projectId": 2,
+        "name": "Extra2",
+        "color": "blue",
+        "position": 1024,
+        "hidden": false,
+        "isDone": false
+      }
+    },
+    {
+      "req": "PATCH /api/columns/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Column NaN not found"
+      }
+    },
+    {
+      "req": "PATCH /api/columns/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Column 99 not found"
+      }
+    },
+    {
+      "req": "POST /api/columns/5/move",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 5,
+          "projectId": 2,
+          "name": "Extra2",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 6,
+          "projectId": 2,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 7,
+          "projectId": 2,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 8,
+          "projectId": 2,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        },
+        {
+          "id": 9,
+          "projectId": 2,
+          "name": "Extra",
+          "color": "slate",
+          "position": 5120,
+          "hidden": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "req": "POST /api/columns/5/move",
+      "status": 200,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 5,
+          "projectId": 2,
+          "name": "Extra2",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 6,
+          "projectId": 2,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 7,
+          "projectId": 2,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 8,
+          "projectId": 2,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        },
+        {
+          "id": 9,
+          "projectId": 2,
+          "name": "Extra",
+          "color": "slate",
+          "position": 5120,
+          "hidden": false,
+          "isDone": false
+        }
+      ]
+    },
+    {
+      "req": "DELETE /api/columns/5",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "deleted": 5,
+        "movedTo": null
+      }
+    },
+    {
+      "req": "DELETE /api/columns/6?moveTo=7",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "deleted": 6,
+        "movedTo": 7
+      }
+    },
+    {
+      "req": "DELETE /api/columns/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Column 99 not found"
+      }
+    },
+    {
+      "req": "POST /api/blocks",
+      "status": 201,
+      "type": "application/json",
+      "body": {
+        "id": 1,
+        "kind": "busy",
+        "title": "Meet",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": "weekly",
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>"
+      }
+    },
+    {
+      "req": "POST /api/blocks",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "The start time is missing"
+      }
+    },
+    {
+      "req": "POST /api/blocks/batch",
+      "status": 201,
+      "type": "application/json",
+      "body": [
+        {
+          "id": 2,
+          "kind": "busy",
+          "title": "b1",
+          "note": "",
+          "taskId": null,
+          "allDay": false,
+          "startAt": "<ts>",
+          "endAt": "<ts>",
+          "repeat": null,
+          "repeatUntil": null,
+          "skips": [],
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>"
+        }
+      ]
+    },
+    {
+      "req": "POST /api/blocks/batch",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "blocks must be a non-empty list"
+      }
+    },
+    {
+      "req": "POST /api/blocks/batch",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "blocks must be a non-empty list"
+      }
+    },
+    {
+      "req": "PATCH /api/blocks/1?occurrence=2031-01-12",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "id": 3,
+        "kind": "busy",
+        "title": "only one",
+        "note": "",
+        "taskId": null,
+        "allDay": false,
+        "startAt": "<ts>",
+        "endAt": "<ts>",
+        "repeat": null,
+        "repeatUntil": null,
+        "skips": [],
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>"
+      }
+    },
+    {
+      "req": "PATCH /api/blocks/1?occurrence=2031-01-12&scope=all",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "“Meet” doesn’t happen on <date>"
+      }
+    },
+    {
+      "req": "PATCH /api/blocks/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Calendar block NaN not found"
+      }
+    },
+    {
+      "req": "PATCH /api/blocks/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Calendar block 99 not found"
+      }
+    },
+    {
+      "req": "DELETE /api/blocks/1?occurrence=2031-01-19",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "skipped": "<date>",
+        "blockId": 1
+      }
+    },
+    {
+      "req": "DELETE /api/blocks/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Calendar block NaN not found"
+      }
+    },
+    {
+      "req": "DELETE /api/blocks/2",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "deleted": 2
+      }
+    },
+    {
+      "req": "GET /api/calendar?from=2031-01-01&to=2031-01-08",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "settings": {
+          "week": [
+            [],
+            [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            [
+              [
+                "09:00",
+                "17:00"
+              ]
+            ],
+            []
+          ],
+          "sessionMinutes": 120
+        },
+        "blocks": [
+          {
+            "id": 1,
+            "kind": "busy",
+            "title": "Meet",
+            "note": "",
+            "taskId": null,
+            "allDay": false,
+            "startAt": "<ts>",
+            "endAt": "<ts>",
+            "repeat": "weekly",
+            "repeatUntil": null,
+            "skips": [
+              "<date>",
+              "<date>"
+            ],
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "start": 1925370000000,
+            "end": 1925373600000,
+            "blockId": 1,
+            "day": "<date>",
+            "key": "1:<date>"
+          }
+        ],
+        "tasks": [
+          {
+            "id": 1,
+            "columnId": 1,
+            "title": "Welcome to your board 👋",
+            "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+            "note": "Tip: press N anywhere to add a task, / to search.",
+            "priority": "medium",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 1024,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 1,
+                "taskId": 1,
+                "title": "Open this card",
+                "done": true,
+                "position": 1024
+              },
+              {
+                "id": 2,
+                "taskId": 1,
+                "title": "Tick this subtask",
+                "done": false,
+                "position": 2048
+              },
+              {
+                "id": 3,
+                "taskId": 1,
+                "title": "Drag the card to another column",
+                "done": false,
+                "position": 3072
+              }
+            ],
+            "tags": [],
+            "claim": null,
+            "projectId": 1,
+            "done": false
+          },
+          {
+            "id": 2,
+            "columnId": 1,
+            "title": "Try a theme",
+            "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+            "note": "",
+            "priority": "low",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 2048,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null,
+            "projectId": 1,
+            "done": false
+          },
+          {
+            "id": 3,
+            "columnId": 2,
+            "title": "Connect your AI agent",
+            "description": "Run the MCP server so your agent can read and update this board. See the README.",
+            "note": "",
+            "priority": "high",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": "<date>",
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 3072,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [
+              {
+                "id": 4,
+                "taskId": 3,
+                "title": "Add the MCP server to your agent",
+                "done": false,
+                "position": 1024
+              },
+              {
+                "id": 5,
+                "taskId": 3,
+                "title": "Ask it: \"what is on my board?\"",
+                "done": false,
+                "position": 2048
+              }
+            ],
+            "tags": [],
+            "claim": null,
+            "projectId": 1,
+            "done": false
+          },
+          {
+            "id": 4,
+            "columnId": 3,
+            "title": "Waiting on someone? Park it here",
+            "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+            "note": "",
+            "priority": "none",
+            "startAt": null,
+            "estimateMinutes": null,
+            "repeat": null,
+            "dueAt": null,
+            "dueHasTime": false,
+            "timeSpent": 0,
+            "timerStartedAt": null,
+            "position": 4096,
+            "archived": false,
+            "archivedAt": null,
+            "completedAt": null,
+            "createdAt": "<ts>",
+            "updatedAt": "<ts>",
+            "subtasks": [],
+            "tags": [],
+            "claim": null,
+            "projectId": 1,
+            "done": false
+          }
+        ],
+        "projects": [
+          {
+            "id": 2,
+            "name": "Char project",
+            "icon": "📋",
+            "color": "blue"
+          },
+          {
+            "id": 1,
+            "name": "My Tasks",
+            "icon": "✅",
+            "color": "blue"
+          }
+        ],
+        "booked": {}
+      }
+    },
+    {
+      "req": "GET /api/calendar",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "Invalid from date:  (use YYYY-MM-DD)"
+      }
+    },
+    {
+      "req": "GET /api/calendar?from=2031-01-08&to=2031-01-01",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "The end of the range is before its start"
+      }
+    },
+    {
+      "req": "GET /api/settings/calendar",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "week": [
+          [],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          []
+        ],
+        "sessionMinutes": 120
+      }
+    },
+    {
+      "req": "PATCH /api/settings/calendar",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "week": [
+          [],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          [
+            [
+              "09:00",
+              "17:00"
+            ]
+          ],
+          []
+        ],
+        "sessionMinutes": 90
+      }
+    },
+    {
+      "req": "PATCH /api/settings/calendar",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "sessionMinutes must be between 30 and 480"
+      }
+    },
+    {
+      "req": "POST /api/calendar/suggest",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "from": "<date>",
+        "to": "<date>",
+        "considered": 4,
+        "bookings": [],
+        "unplaced": [],
+        "needsEstimate": [
+          {
+            "taskId": 3,
+            "title": "Connect your AI agent",
+            "projectId": 1,
+            "priority": "high"
+          },
+          {
+            "taskId": 1,
+            "title": "Welcome to your board 👋",
+            "projectId": 1,
+            "priority": "medium"
+          },
+          {
+            "taskId": 2,
+            "title": "Try a theme",
+            "projectId": 1,
+            "priority": "low"
+          },
+          {
+            "taskId": 4,
+            "title": "Waiting on someone? Park it here",
+            "projectId": 1,
+            "priority": "none"
+          }
+        ]
+      }
+    },
+    {
+      "req": "POST /api/calendar/suggest",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "The end of the range is before its start"
+      }
+    },
+    {
+      "req": "GET /api/settings/reminders",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "enabled": true,
+        "dayBefore": true,
+        "morningOf": true,
+        "hourBefore": true,
+        "leadMinutes": 60,
+        "overdue": true,
+        "morningTime": "09:00",
+        "blocks": true,
+        "blockLead": 10
+      }
+    },
+    {
+      "req": "PATCH /api/settings/reminders",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "enabled": true,
+        "dayBefore": true,
+        "morningOf": true,
+        "hourBefore": true,
+        "leadMinutes": 30,
+        "overdue": true,
+        "morningTime": "08:15",
+        "blocks": true,
+        "blockLead": 10
+      }
+    },
+    {
+      "req": "PATCH /api/settings/reminders",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "leadMinutes must be between 5 and 1440"
+      }
+    },
+    {
+      "req": "PATCH /api/settings/reminders",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "morningTime must be HH:MM"
+      }
+    },
+    {
+      "req": "GET /api/settings/llm",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "baseUrl": "",
+        "model": "",
+        "hasKey": false,
+        "keyHint": "",
+        "configured": false,
+        "sttModel": "",
+        "ttsModel": "",
+        "ttsVoice": ""
+      }
+    },
+    {
+      "req": "PATCH /api/settings/llm",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "Base URL must start with http:// or https://"
+      }
+    },
+    {
+      "req": "PATCH /api/settings/llm",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "baseUrl": "http://127.0.0.1:9/v1",
+        "model": "m",
+        "hasKey": true,
+        "keyHint": "…1234",
+        "configured": true,
+        "sttModel": "",
+        "ttsModel": "",
+        "ttsVoice": ""
+      }
+    },
+    {
+      "req": "GET /api/settings/llm",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "baseUrl": "http://127.0.0.1:9/v1",
+        "model": "m",
+        "hasKey": true,
+        "keyHint": "…1234",
+        "configured": true,
+        "sttModel": "",
+        "ttsModel": "",
+        "ttsVoice": ""
+      }
+    },
+    {
+      "req": "GET /api/settings/agents",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "approval": "ask"
+      }
+    },
+    {
+      "req": "PATCH /api/settings/agents",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "approval": "auto"
+      }
+    },
+    {
+      "req": "PATCH /api/settings/agents",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "approval must be \"ask\" or \"auto\""
+      }
+    },
+    {
+      "req": "POST /api/push/subscribe",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "req": "POST /api/push/subscribe",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "Invalid push subscription"
+      }
+    },
+    {
+      "req": "POST /api/push/unsubscribe",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "req": "POST /api/push/unsubscribe",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "req": "POST /api/chat/actions/preview",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "There are no changes to review."
+      }
+    },
+    {
+      "req": "POST /api/chat/actions/preview",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "There are no changes to review."
+      }
+    },
+    {
+      "req": "POST /api/chat/actions/preview",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "items": [
+          {
+            "ok": true,
+            "verb": "Add note",
+            "summary": "#1 Welcome to your board 👋: “hi”"
+          },
+          {
+            "ok": false,
+            "verb": "Can’t do",
+            "summary": "“nope” isn’t something the assistant can do."
+          }
+        ],
+        "actions": [
+          {
+            "type": "add_note",
+            "task": 1,
+            "text": "hi"
+          },
+          {
+            "type": "nope"
+          }
+        ]
+      }
+    },
+    {
+      "req": "POST /api/chat/actions/apply",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "applied": [
+          {
+            "verb": "Add note",
+            "summary": "#1 Welcome to your board 👋: “hi”",
+            "taskId": 1
+          }
+        ]
+      }
+    },
+    {
+      "req": "POST /api/chat/actions/apply",
+      "status": 400,
+      "type": "application/json",
+      "body": {
+        "error": "There are no changes to review."
+      }
+    },
+    {
+      "req": "GET /api/proposals",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "GET /api/proposals?status=recent&limit=5",
+      "status": 200,
+      "type": "application/json",
+      "body": []
+    },
+    {
+      "req": "POST /api/proposals/99/apply",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Request 99 not found"
+      }
+    },
+    {
+      "req": "POST /api/proposals/abc/apply",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Request NaN not found"
+      }
+    },
+    {
+      "req": "POST /api/proposals/99/dismiss",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Request 99 not found"
+      }
+    },
+    {
+      "req": "DELETE /api/tasks/99999",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Task 99999 not found"
+      }
+    },
+    {
+      "req": "DELETE /api/projects/99",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project 99 not found"
+      }
+    },
+    {
+      "req": "DELETE /api/projects/abc",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Project NaN not found"
+      }
+    },
+    {
+      "req": "DELETE /api/projects/2",
+      "status": 200,
+      "type": "application/json",
+      "body": {
+        "deleted": 2,
+        "tasksDeleted": 0
+      }
+    },
+    {
+      "req": "GET /api/nope",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "GET /api/",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "PUT /api/tasks/1",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "DELETE /api/board",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "POST /api/board",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    },
+    {
+      "req": "PATCH /api/health",
+      "status": 404,
+      "type": "application/json",
+      "body": {
+        "error": "Not found"
+      }
+    }
+  ],
+  "mcp": {
+    "tools": [
+      {
+        "name": "add_subtasks",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "titles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "task_id",
+            "titles"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "append_note",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "text"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "archive_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "archived": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "block_time",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "description": "Default: task when task_id is given, otherwise busy",
+              "type": "string",
+              "enum": [
+                "busy",
+                "task",
+                "off"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "start": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "end": {
+              "type": "string",
+              "description": "End time (for all-day blocks the last day, included)"
+            },
+            "all_day": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "repeat_until": {
+              "description": "Last day a repeating block happens, YYYY-MM-DD",
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "claim_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "note": {
+              "description": "What you are doing, e.g. \"writing the API docs\"",
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "complete_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "note": {
+              "description": "Appended to the task note, e.g. a summary of what was done",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "create_project",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "icon": {
+              "description": "A single emoji, e.g. 🚀",
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "create_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "column": {
+              "description": "Column name (e.g. \"In Progress\") or id",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "due": {
+              "type": "string",
+              "description": "Deadline as YYYY-MM-DD (whole day) or an ISO datetime, e.g. 2026-10-05T17:00"
+            },
+            "subtasks": {
+              "description": "Checklist items to create with the task",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "start": {
+              "type": "string",
+              "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+            },
+            "estimate": {
+              "type": "string",
+              "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "delete_block",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "occurrence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "delete_subtask",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "get_board",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "get_calendar",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "description": "How many days from today (default 7)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "get_request",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Request id returned by a write tool"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "get_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "list_columns",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "list_projects",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "include_archived": {
+              "type": "boolean"
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "list_tags",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "list_tasks",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Limit to one project (name or id). Omit to search every project.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "column": {
+              "description": "Column name or id (needs project when using a name)",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "query": {
+              "description": "Text to match in title, description, note, subtasks or tags",
+              "type": "string"
+            },
+            "tag": {
+              "description": "Only tasks with this tag (case-insensitive)",
+              "type": "string"
+            },
+            "due_within_days": {
+              "description": "Only open tasks due within this many days (includes overdue)",
+              "type": "number",
+              "minimum": 0
+            },
+            "overdue": {
+              "description": "Only open tasks that are past their deadline",
+              "type": "boolean"
+            },
+            "include_archived": {
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "move_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "column": {
+              "description": "Column name or id; required unless project is given",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "project": {
+              "description": "Move to this project (name or id). Omit to stay in the current project.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "position": {
+              "description": "Where in the column (default bottom)",
+              "type": "string",
+              "enum": [
+                "top",
+                "bottom"
+              ]
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "plan_time",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "description": "First day, YYYY-MM-DD (default today)",
+              "type": "string"
+            },
+            "to": {
+              "description": "Last day, YYYY-MM-DD (default the end of this week)",
+              "type": "string"
+            },
+            "priority": {
+              "description": "Only tasks of this priority or higher, e.g. \"high\" includes urgent",
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "project": {
+              "description": "Only tasks in this project",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "tasks": {
+              "description": "Only these task ids",
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "release_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "track_time",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "start",
+                "stop"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "action"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "update_block",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Block id, from get_calendar"
+            },
+            "occurrence": {
+              "description": "The day (YYYY-MM-DD) of the event of a repeating block",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "one",
+                "all"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "busy",
+                "task",
+                "off"
+              ],
+              "description": "busy = meetings and appointments, task = time booked for a task, off = time off"
+            },
+            "start": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "end": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "update_project",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "icon": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "hourly_rate": {
+              "description": "Hourly rate for cost estimates; null removes it",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "currency": {
+              "description": "3-letter currency code, e.g. USD, EUR, INR",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "tags": {
+              "description": "Replaces all tags ([] removes them)",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "add_tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "remove_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "update_subtask",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "done": {
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      },
+      {
+        "name": "update_task",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string"
+            },
+            "note": {
+              "description": "Replaces the whole note",
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "due": {
+              "description": "YYYY-MM-DD or ISO datetime; empty string clears it",
+              "type": "string"
+            },
+            "start": {
+              "type": "string",
+              "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+            },
+            "estimate": {
+              "type": "string",
+              "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "tags": {
+              "description": "Replaces all tags ([] removes them)",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "add_tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "remove_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        }
+      }
+    ],
+    "reads": {
+      "list_projects": {
+        "isError": false,
+        "content": [
+          {
+            "type": "text",
+            "text": "✅ My Tasks (id 1) [default] — 5 task(s): Open 2 · In Progress 1 · Follow-up 1 · Done 1 — 3 due this week"
+          }
+        ]
+      },
+      "get_board": {
+        "isError": false,
+        "content": [
+          {
+            "type": "text",
+            "text": "# ✅ My Tasks (project id 1)\n\n## Open (id 1) — 2 task(s)\n- #1 Welcome to your board 👋 [medium] (Due today) {1/3 subtasks}\n- #2 Try a theme [low] (Due in 2 days · Sat)\n\n## In Progress (id 2) — 1 task(s)\n- #3 Connect your AI agent [high] (Due next week · Dec 24) {0/2 subtasks}\n\n## Follow-up (id 3) — 1 task(s)\n- #4 Waiting on someone? Park it here\n\n## Done (id 4, done column) — 1 task(s)\n- #5 Char task [high] {0/2 subtasks}"
+          }
+        ]
+      }
+    }
+  },
+  "db": {
+    "user_version": 11,
+    "schema": [
+      {
+        "type": "index",
+        "name": "blocks_end",
+        "sql": "CREATE INDEX blocks_end ON blocks(end_at)"
+      },
+      {
+        "type": "index",
+        "name": "blocks_task",
+        "sql": "CREATE INDEX blocks_task ON blocks(task_id)"
+      },
+      {
+        "type": "index",
+        "name": "claims_session",
+        "sql": "CREATE INDEX claims_session ON claims(session)"
+      },
+      {
+        "type": "index",
+        "name": "columns_project",
+        "sql": "CREATE INDEX columns_project ON columns(project_id, position)"
+      },
+      {
+        "type": "index",
+        "name": "project_tags_tag",
+        "sql": "CREATE INDEX project_tags_tag ON project_tags(tag_id)"
+      },
+      {
+        "type": "index",
+        "name": "proposals_status",
+        "sql": "CREATE INDEX proposals_status ON proposals(status, id)"
+      },
+      {
+        "type": "index",
+        "name": "subtasks_task",
+        "sql": "CREATE INDEX subtasks_task ON subtasks(task_id, position)"
+      },
+      {
+        "type": "index",
+        "name": "task_tags_tag",
+        "sql": "CREATE INDEX task_tags_tag ON task_tags(tag_id)"
+      },
+      {
+        "type": "index",
+        "name": "tasks_board",
+        "sql": "CREATE INDEX tasks_board ON tasks(archived, column_id, position)"
+      },
+      {
+        "type": "index",
+        "name": "tasks_due",
+        "sql": "CREATE INDEX tasks_due ON tasks(archived, due_at)"
+      },
+      {
+        "type": "table",
+        "name": "blocks",
+        "sql": "CREATE TABLE blocks (\n          id           INTEGER PRIMARY KEY,\n          kind         TEXT    NOT NULL DEFAULT 'busy',\n          title        TEXT    NOT NULL DEFAULT '',\n          note         TEXT    NOT NULL DEFAULT '',\n          task_id      INTEGER REFERENCES tasks(id) ON DELETE CASCADE,\n          all_day      INTEGER NOT NULL DEFAULT 0,\n          start_at     TEXT    NOT NULL,\n          end_at       TEXT    NOT NULL,\n          repeat       TEXT,\n          repeat_until TEXT,\n          skips        TEXT    NOT NULL DEFAULT '[]',\n          created_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n          updated_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n        )"
+      },
+      {
+        "type": "table",
+        "name": "claims",
+        "sql": "CREATE TABLE claims (\n          task_id    INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,\n          agent      TEXT    NOT NULL,\n          session    TEXT    NOT NULL,\n          note       TEXT    NOT NULL DEFAULT '',\n          claimed_at TEXT    NOT NULL,\n          expires_at TEXT    NOT NULL\n        )"
+      },
+      {
+        "type": "table",
+        "name": "columns",
+        "sql": "CREATE TABLE columns (\n  id         INTEGER PRIMARY KEY,\n  name       TEXT    NOT NULL,\n  color      TEXT    NOT NULL DEFAULT 'slate',\n  position   REAL    NOT NULL,\n  hidden     INTEGER NOT NULL DEFAULT 0,\n  is_done    INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n, project_id INTEGER REFERENCES projects(id))"
+      },
+      {
+        "type": "table",
+        "name": "project_tags",
+        "sql": "CREATE TABLE project_tags (\n          project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,\n          tag_id     INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,\n          PRIMARY KEY (project_id, tag_id)\n        )"
+      },
+      {
+        "type": "table",
+        "name": "projects",
+        "sql": "CREATE TABLE projects (\n          id          INTEGER PRIMARY KEY,\n          name        TEXT    NOT NULL,\n          icon        TEXT    NOT NULL DEFAULT '📋',\n          color       TEXT    NOT NULL DEFAULT 'blue',\n          description TEXT    NOT NULL DEFAULT '',\n          position    REAL    NOT NULL,\n          archived    INTEGER NOT NULL DEFAULT 0,\n          created_at  TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n          updated_at  TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n        , priority TEXT NOT NULL DEFAULT 'none', hourly_rate REAL, currency TEXT NOT NULL DEFAULT 'USD')"
+      },
+      {
+        "type": "table",
+        "name": "proposals",
+        "sql": "CREATE TABLE proposals (\n          id         INTEGER PRIMARY KEY,\n          agent      TEXT    NOT NULL DEFAULT 'An agent',\n          actions    TEXT    NOT NULL,\n          items      TEXT    NOT NULL,\n          status     TEXT    NOT NULL DEFAULT 'pending',\n          result     TEXT,\n          created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n          decided_at TEXT\n        , session TEXT, basis TEXT)"
+      },
+      {
+        "type": "table",
+        "name": "push_subscriptions",
+        "sql": "CREATE TABLE push_subscriptions (\n          endpoint   TEXT PRIMARY KEY,\n          keys       TEXT NOT NULL,\n          created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n        )"
+      },
+      {
+        "type": "table",
+        "name": "reminders_sent",
+        "sql": "CREATE TABLE reminders_sent (\n          task_id INTEGER NOT NULL,\n          kind    TEXT    NOT NULL,\n          due_at  TEXT    NOT NULL,\n          sent_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n          PRIMARY KEY (task_id, kind, due_at)\n        )"
+      },
+      {
+        "type": "table",
+        "name": "settings",
+        "sql": "CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      },
+      {
+        "type": "table",
+        "name": "subtasks",
+        "sql": "CREATE TABLE subtasks (\n  id         INTEGER PRIMARY KEY,\n  task_id    INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,\n  title      TEXT    NOT NULL,\n  done       INTEGER NOT NULL DEFAULT 0,\n  position   REAL    NOT NULL,\n  created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n)"
+      },
+      {
+        "type": "table",
+        "name": "tags",
+        "sql": "CREATE TABLE tags (\n          id         INTEGER PRIMARY KEY,\n          name       TEXT    NOT NULL UNIQUE COLLATE NOCASE,\n          color      TEXT    NOT NULL DEFAULT 'slate',\n          created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n        )"
+      },
+      {
+        "type": "table",
+        "name": "task_tags",
+        "sql": "CREATE TABLE task_tags (\n          task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,\n          tag_id  INTEGER NOT NULL REFERENCES tags(id) ON DELETE CASCADE,\n          PRIMARY KEY (task_id, tag_id)\n        )"
+      },
+      {
+        "type": "table",
+        "name": "tasks",
+        "sql": "CREATE TABLE tasks (\n  id               INTEGER PRIMARY KEY,\n  column_id        INTEGER NOT NULL REFERENCES columns(id),\n  title            TEXT    NOT NULL,\n  description      TEXT    NOT NULL DEFAULT '',\n  note             TEXT    NOT NULL DEFAULT '',\n  priority         TEXT    NOT NULL DEFAULT 'none',\n  due_at           TEXT,\n  due_has_time     INTEGER NOT NULL DEFAULT 0,\n  time_spent       INTEGER NOT NULL DEFAULT 0,\n  timer_started_at TEXT,\n  position         REAL    NOT NULL,\n  archived         INTEGER NOT NULL DEFAULT 0,\n  archived_at      TEXT,\n  completed_at     TEXT,\n  created_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),\n  updated_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))\n, start_at TEXT, estimate_minutes INTEGER, repeat TEXT, repeat_of INTEGER)"
+      },
+      {
+        "type": "trigger",
+        "name": "tasks_repeat_touched",
+        "sql": "CREATE TRIGGER tasks_repeat_touched AFTER UPDATE ON tasks\n        WHEN OLD.repeat_of IS NOT NULL AND NEW.repeat_of IS OLD.repeat_of\n        BEGIN\n          UPDATE tasks SET repeat_of = NULL WHERE id = NEW.id;\n        END"
+      }
+    ],
+    "rows": {
+      "blocks": [
+        {
+          "id": 1,
+          "kind": "busy",
+          "title": "Meet",
+          "note": "",
+          "task_id": null,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": "weekly",
+          "repeat_until": null,
+          "skips": "[\"<date>\",\"<date>\"]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 3,
+          "kind": "busy",
+          "title": "only one",
+          "note": "",
+          "task_id": null,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        }
+      ],
+      "claims": [],
+      "columns": [
+        {
+          "id": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 2,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 3,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 4,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": 0,
+          "is_done": 1,
+          "created_at": "<ts>",
+          "project_id": 1
+        }
+      ],
+      "project_tags": [],
+      "projects": [
+        {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue",
+          "description": "",
+          "position": 2048,
+          "archived": 0,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "priority": "none",
+          "hourly_rate": null,
+          "currency": "USD"
+        }
+      ],
+      "proposals": [],
+      "push_subscriptions": [],
+      "reminders_sent": [],
+      "subtasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Open this card",
+          "done": 1,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 2,
+          "task_id": 1,
+          "title": "Tick this subtask",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 3,
+          "task_id": 1,
+          "title": "Drag the card to another column",
+          "done": 0,
+          "position": 3072,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 4,
+          "task_id": 3,
+          "title": "Add the MCP server to your agent",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 5,
+          "task_id": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 6,
+          "task_id": 5,
+          "title": "s1",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 7,
+          "task_id": 5,
+          "title": "extra",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        }
+      ],
+      "tags": [],
+      "task_tags": [],
+      "tasks": [
+        {
+          "id": 1,
+          "column_id": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.\nhi",
+          "priority": "medium",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 1024,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 2,
+          "column_id": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 2048,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 3,
+          "column_id": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 3072,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 4,
+          "column_id": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "due_at": null,
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 4096,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 5,
+          "column_id": 4,
+          "title": "Char task",
+          "description": "d",
+          "note": "",
+          "priority": "high",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 1024,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": "<ts>",
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "get_board",
+    "title": "Get board overview",
+    "description": "Overview of one project's board: every visible column and its tasks (id, title, priority, deadline, subtask progress). Call list_projects first if there are several projects.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_tasks",
+    "title": "Find tasks",
+    "description": "Search/filter tasks across all projects, or one project. Use due_within_days or overdue to find deadlines (completed tasks are excluded from deadline filters).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "description": "Limit to one project (name or id). Omit to search every project.",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "column": {
+          "description": "Column name or id (needs project when using a name)",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "query": {
+          "description": "Text to match in title, description, note, subtasks or tags",
+          "type": "string"
+        },
+        "tag": {
+          "description": "Only tasks with this tag (case-insensitive)",
+          "type": "string"
+        },
+        "due_within_days": {
+          "description": "Only open tasks due within this many days (includes overdue)",
+          "type": "number",
+          "minimum": 0
+        },
+        "overdue": {
+          "description": "Only open tasks that are past their deadline",
+          "type": "boolean"
+        },
+        "include_archived": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_task",
+    "title": "Get task details",
+    "description": "Full details of one task: description, note, subtasks (with subtask ids), deadline and time spent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_task",
+    "title": "Create task",
+    "description": "Create a task in a project. Defaults to the first open (non-done) column of the default project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project": {
+          "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "column": {
+          "description": "Column name (e.g. \"In Progress\") or id",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        },
+        "due": {
+          "type": "string",
+          "description": "Deadline as YYYY-MM-DD (whole day) or an ISO datetime, e.g. 2026-10-05T17:00"
+        },
+        "subtasks": {
+          "description": "Checklist items to create with the task",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+        },
+        "start": {
+          "type": "string",
+          "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+        },
+        "estimate": {
+          "type": "string",
+          "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+        },
+        "repeat": {
+          "type": "string",
+          "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_task",
+    "title": "Update task",
+    "description": "Edit task fields. Only provided fields change. Pass due: \"\" to clear the deadline. To add to the note without overwriting, use append_note. Use add_tags/remove_tags to change some tags, or tags to replace them all.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "note": {
+          "description": "Replaces the whole note",
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        },
+        "due": {
+          "description": "YYYY-MM-DD or ISO datetime; empty string clears it",
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+        },
+        "estimate": {
+          "type": "string",
+          "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+        },
+        "repeat": {
+          "type": "string",
+          "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+        },
+        "tags": {
+          "description": "Replaces all tags ([] removes them)",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "add_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+        },
+        "remove_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "move_task",
+    "title": "Move task",
+    "description": "Move a task to another column (e.g. \"In Progress\", \"Follow-up\"), or to another project with `project`. Moving to a project without a column keeps the same-named column when it exists.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "column": {
+          "description": "Column name or id; required unless project is given",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "project": {
+          "description": "Move to this project (name or id). Omit to stay in the current project.",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "position": {
+          "description": "Where in the column (default bottom)",
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "complete_task",
+    "title": "Complete task",
+    "description": "Mark a task done by moving it to the done column. Optionally record a completion note.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "note": {
+          "description": "Appended to the task note, e.g. a summary of what was done",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "archive_task",
+    "title": "Archive or restore task",
+    "description": "Archive a task (hides it from the board, recoverable) or restore it with archived: false.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "archived": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "append_note",
+    "title": "Append to note",
+    "description": "Add a timestamped line to a task note — good for progress logs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "add_subtasks",
+    "title": "Add subtasks",
+    "description": "Add one or more checklist subtasks to a task.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "task_id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "titles": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "task_id",
+        "titles"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_subtask",
+    "title": "Update subtask",
+    "description": "Check/uncheck or rename a subtask. Subtask ids are shown in get_task as (id).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "done": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_subtask",
+    "title": "Delete subtask",
+    "description": "Remove a subtask from its task.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "destructiveHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "track_time",
+    "title": "Start/stop time tracking",
+    "description": "Start or stop the time-spent timer on a task. Moving a task to the done column stops it automatically.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "stop"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_projects",
+    "title": "List projects",
+    "description": "Every project with task counts per column, overdue and due-this-week numbers. The first active project is the default for other tools.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "include_archived": {
+          "type": "boolean"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_project",
+    "title": "Create project",
+    "description": "Create a new project with its own board (columns: Open, In Progress, Follow-up, Done).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "description": "A single emoji, e.g. 🚀",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_project",
+    "title": "Update project",
+    "description": "Rename a project or change its icon, description, priority or tags. Only provided fields change.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        },
+        "hourly_rate": {
+          "description": "Hourly rate for cost estimates; null removes it",
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "description": "3-letter currency code, e.g. USD, EUR, INR",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 3
+        },
+        "tags": {
+          "description": "Replaces all tags ([] removes them)",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "add_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+        },
+        "remove_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_request",
+    "title": "Check a change request",
+    "description": "When the user approves changes in the app, write tools return a request id. Use this to see whether it was applied or dismissed, and the ids of anything it created.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Request id returned by a write tool"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_tags",
+    "title": "List tags",
+    "description": "Every tag with how many active tasks and projects use it. Filter tasks by tag with list_tasks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_columns",
+    "title": "List columns",
+    "description": "Columns of a project with ids, including hidden ones and which one counts as \"done\".",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_calendar",
+    "title": "Get calendar",
+    "description": "The user's working hours and calendar, day by day: blocks (meetings, booked task time, time off, with block ids), free time, and whether the estimated work that's due fits. Use before planning or booking time.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "description": "How many days from today (default 7)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "plan_time",
+    "title": "Plan tasks into free time",
+    "description": "Suggest a schedule: fits open tasks' remaining estimates into free working time between from and to, most important first (priority, then deadline), never after a deadline, in sessions no longer than the user’s setting. Each session becomes task time on the calendar once approved; it also says what didn’t fit and which tasks need an estimate.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "description": "First day, YYYY-MM-DD (default today)",
+          "type": "string"
+        },
+        "to": {
+          "description": "Last day, YYYY-MM-DD (default the end of this week)",
+          "type": "string"
+        },
+        "priority": {
+          "description": "Only tasks of this priority or higher, e.g. \"high\" includes urgent",
+          "type": "string",
+          "enum": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "urgent"
+          ]
+        },
+        "project": {
+          "description": "Only tasks in this project",
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "tasks": {
+          "description": "Only these task ids",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "block_time",
+    "title": "Block time on the calendar",
+    "description": "Add a block: a meeting or appointment (busy), time to work on a task (task, with task_id), or time off (off). Blocks can repeat.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "description": "Default: task when task_id is given, otherwise busy",
+          "type": "string",
+          "enum": [
+            "busy",
+            "task",
+            "off"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "task_id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "start": {
+          "type": "string",
+          "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+        },
+        "end": {
+          "type": "string",
+          "description": "End time (for all-day blocks the last day, included)"
+        },
+        "all_day": {
+          "type": "boolean"
+        },
+        "repeat": {
+          "type": "string",
+          "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+        },
+        "repeat_until": {
+          "description": "Last day a repeating block happens, YYYY-MM-DD",
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_block",
+    "title": "Move or edit a calendar block",
+    "description": "Change a block’s time, title, kind, repeat or note. For a repeating block, occurrence picks one event (scope \"one\" changes only that one, \"all\" the whole series).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Block id, from get_calendar"
+        },
+        "occurrence": {
+          "description": "The day (YYYY-MM-DD) of the event of a repeating block",
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "one",
+            "all"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "busy",
+            "task",
+            "off"
+          ],
+          "description": "busy = meetings and appointments, task = time booked for a task, off = time off"
+        },
+        "start": {
+          "type": "string",
+          "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+        },
+        "end": {
+          "type": "string",
+          "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+        },
+        "repeat": {
+          "type": "string",
+          "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_block",
+    "title": "Remove a calendar block",
+    "description": "Remove a block. For a repeating block, pass occurrence (YYYY-MM-DD) to remove just that event.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "occurrence": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "destructiveHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "claim_task",
+    "title": "Mark a task as being worked on",
+    "description": "Show the user and other agents that you are working on a task. It never blocks anyone and needs no approval. It lasts 30 minutes and renews whenever you change that task; it is released when the task is done or archived, when you call release_task, or when you disconnect.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        },
+        "note": {
+          "description": "What you are doing, e.g. \"writing the API docs\"",
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "release_task",
+    "title": "Stop working on a task",
+    "description": "Remove your \"working on it\" marker from a task, e.g. when you stop without finishing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Task id (the number after #)"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

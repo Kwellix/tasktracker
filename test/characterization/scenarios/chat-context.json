@@ -1,0 +1,889 @@
+[
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET due_at = '2030-01-09' WHERE id = 1; UPDATE tasks SET due_at = '2030-01-12' WHERE id = 2; UPDATE tasks SET due_at = '2030-01-10' WHERE id = 3; UPDATE tasks SET due_at = NULL WHERE id = 4;"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, project_id, name, is_done, hidden FROM columns ORDER BY id"
+  ]
+ },
+ {
+  "op": "systemPrompt",
+  "name": "prompt",
+  "args": [
+   {
+    "context": "(snapshot)\nsecond line"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "seeded home",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Work",
+    "icon": "💼",
+    "description": "Client   work\n\tand  other things",
+    "priority": "high",
+    "tags": [
+     "work",
+     "client"
+    ],
+    "hourlyRate": 85.5,
+    "currency": "USD"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Old stuff",
+    "icon": "📦"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Side",
+    "icon": "🎸",
+    "priority": "low",
+    "hourlyRate": 40,
+    "currency": "EUR"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, project_id, name, is_done, hidden FROM columns WHERE project_id > 1 ORDER BY id"
+  ]
+ },
+ {
+  "op": "createColumn",
+  "args": [
+   {
+    "projectId": 2,
+    "name": "Someday",
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "projectId": 2,
+    "title": "Write report",
+    "priority": "high",
+    "dueAt": "2030-01-11",
+    "description": "Quarterly numbers",
+    "subtasks": [
+     "draft",
+     "review"
+    ],
+    "tags": [
+     "finance",
+     "q1"
+    ],
+    "estimateMinutes": 150
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "Evening call",
+    "dueAt": "2030-01-10T23:30",
+    "estimateMinutes": 45,
+    "priority": "medium"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "Early call",
+    "dueAt": "2030-01-10T09:30",
+    "note": "Bring the contract\nand the pen",
+    "description": "Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word Word \n\nsecond   paragraph\twith tabs"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "Overdue timed",
+    "dueAt": "2030-01-09T10:00",
+    "estimateMinutes": 600,
+    "priority": "urgent"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "Far away",
+    "dueAt": "2031-06-01",
+    "repeat": "monthly",
+    "startAt": "2030-01-05",
+    "estimateMinutes": 2880
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "Next week-ish",
+    "dueAt": "2030-01-20",
+    "tags": [
+     "x"
+    ],
+    "estimateMinutes": 1440
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 5,
+    "title": "In three weeks",
+    "dueAt": "2030-01-31"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 6,
+    "title": "Many subtasks",
+    "dueAt": "2030-01-14T16:00",
+    "repeat": "weekdays",
+    "subtasks": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "s8",
+     "s9",
+     "s10"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 6,
+    "title": "Tracked task",
+    "estimateMinutes": 480,
+    "dueAt": "2030-01-11"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 6,
+    "title": "Timer only"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 6,
+    "title": "Spent only",
+    "estimateMinutes": 60
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 7,
+    "title": "Waiting",
+    "description": "a😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 17,
+    "title": "Hidden column task",
+    "priority": "low"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 9,
+    "title": "Old archived project task",
+    "dueAt": "2030-01-09"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 13,
+    "title": "Side gig",
+    "dueAt": "2030-01-10",
+    "estimateMinutes": 60
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   3,
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   1,
+   {
+    "done": true
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET time_spent = 3725, timer_started_at = '2030-01-10T06:30:00.000Z' WHERE title = 'Tracked task'; UPDATE tasks SET timer_started_at = '2030-01-10T06:59:30.000Z' WHERE title = 'Timer only'; UPDATE tasks SET time_spent = 90 WHERE title = 'Spent only';"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 0",
+    "priority": "none",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 1",
+    "priority": "high",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 2",
+    "priority": "none",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 3",
+    "priority": "high",
+    "tags": [
+     "done"
+    ],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 4",
+    "priority": "none",
+    "tags": [],
+    "subtasks": [
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 5",
+    "priority": "high",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 6",
+    "priority": "none",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 7",
+    "priority": "high",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 8",
+    "priority": "none",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 8,
+    "title": "Finished 9",
+    "priority": "high",
+    "tags": [],
+    "subtasks": []
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET completed_at = printf('2030-01-%02dT10:00:00.000Z', id % 9 + 1) WHERE column_id = 8; UPDATE tasks SET completed_at = NULL WHERE title = 'Finished 7'; UPDATE tasks SET completed_at = '2030-01-08T23:30:00.000Z' WHERE title = 'Finished 2';"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "columnId": 4,
+    "title": "Done in home",
+    "priority": "medium"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET completed_at = '2030-01-09T08:00:00.000Z' WHERE title = 'Done in home'"
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "Standup",
+    "startAt": "2030-01-10T10:00",
+    "endAt": "2030-01-10T10:30",
+    "repeat": "weekdays"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "startAt": "2030-01-10T13:00",
+    "endAt": "2030-01-10T14:15"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "off",
+    "title": "Holiday",
+    "allDay": true,
+    "startAt": "2030-01-14",
+    "endAt": "2030-01-14"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "off",
+    "startAt": "2030-01-11T15:00",
+    "endAt": "2030-01-11T17:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "task",
+    "taskId": 5,
+    "startAt": "2030-01-11T09:00",
+    "endAt": "2030-01-11T10:30"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "task",
+    "taskId": 8,
+    "startAt": "2030-01-10T14:30",
+    "endAt": "2030-01-10T16:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "Weekend trip",
+    "allDay": true,
+    "startAt": "2030-01-12",
+    "endAt": "2030-01-13"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "Overnight",
+    "startAt": "2030-01-15T22:00",
+    "endAt": "2030-01-16T10:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "Weekly review",
+    "startAt": "2030-01-11T11:00",
+    "endAt": "2030-01-11T12:00",
+    "repeat": "weekly",
+    "repeatUntil": "2030-01-25"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "Overlap",
+    "startAt": "2030-01-10T09:30",
+    "endAt": "2030-01-10T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "task",
+    "taskId": 2,
+    "startAt": "2030-01-10T10:30",
+    "endAt": "2030-01-10T12:00"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "home",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "work open",
+  "args": [
+   {
+    "projectId": 2,
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "side open",
+  "args": [
+   {
+    "projectId": 4,
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "unknown project",
+  "args": [
+   {
+    "projectId": 999,
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "after midnight",
+  "args": [
+   {
+    "projectId": 1,
+    "now": "2030-01-10T22:30:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "next month",
+  "args": [
+   {
+    "now": "2030-03-02T11:10:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal week",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal 3 days",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z",
+    "days": 3
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal 14 days",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal midday",
+  "args": [
+   {
+    "now": "2030-01-10T10:07:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal evening",
+  "args": [
+   {
+    "now": "2030-01-10T19:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal weekend start",
+  "args": [
+   {
+    "now": "2030-01-12T09:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [
+      [
+       "01:00",
+       "05:00"
+      ]
+     ],
+     [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "11:00",
+       "16:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "15:30"
+      ]
+     ],
+     [
+      [
+       "10:00",
+       "12:00"
+      ]
+     ]
+    ],
+    "sessionMinutes": 90
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal custom week",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal dst",
+  "args": [
+   {
+    "now": "2030-03-28T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal dst after",
+  "args": [
+   {
+    "now": "2030-03-31T00:30:00.000Z",
+    "days": 4
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal oct dst",
+  "args": [
+   {
+    "now": "2030-10-25T07:00:00.000Z",
+    "days": 5
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal no hours",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z",
+    "days": 2
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "00:00",
+       "24:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal full day",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "INSERT INTO tasks (column_id, title, description, note, priority, position) WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 130) SELECT 15, 'Bulk task number ' || i, printf('%.290c', 'd') || ' end', 'note', 'medium', i * 1024 FROM n;"
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "detail dropped",
+  "args": [
+   {
+    "projectId": 4,
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "INSERT INTO tasks (column_id, title, description, note, priority, position) WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 600) SELECT 15, 'Another ' || i || ' ' || printf('%.100c', 'é'), '', '', 'high', 500000 + i FROM n;"
+  ]
+ },
+ {
+  "op": "boardContext",
+  "name": "truncated",
+  "args": [
+   {
+    "projectId": 4,
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ },
+ {
+  "op": "calendarContext",
+  "name": "cal after bulk",
+  "args": [
+   {
+    "now": "2030-01-10T07:00:00.000Z"
+   }
+  ]
+ }
+]

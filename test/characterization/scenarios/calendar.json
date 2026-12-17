@@ -1,0 +1,2040 @@
+[
+ {
+  "op": "getCalendarSettings",
+  "args": []
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "08:00",
+       "12:00"
+      ],
+      [
+       "11:00",
+       "16:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "15:30"
+      ]
+     ],
+     []
+    ],
+    "sessionMinutes": 90
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": "x"
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [],
+     [],
+     [],
+     [],
+     [],
+     "x"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "9:00",
+       "17:00"
+      ]
+     ],
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "17:00",
+       "09:00"
+      ]
+     ],
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "09:00",
+       "24:00"
+      ],
+      [
+       "10:00",
+       "11:00"
+      ]
+     ],
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ],
+      [
+       "09:00",
+       "10:00"
+      ]
+     ],
+     [],
+     [],
+     [],
+     [],
+     []
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "sessionMinutes": 10
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "sessionMinutes": 500
+   }
+  ]
+ },
+ {
+  "op": "updateCalendarSettings",
+  "args": [
+   {
+    "week": [
+     [],
+     [
+      [
+       "09:00",
+       "24:00"
+      ],
+      [
+       "10:00",
+       "11:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     [
+      [
+       "09:00",
+       "17:00"
+      ]
+     ],
+     []
+    ],
+    "sessionMinutes": "60.4"
+   }
+  ]
+ },
+ {
+  "op": "getCalendarSettings",
+  "args": []
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "estimateMinutes": 240,
+    "dueAt": "2031-03-31",
+    "priority": "high"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "estimateMinutes": 90,
+    "dueAt": "2031-03-29T12:00:00Z",
+    "priority": "urgent"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   3,
+   {
+    "estimateMinutes": 600,
+    "dueAt": "2031-04-30",
+    "startAt": "2031-03-31",
+    "priority": "low"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   4,
+   {
+    "dueAt": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Huge",
+    "estimateMinutes": 3000,
+    "dueAt": "2031-03-29",
+    "priority": "medium",
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Later",
+    "estimateMinutes": 45,
+    "priority": "none",
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "busy",
+    "title": "  Standup  ",
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T10:30"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "off",
+    "title": "Holiday",
+    "allDay": true,
+    "startAt": "2031-04-01",
+    "endAt": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "title": "Trip",
+    "allDay": true,
+    "startAt": "2031-04-03",
+    "endAt": "2031-04-04",
+    "note": "n"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "taskId": 1,
+    "startAt": "2031-03-31T13:00:00Z",
+    "endAt": "2031-03-31T15:00:00Z"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "title": "Daily DST",
+    "startAt": "2031-03-29T02:30:00Z",
+    "endAt": "2031-03-29T03:30:00Z",
+    "repeat": "daily",
+    "repeatUntil": "2031-04-02"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "title": "Weekly",
+    "startAt": "2031-10-19T09:00",
+    "endAt": "2031-10-19T10:00",
+    "repeat": "weekly"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "title": "Weekdays all-day",
+    "allDay": true,
+    "startAt": "2031-04-07",
+    "endAt": "2031-04-08",
+    "repeat": "weekdays",
+    "repeatUntil": "2031-04-30"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T09:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-04-01T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "zzz",
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "kind": "task",
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "taskId": 99,
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00",
+    "repeat": "sometimes"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00",
+    "repeat": "daily",
+    "repeatUntil": "2031-03-01"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "allDay": true,
+    "startAt": "2031-04-05",
+    "endAt": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "allDay": true,
+    "startAt": "2031-04-05",
+    "endAt": "2033-04-01"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "allDay": true
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "allDay": true,
+    "startAt": "nope"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "startAt": "garbage",
+    "endAt": "2031-03-31T11:00"
+   }
+  ]
+ },
+ {
+  "op": "createBlock",
+  "args": [
+   {
+    "title": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM blocks"
+  ]
+ },
+ {
+  "op": "createBlocks",
+  "args": [
+   [
+    {
+     "title": "ok1",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "bad",
+     "startAt": "x",
+     "endAt": "y"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM blocks"
+  ]
+ },
+ {
+  "op": "createBlocks",
+  "args": [
+   []
+  ]
+ },
+ {
+  "op": "createBlocks",
+  "args": [
+   "nope"
+  ]
+ },
+ {
+  "op": "createBlocks",
+  "args": [
+   [
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    },
+    {
+     "title": "a",
+     "startAt": "2031-05-01T10:00",
+     "endAt": "2031-05-01T11:00"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "createBlocks",
+  "args": [
+   [
+    {
+     "title": "p1",
+     "startAt": "2031-05-02T10:00",
+     "endAt": "2031-05-02T11:00"
+    },
+    {
+     "title": "p2",
+     "allDay": true,
+     "startAt": "2031-05-03"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, kind, title, all_day, start_at, end_at, repeat, repeat_until, skips FROM blocks ORDER BY id"
+  ]
+ },
+ {
+  "op": "getBlock",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getBlock",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "listBlocks",
+  "args": [
+   {
+    "from": 1932422400000,
+    "to": 1933027200000
+   }
+  ]
+ },
+ {
+  "op": "listBlocks",
+  "args": [
+   {
+    "from": 1950220800000,
+    "to": 1952035200000
+   }
+  ]
+ },
+ {
+  "op": "bookedMinutes",
+  "args": [
+   1932732000000
+  ]
+ },
+ {
+  "op": "bookedMinutes",
+  "args": [
+   1933113600000
+  ]
+ },
+ {
+  "op": "calendar",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-03"
+   }
+  ]
+ },
+ {
+  "op": "calendar",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-02-01"
+   }
+  ]
+ },
+ {
+  "op": "calendar",
+  "args": [
+   {
+    "from": "2031-01-01",
+    "to": "2031-12-31"
+   }
+  ]
+ },
+ {
+  "op": "calendar",
+  "args": [
+   {
+    "from": "x",
+    "to": "2031-12-31"
+   }
+  ]
+ },
+ {
+  "op": "calendar",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   1,
+   {
+    "title": "Standup moved",
+    "startAt": "2031-03-31T11:00",
+    "endAt": "2031-03-31T11:45"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   1,
+   {
+    "endAt": "2031-03-31T10:30"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   99,
+   {}
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   1,
+   {
+    "kind": "task"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   5,
+   {
+    "title": "only this one",
+    "startAt": "2031-03-30T05:00",
+    "endAt": "2031-03-30T06:00"
+   },
+   {
+    "occurrence": "2031-03-30"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   5,
+   {
+    "title": "nope"
+   },
+   {
+    "occurrence": "2031-05-30"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   5,
+   {
+    "startAt": "2031-03-31T04:15",
+    "endAt": "2031-03-31T05:15"
+   },
+   {
+    "occurrence": "2031-03-31",
+    "scope": "all"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   6,
+   {
+    "startAt": "2031-10-26T10:00",
+    "endAt": "2031-10-26T11:00",
+    "title": "Weekly moved"
+   },
+   {
+    "occurrence": "2031-10-26",
+    "scope": "all"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   7,
+   {
+    "startAt": "2031-04-08",
+    "endAt": "2031-04-09"
+   },
+   {
+    "occurrence": "2031-04-08",
+    "scope": "all"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   7,
+   {
+    "title": "one all-day"
+   },
+   {
+    "occurrence": "2031-04-09"
+   }
+  ]
+ },
+ {
+  "op": "updateBlock",
+  "args": [
+   6,
+   {
+    "repeat": null
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, kind, title, all_day, start_at, end_at, repeat, repeat_until, skips FROM blocks ORDER BY id"
+  ]
+ },
+ {
+  "op": "checkBlock",
+  "args": [
+   {
+    "startAt": "2031-03-31T10:00",
+    "endAt": "2031-03-31T11:00",
+    "title": " x "
+   }
+  ]
+ },
+ {
+  "op": "checkBlock",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "checkBlockUpdate",
+  "args": [
+   1,
+   {
+    "title": "checked"
+   }
+  ]
+ },
+ {
+  "op": "checkBlockUpdate",
+  "args": [
+   5,
+   {
+    "title": "c"
+   },
+   {
+    "occurrence": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "deleteBlock",
+  "args": [
+   5,
+   {
+    "occurrence": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "deleteBlock",
+  "args": [
+   5,
+   {
+    "occurrence": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "deleteBlock",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "deleteBlock",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "deleteBlock",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, skips FROM blocks WHERE repeat IS NOT NULL ORDER BY id"
+  ]
+ },
+ {
+  "op": "listBlocks",
+  "args": [
+   {
+    "from": 1932422400000,
+    "to": 1933027200000
+   }
+  ]
+ },
+ {
+  "op": "deleteTask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, task_id FROM blocks ORDER BY id"
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932369000000
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "now": 1932369000000
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932369000000,
+    "minPriority": "high"
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932369000000,
+    "taskIds": [
+     3,
+     6
+    ]
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932369000000,
+    "minPriority": "bogus"
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-12-31",
+    "now": 1932369000000
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932725220000
+   }
+  ]
+ },
+ {
+  "op": "suggestSchedule",
+  "args": [
+   {
+    "from": "2031-03-28",
+    "to": "2031-04-04",
+    "now": 1932369000000,
+    "projectId": 99
+   }
+  ]
+ },
+ {
+  "op": "timeline",
+  "args": []
+ }
+]

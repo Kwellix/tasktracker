@@ -1,0 +1,33 @@
+## Why
+
+Task Tracker’s backend, reminder delivery, and MCP tooling currently share a Node.js data layer; replacing it must preserve both stored data and existing workflows. On mobile the dashboard header overflows and the existing web app does not provide a usable install path across platforms. The dashboard also counts open tasks without offering a cross-project list, and every task detail field is always visible.
+
+## What Changes
+
+- Replace Fastify and the Node.js data layer, reminder scheduler, assistant backend, and MCP runtime with Rust. Axum serves the React app and HTTP API; an MCP stdio command shares the Rust domain layer and the existing SQLite file. Keep existing data, wire contracts, and localhost defaults.
+- **BREAKING (operator command only):** direct invocations of `node server/index.js` and `node mcp/index.js` move to the Rust commands. Preserve the `npm start`, `npm run dev`, and `npm run mcp` entry points by pointing them to Rust; Node remains a frontend build dependency, not a production backend dependency.
+- Make the PWA installable and usable in standalone mode on Android Chromium and on iOS/iPadOS Safari as well as desktop. Deliver safe updates, an offline shell and opt-in read-only offline viewing of recent task data; retain deadline notifications on supported platforms. Document secure mobile access to the local server without exposing its unauthenticated API publicly.
+- Make all Home header actions reachable without horizontal page overflow at mobile widths, including when Install and unread agent requests are visible.
+- Turn **Open tasks** into a route with cards grouped by project. Open the existing task details in place; users can follow direct links and return to their place in the list.
+- Let users hide optional fields from a task’s detail view and restore them individually through **Hidden**. Save visibility per task without changing the field values or behaviors elsewhere.
+
+## Capabilities
+
+### New Capabilities
+
+- `backend-runtime`: Rust cutover, SQLite migration and rollback, HTTP/SSE and MCP compatibility, secure deployment defaults.
+- `installable-pwa`: platform-specific installation, versioned offline shell, opt-in offline task views, and push notifications.
+- `mobile-home-header`: responsive, accessible Home navigation without clipped actions.
+- `open-tasks`: dedicated grouped list, shared task details, and navigation/synchronization behavior.
+- `task-field-visibility`: reversible, durable per-task presentation preferences.
+
+### Modified Capabilities
+
+None. This repository has no baseline OpenSpec capabilities yet.
+
+## Impact
+
+- Backend: `server/`, `mcp/`, SQLite migrations, runtime/development scripts, and existing `test/*.test.js` behavior coverage. `shared/*.js` consumers in the browser remain supported.
+- Frontend: `web/src/components/Home.jsx`, task-details components, router, Zustand state, REST/SSE client, and `web/src/pwa.js`. Production assets in `web/public/`, Vite build, and Axum routing must agree on cache and deep-link handling.
+- Existing operators need the new runtime and must back up SQLite before cutover. No mandatory change to project/task data, MCP tool inputs, reverse-proxy origin, or default database path.
+- Not in scope: accounts or public multi-user hosting, native app distribution, offline writes or conflict resolution, making hidden fields private, or redesigning the board/calendar.

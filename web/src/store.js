@@ -3,6 +3,9 @@ import { toast } from 'sonner';
 import { api } from './api';
 import { syncThemeColor } from './pwa';
 import { REPEATS } from '../../shared/repeat.js';
+import { emitChange } from './changeBus';
+import { FIELD_LABELS, withHidden } from './fieldVisibility';
+import { keepPendingHidden, keepPendingHiddenAll, visibility } from './visibility';
 
 const sortByPos = (a, b) => a.position - b.position;
 const replaceTask = (tasks, task) => tasks.map((t) => (t.id === task.id ? task : t));
@@ -28,7 +31,11 @@ export const useBoard = create((set, get) => {
   }
 
   const reconcileTask = (s, task) => ({
-    tasks: task.archived ? s.tasks.filter((t) => t.id !== task.id) : s.tasks.some((t) => t.id === task.id) ? replaceTask(s.tasks, task) : [...s.tasks, task],
+    tasks: task.archived
+      ? s.tasks.filter((t) => t.id !== task.id)
+      : s.tasks.some((t) => t.id === task.id)
+        ? replaceTask(s.tasks, keepPendingHidden(s.tasks.find((t) => t.id === task.id), task))
+        : [...s.tasks, task],
   });
 
   return {
@@ -57,15 +64,16 @@ export const useBoard = create((set, get) => {
     quickAddColumn: null,
     theme: document.documentElement.dataset.theme || 'paper',
 
-    /** Reload whatever is on screen: the home page or the open project's board. */
-    async load() {
+    /** Reload whatever is on screen: the home page or the open project's board. `notify: false` for a route switch. */
+    async load({ notify = true } = {}) {
       const { projectId, dragging } = get();
+      if (notify) emitChange();
       get().loadProposals();
       if (dragging) return;
       if (projectId == null) return get().loadHome();
       try {
         const { project, columns, tasks, tags } = await api.board(projectId);
-        if (!get().dragging && get().projectId === projectId) set({ project, columns, tasks, tags, loaded: true });
+        if (!get().dragging && get().projectId === projectId) set({ project, columns, tasks: keepPendingHiddenAll(get().tasks, tasks), tags, loaded: true });
       } catch (err) {
         if (err.status === 404) return get().openProject(null);
         toast.error(`Could not load board: ${err.message}`);
@@ -105,10 +113,10 @@ export const useBoard = create((set, get) => {
     openProject(id) {
       if (id === get().projectId) {
         if (get().pendingSelect != null) set({ selectedId: get().pendingSelect, pendingSelect: null });
-        return get().load();
+        return get().load({ notify: false });
       }
       set({ projectId: id, project: null, columns: [], tasks: [], loaded: false, query: '', dueFilter: 'all', tagFilter: [], quickAddColumn: null, selectedId: get().pendingSelect ?? null, pendingSelect: null });
-      return get().load();
+      return get().load({ notify: false });
     },
     pendingSelect: null,
 
@@ -287,6 +295,15 @@ export const useBoard = create((set, get) => {
 
     async deleteTask(id) {
       await optimistic((s) => ({ tasks: s.tasks.filter((t) => t.id !== id), selectedId: s.selectedId === id ? null : s.selectedId }), () => api.deleteTask(id));
+    },
+
+    /** Hide or restore one optional detail field of a task; only that flag is written and merged back. */
+    setFieldHidden(taskId, field, hidden) {
+      const was = !!get().tasks.find((t) => t.id === taskId)?.hiddenFields?.includes(field);
+      return visibility.request(taskId, field, hidden, was, {
+        apply: (f, h) => set((s) => ({ tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, hiddenFields: withHidden(t.hiddenFields, f, h) } : t)) })),
+        fail: (err) => toast.error(`Couldn’t change whether ${FIELD_LABELS[field]} is hidden: ${err.message}`),
+      });
     },
 
     startTimer(id) {

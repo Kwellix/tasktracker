@@ -1,0 +1,5137 @@
+[
+  {
+    "op": "getTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Welcome to your board 👋",
+      "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+      "note": "Tip: press N anywhere to add a task, / to search.",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "getTask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "getBoard",
+    "value": {
+      "project": {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": []
+      },
+      "columns": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 2,
+          "projectId": 1,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 3,
+          "projectId": 1,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 4,
+          "projectId": 1,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ],
+      "tags": []
+    }
+  },
+  {
+    "op": "getBoard",
+    "value": {
+      "project": {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": []
+      },
+      "columns": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 2,
+          "projectId": 1,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 3,
+          "projectId": 1,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 4,
+          "projectId": 1,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 3,
+          "columnId": 2,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "high",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 4,
+              "taskId": 3,
+              "title": "Add the MCP server to your agent",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 5,
+              "taskId": 3,
+              "title": "Ask it: \"what is on my board?\"",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ],
+      "tags": []
+    }
+  },
+  {
+    "op": "getBoard",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 3,
+        "columnId": 2,
+        "title": "Connect your AI agent",
+        "description": "Run the MCP server so your agent can read and update this board. See the README.",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 4,
+            "taskId": 3,
+            "title": "Add the MCP server to your agent",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 5,
+            "taskId": 3,
+            "title": "Ask it: \"what is on my board?\"",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 4,
+        "columnId": 3,
+        "title": "Waiting on someone? Park it here",
+        "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+        "note": "",
+        "priority": "none",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": null,
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 4096,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 3,
+        "columnId": 2,
+        "title": "Connect your AI agent",
+        "description": "Run the MCP server so your agent can read and update this board. See the README.",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 4,
+            "taskId": 3,
+            "title": "Add the MCP server to your agent",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 5,
+            "taskId": 3,
+            "title": "Ask it: \"what is on my board?\"",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": []
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 3,
+        "columnId": 2,
+        "title": "Connect your AI agent",
+        "description": "Run the MCP server so your agent can read and update this board. See the README.",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 4,
+            "taskId": 3,
+            "title": "Add the MCP server to your agent",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 5,
+            "taskId": 3,
+            "title": "Ask it: \"what is on my board?\"",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 4,
+        "columnId": 3,
+        "title": "Waiting on someone? Park it here",
+        "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+        "note": "",
+        "priority": "none",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": null,
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 4096,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": []
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 3,
+        "columnId": 2,
+        "title": "Connect your AI agent",
+        "description": "Run the MCP server so your agent can read and update this board. See the README.",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 4,
+            "taskId": 3,
+            "title": "Add the MCP server to your agent",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 5,
+            "taskId": 3,
+            "title": "Ask it: \"what is on my board?\"",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": []
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      },
+      {
+        "id": 2,
+        "columnId": 1,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 2048,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 1,
+        "columnId": 1,
+        "title": "Welcome to your board 👋",
+        "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+        "note": "Tip: press N anywhere to add a task, / to search.",
+        "priority": "medium",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 1024,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 1,
+            "taskId": 1,
+            "title": "Open this card",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 2,
+            "taskId": 1,
+            "title": "Tick this subtask",
+            "done": false,
+            "position": 2048
+          },
+          {
+            "id": 3,
+            "taskId": 1,
+            "title": "Drag the card to another column",
+            "done": false,
+            "position": 3072
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 5,
+      "columnId": 1,
+      "title": "A",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 6,
+      "columnId": 2,
+      "title": "B",
+      "description": "d",
+      "note": "n",
+      "priority": "high",
+      "startAt": "<date>",
+      "estimateMinutes": 90,
+      "repeat": "weekly",
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 6,
+          "taskId": 6,
+          "title": "s1",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 7,
+          "taskId": 6,
+          "title": "s2",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [
+        "t1",
+        "T2"
+      ],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 7,
+      "columnId": 1,
+      "title": "Spaced",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": "<date>",
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 4096,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 8,
+      "columnId": 1,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 9,
+      "columnId": 1,
+      "title": "Overflow",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 6144,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 10,
+      "columnId": 4,
+      "title": "Doned",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 11,
+      "columnId": 1,
+      "title": "Fortnight",
+      "description": "",
+      "note": "",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": "biweekly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 7168,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "title is required"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "title cannot be empty"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "priority must be one of none, low, medium, high, urgent"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "Invalid due date: nonsense (use YYYY-MM-DD or an ISO datetime)"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "Invalid due date: <date>"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "The start date can’t be after the deadline"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "An estimate must be a number of minutes"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "That estimate is too large (the limit is 60 working days)"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "repeat must be one of daily, weekdays, weekly, biweekly, monthly, yearly (or \"\" for none)"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "title is too long (max 500)"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "tags must be a list of names"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "Tag names can’t contain commas"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "An estimate must be a number of minutes"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "Invalid start date: nope (use YYYY-MM-DD)"
+    }
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "description is too long (max 20000)"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 11
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 7
+      }
+    ]
+  },
+  {
+    "op": "createTask",
+    "error": {
+      "status": 400,
+      "message": "subtask is too long (max 500)"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 11
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 7
+      }
+    ]
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 1,
+        "name": "t1",
+        "color": "orange",
+        "tasks": 1,
+        "projects": 0
+      },
+      {
+        "id": 2,
+        "name": "T2",
+        "color": "rose",
+        "tasks": 1,
+        "projects": 0
+      }
+    ]
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+      "note": "Tip: press N anywhere to add a task, / to search.",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "medium",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": "<date>",
+      "estimateMinutes": 45,
+      "repeat": "monthly",
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": "<date>",
+      "estimateMinutes": 45,
+      "repeat": "monthly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": "<date>",
+      "estimateMinutes": 45,
+      "repeat": "monthly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": 45,
+      "repeat": "monthly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": "monthly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": "monthly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 13,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [
+        "a",
+        "b"
+      ],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 1,
+        "name": "t1",
+        "color": "orange",
+        "tasks": 1,
+        "projects": 0
+      },
+      {
+        "id": 2,
+        "name": "T2",
+        "color": "rose",
+        "tasks": 1,
+        "projects": 0
+      }
+    ]
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "title cannot be empty"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "priority must be one of none, low, medium, high, urgent"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "Invalid due date: zzz (use YYYY-MM-DD or an ISO datetime)"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "tags must be a list of names"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "repeat must be one of daily, weekdays, weekly, biweekly, monthly, yearly (or \"\" for none)"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "An estimate must be a number of minutes"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "The start date can’t be after the deadline"
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "error": {
+      "status": 400,
+      "message": "The start date can’t be after the deadline"
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "getTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": {
+        "taskId": 3,
+        "agent": "Bot",
+        "session": "s1",
+        "note": "n",
+        "claimedAt": "<ts>",
+        "expiresAt": "<ts>"
+      }
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "getTask",
+    "value": {
+      "id": 4,
+      "columnId": 3,
+      "title": "Waiting on someone? Park it here",
+      "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 4096,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "archiveTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": true,
+      "archivedAt": "<ts>",
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 1
+      }
+    ]
+  },
+  {
+    "op": "listTasks",
+    "value": [
+      {
+        "id": 3,
+        "columnId": 2,
+        "title": "Connect your AI agent",
+        "description": "Run the MCP server so your agent can read and update this board. See the README.",
+        "note": "",
+        "priority": "high",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 3072,
+        "archived": true,
+        "archivedAt": "<ts>",
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 4,
+            "taskId": 3,
+            "title": "Add the MCP server to your agent",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 5,
+            "taskId": 3,
+            "title": "Ask it: \"what is on my board?\"",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [],
+        "claim": null
+      }
+    ]
+  },
+  {
+    "op": "getBoard",
+    "value": {
+      "project": {
+        "id": 1,
+        "name": "My Tasks",
+        "icon": "✅",
+        "color": "blue",
+        "description": "",
+        "priority": "none",
+        "hourlyRate": null,
+        "currency": "USD",
+        "position": 1024,
+        "archived": false,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "tags": []
+      },
+      "columns": [
+        {
+          "id": 1,
+          "projectId": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 2,
+          "projectId": 1,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 3,
+          "projectId": 1,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": false,
+          "isDone": false
+        },
+        {
+          "id": 4,
+          "projectId": 1,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": false,
+          "isDone": true
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "columnId": 1,
+          "title": "Renamed",
+          "description": "",
+          "note": "changed",
+          "priority": "urgent",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 1,
+              "taskId": 1,
+              "title": "Open this card",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 2,
+              "taskId": 1,
+              "title": "Tick this subtask",
+              "done": false,
+              "position": 2048
+            },
+            {
+              "id": 3,
+              "taskId": 1,
+              "title": "Drag the card to another column",
+              "done": false,
+              "position": 3072
+            }
+          ],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 5,
+          "columnId": 1,
+          "title": "A",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 3072,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 7,
+          "columnId": 1,
+          "title": "Spaced",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": "<date>",
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<ts>",
+          "dueHasTime": true,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 8,
+          "columnId": 1,
+          "title": "Local",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<ts>",
+          "dueHasTime": true,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 5120,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 9,
+          "columnId": 1,
+          "title": "Overflow",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 6144,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 11,
+          "columnId": 1,
+          "title": "Fortnight",
+          "description": "",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": "biweekly",
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 7168,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 6,
+          "columnId": 2,
+          "title": "B",
+          "description": "d",
+          "note": "n",
+          "priority": "high",
+          "startAt": "<date>",
+          "estimateMinutes": 90,
+          "repeat": "weekly",
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 2048,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [
+            {
+              "id": 6,
+              "taskId": 6,
+              "title": "s1",
+              "done": false,
+              "position": 1024
+            },
+            {
+              "id": 7,
+              "taskId": 6,
+              "title": "s2",
+              "done": false,
+              "position": 2048
+            }
+          ],
+          "tags": [
+            "t1",
+            "T2"
+          ],
+          "claim": null
+        },
+        {
+          "id": 4,
+          "columnId": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 4096,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 2,
+          "columnId": 3,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "",
+          "priority": "low",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": "<date>",
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 5120,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": null,
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        },
+        {
+          "id": 10,
+          "columnId": 4,
+          "title": "Doned",
+          "description": "",
+          "note": "",
+          "priority": "none",
+          "startAt": null,
+          "estimateMinutes": null,
+          "repeat": null,
+          "dueAt": null,
+          "dueHasTime": false,
+          "timeSpent": 0,
+          "timerStartedAt": null,
+          "position": 1024,
+          "archived": false,
+          "archivedAt": null,
+          "completedAt": "<ts>",
+          "createdAt": "<ts>",
+          "updatedAt": "<ts>",
+          "subtasks": [],
+          "tags": [],
+          "claim": null
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "t1",
+          "color": "orange",
+          "tasks": 1,
+          "projects": 0
+        },
+        {
+          "id": 2,
+          "name": "T2",
+          "color": "rose",
+          "tasks": 1,
+          "projects": 0
+        }
+      ]
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Open",
+      "color": "blue",
+      "position": 1024,
+      "hidden": true,
+      "isDone": false
+    }
+  },
+  {
+    "op": "archiveTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateColumn",
+    "value": {
+      "id": 1,
+      "projectId": 1,
+      "name": "Open",
+      "color": "blue",
+      "position": 1024,
+      "hidden": false,
+      "isDone": false
+    }
+  },
+  {
+    "op": "archiveTask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "archiveTask",
+    "value": {
+      "id": 3,
+      "columnId": 2,
+      "title": "Connect your AI agent",
+      "description": "Run the MCP server so your agent can read and update this board. See the README.",
+      "note": "",
+      "priority": "high",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 4096,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 4,
+          "taskId": 3,
+          "title": "Add the MCP server to your agent",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 5,
+          "taskId": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createProject",
+    "value": {
+      "id": 2,
+      "name": "P2",
+      "icon": "📋",
+      "color": "blue",
+      "description": "",
+      "priority": "none",
+      "hourlyRate": null,
+      "currency": "USD",
+      "position": 2048,
+      "archived": false,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "tags": []
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 3072,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 6,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 2,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "error": {
+      "status": 404,
+      "message": "Column 99 not found"
+    }
+  },
+  {
+    "op": "moveTask",
+    "error": {
+      "status": 404,
+      "message": "Project 99 not found"
+    }
+  },
+  {
+    "op": "moveTask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 12,
+      "columnId": 1,
+      "title": "Squeeze",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 8192,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 7,
+      "columnId": 1,
+      "title": "Spaced",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": "<date>",
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 1029,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 5,
+        "column_id": 1,
+        "position": 10
+      },
+      {
+        "id": 7,
+        "column_id": 1,
+        "position": 1029
+      },
+      {
+        "id": 1,
+        "column_id": 1,
+        "position": 2048
+      },
+      {
+        "id": 8,
+        "column_id": 1,
+        "position": 5120
+      },
+      {
+        "id": 9,
+        "column_id": 1,
+        "position": 6144
+      },
+      {
+        "id": 11,
+        "column_id": 1,
+        "position": 7168
+      },
+      {
+        "id": 12,
+        "column_id": 1,
+        "position": 8192
+      },
+      {
+        "id": 6,
+        "column_id": 2,
+        "position": 10.0000001
+      },
+      {
+        "id": 3,
+        "column_id": 2,
+        "position": 4096
+      },
+      {
+        "id": 4,
+        "column_id": 3,
+        "position": 4096
+      },
+      {
+        "id": 2,
+        "column_id": 3,
+        "position": 5120
+      },
+      {
+        "id": 10,
+        "column_id": 4,
+        "position": 1024
+      }
+    ]
+  },
+  {
+    "op": "startTimer",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": "<ts>",
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "startTimer",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": "<ts>",
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "stopTimer",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 90,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "stopTimer",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 90,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "Open this card",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "startTimer",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "stopTimer",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "sql",
+    "value": null
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 5,
+      "columnId": 4,
+      "title": "A",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 30,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 5,
+      "columnId": 4,
+      "title": "A",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 30,
+      "timerStartedAt": null,
+      "position": 0,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 13,
+      "columnId": 1,
+      "title": "Rep",
+      "description": "desc",
+      "note": "",
+      "priority": "high",
+      "startAt": "<date>",
+      "estimateMinutes": 30,
+      "repeat": "daily",
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 9216,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 8,
+          "taskId": 13,
+          "title": "a",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 9,
+          "taskId": 13,
+          "title": "b",
+          "done": false,
+          "position": 2048
+        }
+      ],
+      "tags": [
+        "rt"
+      ],
+      "claim": null
+    }
+  },
+  {
+    "op": "completeTask",
+    "value": {
+      "id": 8,
+      "columnId": 4,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": -1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 13,
+        "title": "Rep",
+        "repeat": "daily",
+        "repeat_of": null,
+        "column_id": 1,
+        "estimate_minutes": 30,
+        "priority": "high",
+        "description": "desc"
+      }
+    ]
+  },
+  {
+    "op": "completeTask",
+    "value": {
+      "id": 8,
+      "columnId": 4,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": -1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 13,
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "task_id": 13,
+        "title": "a"
+      },
+      {
+        "task_id": 13,
+        "title": "b"
+      }
+    ]
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 8,
+      "columnId": 1,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 10240,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 13,
+        "repeat": "daily",
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "completeTask",
+    "value": {
+      "id": 8,
+      "columnId": 4,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": -1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 9,
+      "columnId": 1,
+      "title": "Overflow",
+      "description": "",
+      "note": "touched",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 6144,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 13,
+        "repeat": "daily",
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "moveTask",
+    "value": {
+      "id": 8,
+      "columnId": 1,
+      "title": "Local",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 10240,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 13,
+        "repeat": "daily",
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 14,
+      "columnId": 1,
+      "title": "Weekly dateless",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": "weekly",
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 11264,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "completeTask",
+    "value": {
+      "id": 10,
+      "columnId": 4,
+      "title": "Doned",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": -1024,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 14,
+        "due_at": null,
+        "start_at": null,
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "createTask",
+    "value": {
+      "id": 15,
+      "columnId": 1,
+      "title": "Timed",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": "<date>",
+      "estimateMinutes": null,
+      "repeat": "monthly",
+      "dueAt": "<ts>",
+      "dueHasTime": true,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 12288,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "completeTask",
+    "value": {
+      "id": 12,
+      "columnId": 4,
+      "title": "Squeeze",
+      "description": "",
+      "note": "",
+      "priority": "none",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": -2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": "<ts>",
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 15,
+        "due_has_time": 1,
+        "repeat_of": null
+      }
+    ]
+  },
+  {
+    "op": "appendNote",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "first line",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "appendNote",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "first line\nsecond",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "updateTask",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "trailing   \n\n",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "appendNote",
+    "value": {
+      "id": 2,
+      "columnId": 3,
+      "title": "Try a theme",
+      "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+      "note": "trailing\nthird",
+      "priority": "low",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": "<date>",
+      "dueHasTime": false,
+      "timeSpent": 0,
+      "timerStartedAt": null,
+      "position": 5120,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "appendNote",
+    "error": {
+      "status": 400,
+      "message": "text cannot be empty"
+    }
+  },
+  {
+    "op": "appendNote",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "appendNote",
+    "error": {
+      "status": 400,
+      "message": "text is required"
+    }
+  },
+  {
+    "op": "addSubtask",
+    "value": {
+      "id": 10,
+      "taskId": 2,
+      "title": "x",
+      "done": false,
+      "position": 1024
+    }
+  },
+  {
+    "op": "addSubtask",
+    "error": {
+      "status": 400,
+      "message": "title cannot be empty"
+    }
+  },
+  {
+    "op": "addSubtask",
+    "error": {
+      "status": 404,
+      "message": "Task 99 not found"
+    }
+  },
+  {
+    "op": "addSubtask",
+    "error": {
+      "status": 400,
+      "message": "title is required"
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "value": {
+      "id": 1,
+      "taskId": 1,
+      "title": "renamed",
+      "done": true,
+      "position": 1024
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "value": {
+      "id": 1,
+      "taskId": 1,
+      "title": "renamed",
+      "done": false,
+      "position": 1024
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "error": {
+      "status": 400,
+      "message": "title cannot be empty"
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "error": {
+      "status": 404,
+      "message": "Subtask 999 not found"
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "value": {
+      "id": 2,
+      "taskId": 1,
+      "title": "Tick this subtask",
+      "done": false,
+      "position": 3072
+    }
+  },
+  {
+    "op": "updateSubtask",
+    "value": {
+      "id": 2,
+      "taskId": 1,
+      "title": "Tick this subtask",
+      "done": false,
+      "position": 1024
+    }
+  },
+  {
+    "op": "getTask",
+    "value": {
+      "id": 1,
+      "columnId": 1,
+      "title": "Renamed",
+      "description": "",
+      "note": "changed",
+      "priority": "urgent",
+      "startAt": null,
+      "estimateMinutes": null,
+      "repeat": null,
+      "dueAt": null,
+      "dueHasTime": false,
+      "timeSpent": 90,
+      "timerStartedAt": null,
+      "position": 2048,
+      "archived": false,
+      "archivedAt": null,
+      "completedAt": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "subtasks": [
+        {
+          "id": 2,
+          "taskId": 1,
+          "title": "Tick this subtask",
+          "done": false,
+          "position": 1024
+        },
+        {
+          "id": 1,
+          "taskId": 1,
+          "title": "renamed",
+          "done": false,
+          "position": 2048
+        },
+        {
+          "id": 3,
+          "taskId": 1,
+          "title": "Drag the card to another column",
+          "done": false,
+          "position": 3072
+        }
+      ],
+      "tags": [],
+      "claim": null
+    }
+  },
+  {
+    "op": "deleteSubtask",
+    "value": {
+      "deleted": 1,
+      "taskId": 1
+    }
+  },
+  {
+    "op": "deleteSubtask",
+    "error": {
+      "status": 404,
+      "message": "Subtask 1 not found"
+    }
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "id": 2,
+        "task_id": 1,
+        "position": 1024
+      },
+      {
+        "id": 3,
+        "task_id": 1,
+        "position": 3072
+      },
+      {
+        "id": 10,
+        "task_id": 2,
+        "position": 1024
+      },
+      {
+        "id": 4,
+        "task_id": 3,
+        "position": 1024
+      },
+      {
+        "id": 5,
+        "task_id": 3,
+        "position": 2048
+      },
+      {
+        "id": 6,
+        "task_id": 6,
+        "position": 1024
+      },
+      {
+        "id": 7,
+        "task_id": 6,
+        "position": 2048
+      },
+      {
+        "id": 8,
+        "task_id": 13,
+        "position": 1024
+      },
+      {
+        "id": 9,
+        "task_id": 13,
+        "position": 2048
+      }
+    ]
+  },
+  {
+    "op": "dueSoon",
+    "value": [
+      {
+        "id": 13,
+        "columnId": 1,
+        "title": "Rep",
+        "description": "desc",
+        "note": "",
+        "priority": "high",
+        "startAt": "<date>",
+        "estimateMinutes": 30,
+        "repeat": "daily",
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 9216,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 8,
+            "taskId": 13,
+            "title": "a",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 9,
+            "taskId": 13,
+            "title": "b",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [
+          "rt"
+        ],
+        "claim": null,
+        "columnName": "Open",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      },
+      {
+        "id": 2,
+        "columnId": 3,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "trailing\nthird",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 5120,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 10,
+            "taskId": 2,
+            "title": "x",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [],
+        "claim": null,
+        "columnName": "Follow-up",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      }
+    ]
+  },
+  {
+    "op": "dueSoon",
+    "value": [
+      {
+        "id": 13,
+        "columnId": 1,
+        "title": "Rep",
+        "description": "desc",
+        "note": "",
+        "priority": "high",
+        "startAt": "<date>",
+        "estimateMinutes": 30,
+        "repeat": "daily",
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 9216,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 8,
+            "taskId": 13,
+            "title": "a",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 9,
+            "taskId": 13,
+            "title": "b",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [
+          "rt"
+        ],
+        "claim": null,
+        "columnName": "Open",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      },
+      {
+        "id": 2,
+        "columnId": 3,
+        "title": "Try a theme",
+        "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+        "note": "trailing\nthird",
+        "priority": "low",
+        "startAt": null,
+        "estimateMinutes": null,
+        "repeat": null,
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 5120,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 10,
+            "taskId": 2,
+            "title": "x",
+            "done": false,
+            "position": 1024
+          }
+        ],
+        "tags": [],
+        "claim": null,
+        "columnName": "Follow-up",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      },
+      {
+        "id": 15,
+        "columnId": 1,
+        "title": "Timed",
+        "description": "",
+        "note": "",
+        "priority": "none",
+        "startAt": "<date>",
+        "estimateMinutes": null,
+        "repeat": "monthly",
+        "dueAt": "<ts>",
+        "dueHasTime": true,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 12288,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [],
+        "tags": [],
+        "claim": null,
+        "columnName": "Open",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      }
+    ]
+  },
+  {
+    "op": "dueSoon",
+    "value": [
+      {
+        "id": 13,
+        "columnId": 1,
+        "title": "Rep",
+        "description": "desc",
+        "note": "",
+        "priority": "high",
+        "startAt": "<date>",
+        "estimateMinutes": 30,
+        "repeat": "daily",
+        "dueAt": "<date>",
+        "dueHasTime": false,
+        "timeSpent": 0,
+        "timerStartedAt": null,
+        "position": 9216,
+        "archived": false,
+        "archivedAt": null,
+        "completedAt": null,
+        "createdAt": "<ts>",
+        "updatedAt": "<ts>",
+        "subtasks": [
+          {
+            "id": 8,
+            "taskId": 13,
+            "title": "a",
+            "done": false,
+            "position": 1024
+          },
+          {
+            "id": 9,
+            "taskId": 13,
+            "title": "b",
+            "done": false,
+            "position": 2048
+          }
+        ],
+        "tags": [
+          "rt"
+        ],
+        "claim": null,
+        "columnName": "Open",
+        "project": {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue"
+        }
+      }
+    ]
+  },
+  {
+    "op": "deleteTask",
+    "value": {
+      "deleted": 2
+    }
+  },
+  {
+    "op": "deleteTask",
+    "error": {
+      "status": 404,
+      "message": "Task 2 not found"
+    }
+  },
+  {
+    "op": "listTags",
+    "value": [
+      {
+        "id": 3,
+        "name": "rt",
+        "color": "teal",
+        "tasks": 1,
+        "projects": 0
+      },
+      {
+        "id": 1,
+        "name": "t1",
+        "color": "orange",
+        "tasks": 1,
+        "projects": 0
+      },
+      {
+        "id": 2,
+        "name": "T2",
+        "color": "rose",
+        "tasks": 1,
+        "projects": 0
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "value": [
+      {
+        "n": 0
+      }
+    ]
+  }
+]

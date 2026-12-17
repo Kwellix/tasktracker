@@ -1,0 +1,3316 @@
+[
+  {
+    "op": "initialize",
+    "serverInfo": {
+      "name": "tasktracker",
+      "version": "1.0.0"
+    },
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "instructions": "Task Tracker is the user's local task board. Read freely. By default the user approves changes: write tools then return a request id instead of changing the board, and the change appears once the user taps Apply in the app. Batch related changes into as few calls as you can, tell the user what you asked for, and use get_request to see whether it was applied (and the ids of anything created). Before working on a task for a while, call claim_task so the user and other agents see it is in progress; it expires on its own and is released when the task is done. The calendar (get_calendar) has the user’s working hours, meetings, booked task time and time off; use plan_time to fit tasks into free time rather than working out times yourself."
+  },
+  {
+    "op": "tools",
+    "tools": [
+      {
+        "name": "get_board",
+        "title": "Get board overview",
+        "description": "Overview of one project's board: every visible column and its tasks (id, title, priority, deadline, subtask progress). Call list_projects first if there are several projects.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "list_tasks",
+        "title": "Find tasks",
+        "description": "Search/filter tasks across all projects, or one project. Use due_within_days or overdue to find deadlines (completed tasks are excluded from deadline filters).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Limit to one project (name or id). Omit to search every project.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "column": {
+              "description": "Column name or id (needs project when using a name)",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "query": {
+              "description": "Text to match in title, description, note, subtasks or tags",
+              "type": "string"
+            },
+            "tag": {
+              "description": "Only tasks with this tag (case-insensitive)",
+              "type": "string"
+            },
+            "due_within_days": {
+              "description": "Only open tasks due within this many days (includes overdue)",
+              "type": "number",
+              "minimum": 0
+            },
+            "overdue": {
+              "description": "Only open tasks that are past their deadline",
+              "type": "boolean"
+            },
+            "include_archived": {
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "get_task",
+        "title": "Get task details",
+        "description": "Full details of one task: description, note, subtasks (with subtask ids), deadline and time spent.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "create_task",
+        "title": "Create task",
+        "description": "Create a task in a project. Defaults to the first open (non-done) column of the default project.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "description": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "column": {
+              "description": "Column name (e.g. \"In Progress\") or id",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "due": {
+              "type": "string",
+              "description": "Deadline as YYYY-MM-DD (whole day) or an ISO datetime, e.g. <date>T17:00"
+            },
+            "subtasks": {
+              "description": "Checklist items to create with the task",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "start": {
+              "type": "string",
+              "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+            },
+            "estimate": {
+              "type": "string",
+              "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "update_task",
+        "title": "Update task",
+        "description": "Edit task fields. Only provided fields change. Pass due: \"\" to clear the deadline. To add to the note without overwriting, use append_note. Use add_tags/remove_tags to change some tags, or tags to replace them all.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string"
+            },
+            "note": {
+              "description": "Replaces the whole note",
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "due": {
+              "description": "YYYY-MM-DD or ISO datetime; empty string clears it",
+              "type": "string"
+            },
+            "start": {
+              "type": "string",
+              "description": "Start date as YYYY-MM-DD (shows the task as a span on the timeline); empty string clears it"
+            },
+            "estimate": {
+              "type": "string",
+              "description": "Estimate: a size XS (30m), S (1h), M (4h), L (1d = 8h), XL (3d), or an amount like \"2h\", \"90m\", \"1d 4h\". Empty string clears it."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "tags": {
+              "description": "Replaces all tags ([] removes them)",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "add_tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "remove_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "move_task",
+        "title": "Move task",
+        "description": "Move a task to another column (e.g. \"In Progress\", \"Follow-up\"), or to another project with `project`. Moving to a project without a column keeps the same-named column when it exists.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "column": {
+              "description": "Column name or id; required unless project is given",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "project": {
+              "description": "Move to this project (name or id). Omit to stay in the current project.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "position": {
+              "description": "Where in the column (default bottom)",
+              "type": "string",
+              "enum": [
+                "top",
+                "bottom"
+              ]
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "complete_task",
+        "title": "Complete task",
+        "description": "Mark a task done by moving it to the done column. Optionally record a completion note.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "note": {
+              "description": "Appended to the task note, e.g. a summary of what was done",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "archive_task",
+        "title": "Archive or restore task",
+        "description": "Archive a task (hides it from the board, recoverable) or restore it with archived: false.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "archived": {
+              "default": true,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "append_note",
+        "title": "Append to note",
+        "description": "Add a timestamped line to a task note — good for progress logs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "text"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "add_subtasks",
+        "title": "Add subtasks",
+        "description": "Add one or more checklist subtasks to a task.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "titles": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "task_id",
+            "titles"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "update_subtask",
+        "title": "Update subtask",
+        "description": "Check/uncheck or rename a subtask. Subtask ids are shown in get_task as (id).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "done": {
+              "type": "boolean"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "delete_subtask",
+        "title": "Delete subtask",
+        "description": "Remove a subtask from its task.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "destructiveHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "track_time",
+        "title": "Start/stop time tracking",
+        "description": "Start or stop the time-spent timer on a task. Moving a task to the done column stops it automatically.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "start",
+                "stop"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "action"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "list_projects",
+        "title": "List projects",
+        "description": "Every project with task counts per column, overdue and due-this-week numbers. The first active project is the default for other tools.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "include_archived": {
+              "type": "boolean"
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "create_project",
+        "title": "Create project",
+        "description": "Create a new project with its own board (columns: Open, In Progress, Follow-up, Done).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "icon": {
+              "description": "A single emoji, e.g. 🚀",
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "update_project",
+        "title": "Update project",
+        "description": "Rename a project or change its icon, description, priority or tags. Only provided fields change.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "icon": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "hourly_rate": {
+              "description": "Hourly rate for cost estimates; null removes it",
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "currency": {
+              "description": "3-letter currency code, e.g. USD, EUR, INR",
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 3
+            },
+            "tags": {
+              "description": "Replaces all tags ([] removes them)",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "add_tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Tag names, e.g. [\"design\", \"q4\"]. New tags are created automatically."
+            },
+            "remove_tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "get_request",
+        "title": "Check a change request",
+        "description": "When the user approves changes in the app, write tools return a request id. Use this to see whether it was applied or dismissed, and the ids of anything it created.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Request id returned by a write tool"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "list_tags",
+        "title": "List tags",
+        "description": "Every tag with how many active tasks and projects use it. Filter tasks by tag with list_tasks.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "list_columns",
+        "title": "List columns",
+        "description": "Columns of a project with ids, including hidden ones and which one counts as \"done\".",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "description": "Project name (fuzzy, e.g. \"website\") or id. Defaults to the first project on the home page.",
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "get_calendar",
+        "title": "Get calendar",
+        "description": "The user's working hours and calendar, day by day: blocks (meetings, booked task time, time off, with block ids), free time, and whether the estimated work that's due fits. Use before planning or booking time.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "description": "How many days from today (default 7)",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "readOnlyHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "plan_time",
+        "title": "Plan tasks into free time",
+        "description": "Suggest a schedule: fits open tasks' remaining estimates into free working time between from and to, most important first (priority, then deadline), never after a deadline, in sessions no longer than the user’s setting. Each session becomes task time on the calendar once approved; it also says what didn’t fit and which tasks need an estimate.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "description": "First day, YYYY-MM-DD (default today)",
+              "type": "string"
+            },
+            "to": {
+              "description": "Last day, YYYY-MM-DD (default the end of this week)",
+              "type": "string"
+            },
+            "priority": {
+              "description": "Only tasks of this priority or higher, e.g. \"high\" includes urgent",
+              "type": "string",
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high",
+                "urgent"
+              ]
+            },
+            "project": {
+              "description": "Only tasks in this project",
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "tasks": {
+              "description": "Only these task ids",
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "block_time",
+        "title": "Block time on the calendar",
+        "description": "Add a block: a meeting or appointment (busy), time to work on a task (task, with task_id), or time off (off). Blocks can repeat.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "description": "Default: task when task_id is given, otherwise busy",
+              "type": "string",
+              "enum": [
+                "busy",
+                "task",
+                "off"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "start": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "end": {
+              "type": "string",
+              "description": "End time (for all-day blocks the last day, included)"
+            },
+            "all_day": {
+              "type": "boolean"
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "repeat_until": {
+              "description": "Last day a repeating block happens, YYYY-MM-DD",
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "update_block",
+        "title": "Move or edit a calendar block",
+        "description": "Change a block’s time, title, kind, repeat or note. For a repeating block, occurrence picks one event (scope \"one\" changes only that one, \"all\" the whole series).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Block id, from get_calendar"
+            },
+            "occurrence": {
+              "description": "The day (YYYY-MM-DD) of the event of a repeating block",
+              "type": "string"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "one",
+                "all"
+              ]
+            },
+            "title": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "busy",
+                "task",
+                "off"
+              ],
+              "description": "busy = meetings and appointments, task = time booked for a task, off = time off"
+            },
+            "start": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "end": {
+              "type": "string",
+              "description": "Local time as YYYY-MM-DDTHH:MM (or an ISO datetime). For all-day blocks, a date YYYY-MM-DD."
+            },
+            "repeat": {
+              "type": "string",
+              "description": "Repeat: daily, weekdays, weekly, biweekly, monthly or yearly. Finishing the task adds the next one with its dates moved on. Empty string stops repeating."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "delete_block",
+        "title": "Remove a calendar block",
+        "description": "Remove a block. For a repeating block, pass occurrence (YYYY-MM-DD) to remove just that event.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "occurrence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "annotations": {
+          "destructiveHint": true
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "claim_task",
+        "title": "Mark a task as being worked on",
+        "description": "Show the user and other agents that you are working on a task. It never blocks anyone and needs no approval. It lasts 30 minutes and renews whenever you change that task; it is released when the task is done or archived, when you call release_task, or when you disconnect.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            },
+            "note": {
+              "description": "What you are doing, e.g. \"writing the API docs\"",
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      },
+      {
+        "name": "release_task",
+        "title": "Stop working on a task",
+        "description": "Remove your \"working on it\" marker from a task, e.g. when you stop without finishing.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Task id (the number after #)"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "execution": {
+          "taskSupport": "forbidden"
+        }
+      }
+    ]
+  },
+  {
+    "tool": "list_projects",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "✅ My Tasks (id 1) [default] — 4 task(s): Open 2 · In Progress 1 · Follow-up 1 · Done 0 — 3 due this week"
+      }
+    ]
+  },
+  {
+    "tool": "get_board",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "# ✅ My Tasks (project id 1)\n\n## Open (id 1) — 2 task(s)\n- #1 Welcome to your board 👋 [medium] (Due today) {0/3 subtasks}\n- #2 Try a theme [low] (Due in 2 days · Sat)\n\n## In Progress (id 2) — 1 task(s)\n- #3 Connect your AI agent [high] (Due next week · Dec 24) {0/2 subtasks}\n\n## Follow-up (id 3) — 1 task(s)\n- #4 Waiting on someone? Park it here\n\n## Done (id 4, done column) — 0 task(s)"
+      }
+    ]
+  },
+  {
+    "tool": "get_board",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "# ✅ My Tasks (project id 1)\n\n## Open (id 1) — 2 task(s)\n- #1 Welcome to your board 👋 [medium] (Due today) {0/3 subtasks}\n- #2 Try a theme [low] (Due in 2 days · Sat)\n\n## In Progress (id 2) — 1 task(s)\n- #3 Connect your AI agent [high] (Due next week · Dec 24) {0/2 subtasks}\n\n## Follow-up (id 3) — 1 task(s)\n- #4 Waiting on someone? Park it here\n\n## Done (id 4, done column) — 0 task(s)"
+      }
+    ]
+  },
+  {
+    "tool": "get_board",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: No project matching \"nowhere\". Projects: My Tasks"
+      }
+    ]
+  },
+  {
+    "tool": "list_columns",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- Open (id 1)\n- In Progress (id 2)\n- Follow-up (id 3)\n- Done (id 4) [done]"
+      }
+    ]
+  },
+  {
+    "tool": "list_columns",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- Open (id 1)\n- In Progress (id 2)\n- Follow-up (id 3)\n- Done (id 4) [done]"
+      }
+    ]
+  },
+  {
+    "tool": "list_tags",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "No tags yet."
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "#1 Welcome to your board 👋\nproject: My Tasks\ncolumn: Open\npriority: medium\ntags: none\nstart: none\nestimate: none\nrepeats: no\ndue: <date> — Due today\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\nClick any card to open it. Everything autosaves — there is no Save button.\n\nnote:\nTip: press N anywhere to add a task, / to search.\n\nsubtasks:\n  [ ] (1) Open this card\n  [ ] (2) Tick this subtask\n  [ ] (3) Drag the card to another column"
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "#3 Connect your AI agent\nproject: My Tasks\ncolumn: In Progress\npriority: high\ntags: none\nstart: none\nestimate: none\nrepeats: no\ndue: <date> — Due next week · Dec 24\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\nRun the MCP server so your agent can read and update this board. See the README.\n\nsubtasks:\n  [ ] (4) Add the MCP server to your agent\n  [ ] (5) Ask it: \"what is on my board?\""
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Task 999 not found"
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_task: Invalid input: expected number, received NaN at id"
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_task: Invalid input: expected number, received NaN at id"
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- #1 Welcome to your board 👋 [medium] (Due today) {0/3 subtasks} — My Tasks / Open\n- #2 Try a theme [low] (Due in 2 days · Sat) — My Tasks / Open\n- #3 Connect your AI agent [high] (Due next week · Dec 24) {0/2 subtasks} — My Tasks / In Progress\n- #4 Waiting on someone? Park it here — My Tasks / Follow-up"
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- #2 Try a theme [low] (Due in 2 days · Sat) — My Tasks / Open"
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- #1 Welcome to your board 👋 [medium] (Due today) {0/3 subtasks} — My Tasks / Open\n- #2 Try a theme [low] (Due in 2 days · Sat) — My Tasks / Open\n- #3 Connect your AI agent [high] (Due next week · Dec 24) {0/2 subtasks} — My Tasks / In Progress"
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "No matching tasks."
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "No matching tasks."
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "No matching tasks."
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool list_tasks: Too small: expected number to be >=0 at due_within_days\nToo small: expected number to be >=1 at limit"
+      }
+    ]
+  },
+  {
+    "tool": "list_tasks",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: No project matching \"nowhere\". Projects: My Tasks"
+      }
+    ]
+  },
+  {
+    "tool": "nope",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Tool nope not found"
+      }
+    ]
+  },
+  {
+    "tool": "create_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool create_task: Invalid input: expected string, received undefined at title"
+      }
+    ]
+  },
+  {
+    "tool": "create_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool create_task: Invalid option: expected one of \"none\"|\"low\"|\"medium\"|\"high\"|\"urgent\" at priority"
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: There’s no project called “nowhere”."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "You're marked as working on #2 until <time> (renews as you work)."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "You're marked as working on #2 until <time> (renews as you work)."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "MCP error -32602: Input validation error: Invalid arguments for tool claim_task: Too big: expected string to have <=200 characters at note"
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "rows": [
+      {
+        "tasks": 4,
+        "proposals": 0,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "tool": "create_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 1):\n- Create “Write docs” in ✅ My Tasks › In Progress · high priority · ~2h · starts Wed, Jan 2 · due Jan 5, 2030 · every week · 2 subtasks · #docs #q4\n\nNothing has changed yet. Call get_request with id 1 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 2):\n- Edit #2 Try a theme: priority → urgent, remove deadline, tags: add #x\n\nNothing has changed yet. Call get_request with id 2 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "complete_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 3):\n- Add note #1 Welcome to your board 👋: “all done”\n- Complete #1 Welcome to your board 👋\n\nNothing has changed yet. Call get_request with id 3 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 4):\n- Move #3 Connect your AI agent: In Progress → Done\n\nNothing has changed yet. Call get_request with id 4 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: It didn’t say which column or project to move to."
+      }
+    ]
+  },
+  {
+    "tool": "archive_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 5):\n- Archive #4 Waiting on someone? Park it here (you can restore it from the archive)\n\nNothing has changed yet. Call get_request with id 5 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "append_note",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 6):\n- Add note #2 Try a theme: “[<stamp>] progress”\n\nNothing has changed yet. Call get_request with id 6 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "add_subtasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 7):\n- Add subtasks #2 Try a theme: “s1”, “s2”\n\nNothing has changed yet. Call get_request with id 7 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "update_subtask",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 8):\n- Edit subtask “Open this card” on #1 Welcome to your board 👋: tick\n\nNothing has changed yet. Call get_request with id 8 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "delete_subtask",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 9):\n- Delete subtask “Tick this subtask” from #1 Welcome to your board 👋\n\nNothing has changed yet. Call get_request with id 9 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "create_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 10):\n- Create project 🌱 Garden (with the four default columns) · #home\n\nNothing has changed yet. Call get_request with id 10 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 11):\n- Edit project ✅ My Tasks: priority → high, tags: add #main\n\nNothing has changed yet. Call get_request with id 11 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 12):\n- Block time “Standup” · Mon, Jan 7, 9:00 AM – 9:30 AM (30m) · every day · until Fri, Jan 18\n\nNothing has changed yet. Call get_request with id 12 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Task #999 doesn’t exist."
+      }
+    ]
+  },
+  {
+    "op": "rows",
+    "rows": [
+      {
+        "tasks": 4,
+        "proposals": 12,
+        "projects": 1
+      }
+    ]
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Request 1 is still waiting for the user's approval."
+      }
+    ]
+  },
+  {
+    "tool": "get_request",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Request 999 not found"
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Create",
+          "summary": "“Write docs” in ✅ My Tasks › In Progress · high priority · ~2h · starts Wed, Jan 2 · due Jan 5, 2030 · every week · 2 subtasks · #docs #q4",
+          "taskId": 5
+        }
+      ]
+    }
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user applied request 1:\n- Create “Write docs” in ✅ My Tasks › In Progress · high priority · ~2h · starts Wed, Jan 2 · due Jan 5, 2030 · every week · 2 subtasks · #docs #q4 → task #5"
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Complete",
+          "summary": "#1 Welcome to your board 👋",
+          "taskId": 1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user applied request 3:\n- Complete #1 Welcome to your board 👋 → task #1\n(1 change was left out by the user)"
+      }
+    ]
+  },
+  {
+    "op": "dismiss",
+    "status": "dismissed",
+    "result": null
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user dismissed request 2. Nothing was changed."
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Move",
+          "summary": "#3 Connect your AI agent: In Progress → Done",
+          "taskId": 3
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Archive",
+          "summary": "#4 Waiting on someone? Park it here (you can restore it from the archive)",
+          "taskId": 4
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Add note",
+          "summary": "#2 Try a theme: “[<stamp>] progress”",
+          "taskId": 2
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Add subtasks",
+          "summary": "#2 Try a theme: “s1”, “s2”"
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Edit subtask",
+          "summary": "“Open this card” on #1 Welcome to your board 👋: tick"
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Create project",
+          "summary": "🌱 Garden (with the four default columns) · #home",
+          "projectId": 2
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Edit project",
+          "summary": "✅ My Tasks: priority → high, tags: add #main",
+          "projectId": 1
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Block time",
+          "summary": "“Standup” · Mon, Jan 7, 9:00 AM – 9:30 AM (30m) · every day · until Fri, Jan 18",
+          "blockId": 1
+        }
+      ]
+    }
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user applied request 10:\n- Create project 🌱 Garden (with the four default columns) · #home → project id 2"
+      }
+    ]
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user applied request 12:\n- Block time “Standup” · Mon, Jan 7, 9:00 AM – 9:30 AM (30m) · every day · until Fri, Jan 18 → block 1"
+      }
+    ]
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Request 9 is still waiting for the user's approval."
+      }
+    ]
+  },
+  {
+    "tool": "list_projects",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "✅ My Tasks (id 1) [default] [high priority] #main — 4 task(s): Open 1 · In Progress 1 · Follow-up 0 · Done 2 — 1 due this week — ~2h estimated work left\n🌱 Garden (id 2) #home — 0 task(s): Open 0 · In Progress 0 · Follow-up 0 · Done 0"
+      }
+    ]
+  },
+  {
+    "tool": "get_board",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "# 🌱 Garden (project id 2)\n\n## Open (id 5) — 0 task(s)\n\n## In Progress (id 6) — 0 task(s)\n\n## Follow-up (id 7) — 0 task(s)\n\n## Done (id 8, done column) — 0 task(s)"
+      }
+    ]
+  },
+  {
+    "op": "settings",
+    "value": "auto"
+  },
+  {
+    "tool": "create_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Created in Garden / Open:\n#6 Auto task\nproject: Garden\ncolumn: Open\npriority: low\ntags: a, b\nstart: <date>\nestimate: 1d 4h\nrepeats: daily\ndue: <ts> — Due Feb 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n\nsubtasks:\n  [ ] (10) one"
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "#6 Auto task\nproject: Garden\ncolumn: Open\npriority: low\ntags: a, b\nstart: <date>\nestimate: 1d 4h\nrepeats: daily\ndue: <ts> — Due Feb 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n\nsubtasks:\n  [ ] (10) one"
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#6 Auto task 2\nproject: Garden\ncolumn: Open\npriority: low\ntags: z\nstart: <date>\nestimate: 1d 4h\nrepeats: daily\ndue: <ts> — Due Feb 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n\nsubtasks:\n  [ ] (10) one"
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#6 Auto task 2\nproject: Garden\ncolumn: Open\npriority: high\ntags: y\nstart: <date>\nestimate: none\nrepeats: daily\ndue: <date> — Due Mar 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n\nsubtasks:\n  [ ] (10) one"
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: “bogus” isn’t an estimate. Try M, 2h, 90m or 1d."
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#6 Auto task 2\nproject: Garden\ncolumn: Open\npriority: high\ntags: y\nstart: none\nestimate: none\nrepeats: daily\ndue: <date> — Due Mar 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n\nsubtasks:\n  [ ] (10) one"
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#2 Try a theme\nproject: My Tasks\ncolumn: Open\npriority: low\ntags: none\nstart: none\nestimate: 3h\nrepeats: no\ndue: <date> — Due in 2 days · Sat\ntime spent: <dur>\nworking on it: Characterization since <ts> (“renewed”)\n\ndescription:\nUse the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.\n\nnote:\n[<stamp>] progress\n\nsubtasks:\n  [ ] (8) s1\n  [ ] (9) s2"
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#3 Connect your AI agent\nproject: My Tasks\ncolumn: Done\npriority: low\ntags: none\nstart: none\nestimate: 1d\nrepeats: no\ndue: <date> — Due next week · Dec 24\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\nRun the MCP server so your agent can read and update this board. See the README.\n\nsubtasks:\n  [ ] (4) Add the MCP server to your agent\n  [ ] (5) Ask it: \"what is on my board?\""
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Moved #6 \"Auto task 2\" to In Progress."
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Moved #6 \"Auto task 2\" to My Tasks · In Progress."
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Say which column or project to move to."
+      }
+    ]
+  },
+  {
+    "tool": "move_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: No column matching \"nope\". Columns: Open, In Progress, Follow-up, Done"
+      }
+    ]
+  },
+  {
+    "tool": "append_note",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Note on #6 is now:\nnn\n[<stamp>] log"
+      }
+    ]
+  },
+  {
+    "tool": "add_subtasks",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "#6 Auto task 2\nproject: My Tasks\ncolumn: In Progress\npriority: high\ntags: y\nstart: none\nestimate: none\nrepeats: daily\ndue: <date> — Due Mar 1, 2030\ntime spent: <dur>\nworking on it: nobody\n\ndescription:\ndesc\n\nnote:\nnn\n[<stamp>] log\n\nsubtasks:\n  [ ] (10) one\n  [ ] (11) x\n  [ ] (12) y"
+      }
+    ]
+  },
+  {
+    "tool": "update_subtask",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "[x] (9) X! — on task #2"
+      }
+    ]
+  },
+  {
+    "tool": "delete_subtask",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Deleted subtask 10 from task #6."
+      }
+    ]
+  },
+  {
+    "tool": "delete_subtask",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Subtask 999 not found"
+      }
+    ]
+  },
+  {
+    "tool": "track_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Timer running on #6. Total so far: <dur>."
+      }
+    ]
+  },
+  {
+    "tool": "track_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Timer stopped on #6. Total so far: <dur>."
+      }
+    ]
+  },
+  {
+    "tool": "track_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Timer stopped on #6. Total so far: <dur>."
+      }
+    ]
+  },
+  {
+    "tool": "complete_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Completed #6 \"Auto task 2\" → Done. It repeats daily, so the next one was added."
+      }
+    ]
+  },
+  {
+    "tool": "complete_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Completed #6 \"Auto task 2\" → Done."
+      }
+    ]
+  },
+  {
+    "tool": "archive_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Archived #7 \"Auto task 2\"."
+      }
+    ]
+  },
+  {
+    "tool": "archive_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Restored #7 \"Auto task 2\"."
+      }
+    ]
+  },
+  {
+    "tool": "create_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Created project 🚀 Side (id 3) tagged x."
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated project 🚀 Side (id 3). Priority: low. Tags: quirk."
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated project 🚀 Side 2 (id 3). Priority: low. Tags: t1, t2."
+      }
+    ]
+  },
+  {
+    "tool": "create_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Created in Side 2 / Open:\n#8 Costed\nproject: Side 2\ncolumn: Open\npriority: urgent\ntags: none\nstart: none\nestimate: 6h\nrepeats: no\ndue: none\ntime spent: <dur>\nworking on it: nobody"
+      }
+    ]
+  },
+  {
+    "tool": "list_projects",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "✅ My Tasks (id 1) [default] [high priority] #main — 6 task(s): Open 2 · In Progress 1 · Follow-up 0 · Done 3 — 1 due this week — ~5h estimated work left\n🌱 Garden (id 2) #home — 0 task(s): Open 0 · In Progress 0 · Follow-up 0 · Done 0\n🚀 Side 2 (id 3) [low priority] #t1 #t2 — 1 task(s): Open 1 · In Progress 0 · Follow-up 0 · Done 0 — ~6h estimated work left (~€300 at €50/h)"
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated project 🚀 Side 2 (id 3). Priority: low. Tags: t1, t2."
+      }
+    ]
+  },
+  {
+    "tool": "update_project",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated project 🚀 Side 2 (id 3). Priority: low. Tags: t2."
+      }
+    ]
+  },
+  {
+    "tool": "list_projects",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "✅ My Tasks (id 1) [default] [high priority] #main — 6 task(s): Open 2 · In Progress 1 · Follow-up 0 · Done 3 — 1 due this week — ~5h estimated work left\n🌱 Garden (id 2) #home — 0 task(s): Open 0 · In Progress 0 · Follow-up 0 · Done 0\n🚀 Side 2 (id 3) [low priority] #t2 — 1 task(s): Open 1 · In Progress 0 · Follow-up 0 · Done 0 — ~6h estimated work left"
+      }
+    ]
+  },
+  {
+    "tool": "list_tags",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "- #docs — 1 task(s), 0 project(s)\n- #home — 0 task(s), 1 project(s)\n- #main — 0 task(s), 1 project(s)\n- #q4 — 1 task(s), 0 project(s)\n- #t2 — 0 task(s), 1 project(s)\n- #y — 2 task(s), 0 project(s)"
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Block time: “Dentist” · Tue, Jan 8, 10:00 AM – 11:00 AM (1h) (block 2)"
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Book time: #2 Try a theme · Wed, Jan 9, 1:00 PM – 3:00 PM (2h) (block 3)"
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Time off: “Time off” · Sat, Jan 12 – Sun, Jan 13 (block 4)"
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Nothing was changed. A block has to end after it starts."
+      }
+    ]
+  },
+  {
+    "tool": "update_block",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Edit block: “Dentist”: → Tue, Jan 8, 10:30 AM – 11:30 AM, title → “Dentist!”"
+      }
+    ]
+  },
+  {
+    "tool": "update_block",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Edit block: “Standup” (only on Wed, Jan 9): → Wed, Jan 9, 9:00 AM – 9:30 AM, title → “Standup (moved)”"
+      }
+    ]
+  },
+  {
+    "tool": "delete_block",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Removed #2 Try a theme · Wed, Jan 9, 1:00 PM – 3:00 PM."
+      }
+    ]
+  },
+  {
+    "tool": "delete_block",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Removed “Standup” on Thu, Jan 10 only."
+      }
+    ]
+  },
+  {
+    "tool": "delete_block",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Nothing was changed. Calendar block 999 doesn’t exist."
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Updated:\n#2 Try a theme\nproject: My Tasks\ncolumn: Open\npriority: low\ntags: none\nstart: none\nestimate: 3h\nrepeats: no\ndue: none\ntime spent: <dur>\nworking on it: Characterization since <ts> (“renewed”)\n\ndescription:\nUse the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.\n\nnote:\n[<stamp>] progress\n\nsubtasks:\n  [ ] (8) s1\n  [x] (9) X!"
+      }
+    ]
+  },
+  {
+    "tool": "plan_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Booked 2 session(s):\n- #2 Try a theme · Mon, Jan 14, 9:30 AM – 11:30 AM (2h) (block 6)\n- #2 Try a theme · Tue, Jan 15, 9:30 AM – 10:30 AM (1h) (block 7)"
+      }
+    ]
+  },
+  {
+    "tool": "plan_time",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: No open tasks match, so there’s nothing to plan."
+      }
+    ]
+  },
+  {
+    "tool": "plan_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Booked 5 session(s):\n- #8 Costed · Mon, Jan 28, 9:00 AM – 11:00 AM (2h) (block 8)\n- #8 Costed · Mon, Jan 28, 11:00 AM – 1:00 PM (2h) (block 9)\n- #2 Try a theme · Mon, Jan 28, 1:00 PM – 3:00 PM (2h) (block 10)\n- #8 Costed · Tue, Jan 29, 9:00 AM – 11:00 AM (2h) (block 11)\n- #2 Try a theme · Tue, Jan 29, 11:00 AM – 12:00 PM (1h) (block 12)\nNot planned: #5 Write docs: 2h doesn’t fit before its deadline\nNot planned: No estimate, so not planned: #7 Auto task 2"
+      }
+    ]
+  },
+  {
+    "op": "settings",
+    "value": "ask"
+  },
+  {
+    "tool": "plan_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 13):\n- Book time #2 Try a theme · Mon, Feb 4, 9:00 AM – 11:00 AM (2h)\n- Book time #2 Try a theme · Tue, Feb 5, 9:00 AM – 10:00 AM (1h)\n\nNothing has changed yet. Call get_request with id 13 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "block_time",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 14):\n- Block time “Asked” · Mon, Feb 4, 9:00 AM – 10:00 AM (1h)\n\nNothing has changed yet. Call get_request with id 14 later to see whether it was applied."
+      }
+    ]
+  },
+  {
+    "tool": "delete_block",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Calendar block 999 doesn’t exist."
+      }
+    ]
+  },
+  {
+    "op": "approve",
+    "status": "applied",
+    "result": {
+      "applied": [
+        {
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Mon, Feb 4, 9:00 AM – 11:00 AM (2h)",
+          "blockId": 13
+        },
+        {
+          "verb": "Book time",
+          "summary": "#2 Try a theme · Tue, Feb 5, 9:00 AM – 10:00 AM (1h)",
+          "blockId": 14
+        }
+      ]
+    }
+  },
+  {
+    "op": "approve",
+    "error": {
+      "status": 409,
+      "message": "This request was already applied."
+    }
+  },
+  {
+    "op": "approve",
+    "error": {
+      "status": 404,
+      "message": "Request 999 not found"
+    }
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "The user applied request 13:\n- Book time #2 Try a theme · Mon, Feb 4, 9:00 AM – 11:00 AM (2h) → block 13\n- Book time #2 Try a theme · Tue, Feb 5, 9:00 AM – 10:00 AM (1h) → block 14"
+      }
+    ]
+  },
+  {
+    "tool": "get_request",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Request 14 is still waiting for the user's approval."
+      }
+    ]
+  },
+  {
+    "op": "other_claim",
+    "held": false
+  },
+  {
+    "tool": "claim_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Other Bot is already working on #5 (“busy”). Consider another task, or check with the user."
+      }
+    ]
+  },
+  {
+    "tool": "update_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Waiting for the user's approval in Task Tracker (request 15):\n- Edit #5 Write docs: priority → low\n\nNothing has changed yet. Call get_request with id 15 later to see whether it was applied."
+      },
+      {
+        "type": "text",
+        "text": "Heads-up: Other Bot is working on #5 (“busy”)."
+      }
+    ]
+  },
+  {
+    "tool": "release_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "You weren't marked as working on #5."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: #3 is already done."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: #4 is archived."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: #1 is already done."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": true,
+    "content": [
+      {
+        "type": "text",
+        "text": "Error: Task 999 not found"
+      }
+    ]
+  },
+  {
+    "tool": "release_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "Released #2."
+      }
+    ]
+  },
+  {
+    "tool": "release_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "You weren't marked as working on #2."
+      }
+    ]
+  },
+  {
+    "tool": "claim_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "You're marked as working on #2 until <time> (renews as you work)."
+      }
+    ]
+  },
+  {
+    "tool": "get_task",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "#5 Write docs\nproject: My Tasks\ncolumn: In Progress\npriority: high\ntags: docs, q4\nstart: <date>\nestimate: 2h\nrepeats: weekly\ndue: <date> — Due Jan 5, 2030\ntime spent: <dur>\nworking on it: Other Bot since <ts> (“busy”)\n\ndescription:\nd\n\nnote:\nn\n\nsubtasks:\n  [ ] (6) Outline\n  [ ] (7) Draft"
+      }
+    ]
+  },
+  {
+    "tool": "get_board",
+    "isError": false,
+    "content": [
+      {
+        "type": "text",
+        "text": "# ✅ My Tasks (project id 1)\n\n## Open (id 1) — 2 task(s)\n- #2 Try a theme [low] {1/2 subtasks} ~3h (🤖 Characterization is working on it)\n- #7 Auto task 2 [high] (Due Mar 2, 2030) {0/2 subtasks} #y ↻ daily\n\n## In Progress (id 2) — 1 task(s)\n- #5 Write docs [high] (Due Jan 5, 2030) {0/2 subtasks} #docs #q4 ~2h ↻ weekly (🤖 Other Bot is working on it)\n\n## Follow-up (id 3) — 0 task(s)\n\n## Done (id 4, done column) — 3 task(s)\n- #6 Auto task 2 [high] {0/2 subtasks} #y\n- #1 Welcome to your board 👋 [medium] {1/3 subtasks}\n- #3 Connect your AI agent [low] {0/2 subtasks} ~1d"
+      }
+    ]
+  },
+  {
+    "op": "claims",
+    "rows": [
+      {
+        "task_id": 2,
+        "agent": "Characterization",
+        "note": "again",
+        "session": "<mcp>"
+      },
+      {
+        "task_id": 5,
+        "agent": "Other Bot",
+        "note": "busy",
+        "session": "other-session"
+      }
+    ]
+  },
+  {
+    "op": "dump",
+    "tables": {
+      "blocks": [
+        {
+          "id": 1,
+          "kind": "busy",
+          "title": "Standup",
+          "note": "",
+          "task_id": null,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": "daily",
+          "repeat_until": "<date>",
+          "skips": "[\"<date>\",\"<date>\"]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 2,
+          "kind": "busy",
+          "title": "Dentist!",
+          "note": "",
+          "task_id": null,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 4,
+          "kind": "off",
+          "title": "",
+          "note": "trip",
+          "task_id": null,
+          "all_day": 1,
+          "start_at": "<date>",
+          "end_at": "<date>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 5,
+          "kind": "busy",
+          "title": "Standup (moved)",
+          "note": "",
+          "task_id": null,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 6,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 7,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 8,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 8,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 9,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 8,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 10,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 11,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 8,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 12,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 13,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        },
+        {
+          "id": 14,
+          "kind": "task",
+          "title": "",
+          "note": "",
+          "task_id": 2,
+          "all_day": 0,
+          "start_at": "<ts>",
+          "end_at": "<ts>",
+          "repeat": null,
+          "repeat_until": null,
+          "skips": "[]",
+          "created_at": "<ts>",
+          "updated_at": "<ts>"
+        }
+      ],
+      "claims": [
+        {
+          "task_id": 2,
+          "agent": "Characterization",
+          "session": "<session>",
+          "note": "again",
+          "claimed_at": "<ts>",
+          "expires_at": "<ts>"
+        },
+        {
+          "task_id": 5,
+          "agent": "Other Bot",
+          "session": "other-session",
+          "note": "busy",
+          "claimed_at": "<ts>",
+          "expires_at": "<ts>"
+        }
+      ],
+      "columns": [
+        {
+          "id": 1,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 2,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 3,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 4,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": 0,
+          "is_done": 1,
+          "created_at": "<ts>",
+          "project_id": 1
+        },
+        {
+          "id": 5,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 2
+        },
+        {
+          "id": 6,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 2
+        },
+        {
+          "id": 7,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 2
+        },
+        {
+          "id": 8,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": 0,
+          "is_done": 1,
+          "created_at": "<ts>",
+          "project_id": 2
+        },
+        {
+          "id": 9,
+          "name": "Open",
+          "color": "blue",
+          "position": 1024,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 3
+        },
+        {
+          "id": 10,
+          "name": "In Progress",
+          "color": "amber",
+          "position": 2048,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 3
+        },
+        {
+          "id": 11,
+          "name": "Follow-up",
+          "color": "violet",
+          "position": 3072,
+          "hidden": 0,
+          "is_done": 0,
+          "created_at": "<ts>",
+          "project_id": 3
+        },
+        {
+          "id": 12,
+          "name": "Done",
+          "color": "green",
+          "position": 4096,
+          "hidden": 0,
+          "is_done": 1,
+          "created_at": "<ts>",
+          "project_id": 3
+        }
+      ],
+      "project_tags": [
+        {
+          "project_id": 1,
+          "tag_id": 4
+        },
+        {
+          "project_id": 2,
+          "tag_id": 3
+        },
+        {
+          "project_id": 3,
+          "tag_id": 12
+        }
+      ],
+      "projects": [
+        {
+          "id": 1,
+          "name": "My Tasks",
+          "icon": "✅",
+          "color": "blue",
+          "description": "",
+          "position": 1024,
+          "archived": 0,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "priority": "high",
+          "hourly_rate": null,
+          "currency": "USD"
+        },
+        {
+          "id": 2,
+          "name": "Garden",
+          "icon": "🌱",
+          "color": "blue",
+          "description": "",
+          "position": 2048,
+          "archived": 0,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "priority": "none",
+          "hourly_rate": null,
+          "currency": "USD"
+        },
+        {
+          "id": 3,
+          "name": "Side 2",
+          "icon": "🚀",
+          "color": "blue",
+          "description": "s",
+          "position": 3072,
+          "archived": 0,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "priority": "low",
+          "hourly_rate": null,
+          "currency": "EUR"
+        }
+      ],
+      "proposals": [
+        {
+          "id": 1,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"create_task\",\"title\":\"Write docs\",\"project\":\"My Tasks\",\"description\":\"d\",\"note\":\"n\",\"column\":\"In Progress\",\"priority\":\"high\",\"due\":\"<date>\",\"start\":\"<date>\",\"estimate\":\"2h\",\"repeat\":\"weekly\",\"subtasks\":[\"Outline\",\"Draft\"],\"tags\":[\"docs\",\"q4\"]}]",
+          "items": "[{\"ok\":true,\"verb\":\"Create\",\"summary\":\"“Write docs” in ✅ My Tasks › In Progress · high priority · ~2h · starts Wed, Jan 2 · due Jan 5, 2030 · every week · 2 subtasks · #docs #q4\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Create\",\"summary\":\"“Write docs” in ✅ My Tasks › In Progress · high priority · ~2h · starts Wed, Jan 2 · due Jan 5, 2030 · every week · 2 subtasks · #docs #q4\",\"taskId\":5}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 2,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"update_task\",\"task\":2,\"priority\":\"urgent\",\"due\":\"\",\"add_tags\":[\"x\"]}]",
+          "items": "[{\"ok\":true,\"verb\":\"Edit\",\"summary\":\"#2 Try a theme: priority → urgent, remove deadline, tags: add #x\"}]",
+          "status": "dismissed",
+          "result": null,
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[{\"priority\":\"low\",\"due\":\"<date>\",\"tags\":\"\"}]"
+        },
+        {
+          "id": 3,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"add_note\",\"task\":1,\"text\":\"all done\"},{\"type\":\"complete_task\",\"task\":1}]",
+          "items": "[{\"ok\":true,\"verb\":\"Add note\",\"summary\":\"#1 Welcome to your board 👋: “all done”\"},{\"ok\":true,\"verb\":\"Complete\",\"summary\":\"#1 Welcome to your board 👋\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Complete\",\"summary\":\"#1 Welcome to your board 👋\",\"taskId\":1}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null,{\"column\":1}]"
+        },
+        {
+          "id": 4,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"move_task\",\"task\":3,\"column\":\"Done\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Move\",\"summary\":\"#3 Connect your AI agent: In Progress → Done\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Move\",\"summary\":\"#3 Connect your AI agent: In Progress → Done\",\"taskId\":3}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[{\"column\":2}]"
+        },
+        {
+          "id": 5,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"archive_task\",\"task\":4}]",
+          "items": "[{\"ok\":true,\"verb\":\"Archive\",\"summary\":\"#4 Waiting on someone? Park it here (you can restore it from the archive)\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Archive\",\"summary\":\"#4 Waiting on someone? Park it here (you can restore it from the archive)\",\"taskId\":4}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[{\"archived\":false}]"
+        },
+        {
+          "id": 6,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"add_note\",\"task\":2,\"text\":\"[<stamp>] progress\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Add note\",\"summary\":\"#2 Try a theme: “[<stamp>] progress”\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Add note\",\"summary\":\"#2 Try a theme: “[<stamp>] progress”\",\"taskId\":2}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 7,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"add_subtasks\",\"task\":2,\"subtasks\":[\"s1\",\"s2\"]}]",
+          "items": "[{\"ok\":true,\"verb\":\"Add subtasks\",\"summary\":\"#2 Try a theme: “s1”, “s2”\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Add subtasks\",\"summary\":\"#2 Try a theme: “s1”, “s2”\"}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 8,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"update_subtask\",\"subtask_id\":1,\"done\":true}]",
+          "items": "[{\"ok\":true,\"verb\":\"Edit subtask\",\"summary\":\"“Open this card” on #1 Welcome to your board 👋: tick\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Edit subtask\",\"summary\":\"“Open this card” on #1 Welcome to your board 👋: tick\"}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[{\"subtask\":\"Open this card\\u0000false\"}]"
+        },
+        {
+          "id": 9,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"delete_subtask\",\"subtask_id\":2}]",
+          "items": "[{\"ok\":true,\"verb\":\"Delete subtask\",\"summary\":\"“Tick this subtask” from #1 Welcome to your board 👋\"}]",
+          "status": "pending",
+          "result": null,
+          "created_at": "<ts>",
+          "decided_at": null,
+          "session": "<session>",
+          "basis": "[{\"subtask\":\"Tick this subtask\\u0000false\"}]"
+        },
+        {
+          "id": 10,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"create_project\",\"name\":\"Garden\",\"icon\":\"🌱\",\"tags\":[\"home\"]}]",
+          "items": "[{\"ok\":true,\"verb\":\"Create project\",\"summary\":\"🌱 Garden (with the four default columns) · #home\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Create project\",\"summary\":\"🌱 Garden (with the four default columns) · #home\",\"projectId\":2}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 11,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"update_project\",\"project\":1,\"priority\":\"high\",\"add_tags\":[\"main\"]}]",
+          "items": "[{\"ok\":true,\"verb\":\"Edit project\",\"summary\":\"✅ My Tasks: priority → high, tags: add #main\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Edit project\",\"summary\":\"✅ My Tasks: priority → high, tags: add #main\",\"projectId\":1}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[{\"priority\":\"none\",\"tags\":\"\"}]"
+        },
+        {
+          "id": 12,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"create_block\",\"kind\":\"busy\",\"title\":\"Standup\",\"start\":\"<date>T09:00\",\"end\":\"<date>T09:30\",\"repeat\":\"daily\",\"repeat_until\":\"<date>\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Block time\",\"summary\":\"“Standup” · Mon, Jan 7, 9:00 AM – 9:30 AM (30m) · every day · until Fri, Jan 18\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Block time\",\"summary\":\"“Standup” · Mon, Jan 7, 9:00 AM – 9:30 AM (30m) · every day · until Fri, Jan 18\",\"blockId\":1}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 13,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"create_block\",\"kind\":\"task\",\"task\":2,\"start\":\"<ts>\",\"end\":\"<ts>\"},{\"type\":\"create_block\",\"kind\":\"task\",\"task\":2,\"start\":\"<ts>\",\"end\":\"<ts>\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Book time\",\"summary\":\"#2 Try a theme · Mon, Feb 4, 9:00 AM – 11:00 AM (2h)\"},{\"ok\":true,\"verb\":\"Book time\",\"summary\":\"#2 Try a theme · Tue, Feb 5, 9:00 AM – 10:00 AM (1h)\"}]",
+          "status": "applied",
+          "result": "{\"applied\":[{\"verb\":\"Book time\",\"summary\":\"#2 Try a theme · Mon, Feb 4, 9:00 AM – 11:00 AM (2h)\",\"blockId\":13},{\"verb\":\"Book time\",\"summary\":\"#2 Try a theme · Tue, Feb 5, 9:00 AM – 10:00 AM (1h)\",\"blockId\":14}]}",
+          "created_at": "<ts>",
+          "decided_at": "<ts>",
+          "session": "<session>",
+          "basis": "[null,null]"
+        },
+        {
+          "id": 14,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"create_block\",\"kind\":\"busy\",\"title\":\"Asked\",\"start\":\"<date>T09:00\",\"end\":\"<date>T10:00\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Block time\",\"summary\":\"“Asked” · Mon, Feb 4, 9:00 AM – 10:00 AM (1h)\"}]",
+          "status": "pending",
+          "result": null,
+          "created_at": "<ts>",
+          "decided_at": null,
+          "session": "<session>",
+          "basis": "[null]"
+        },
+        {
+          "id": 15,
+          "agent": "Characterization",
+          "actions": "[{\"type\":\"update_task\",\"task\":5,\"priority\":\"low\"}]",
+          "items": "[{\"ok\":true,\"verb\":\"Edit\",\"summary\":\"#5 Write docs: priority → low\"}]",
+          "status": "pending",
+          "result": null,
+          "created_at": "<ts>",
+          "decided_at": null,
+          "session": "<session>",
+          "basis": "[{\"priority\":\"high\"}]"
+        }
+      ],
+      "push_subscriptions": [],
+      "reminders_sent": [],
+      "subtasks": [
+        {
+          "id": 1,
+          "task_id": 1,
+          "title": "Open this card",
+          "done": 1,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 2,
+          "task_id": 1,
+          "title": "Tick this subtask",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 3,
+          "task_id": 1,
+          "title": "Drag the card to another column",
+          "done": 0,
+          "position": 3072,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 4,
+          "task_id": 3,
+          "title": "Add the MCP server to your agent",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 5,
+          "task_id": 3,
+          "title": "Ask it: \"what is on my board?\"",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 6,
+          "task_id": 5,
+          "title": "Outline",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 7,
+          "task_id": 5,
+          "title": "Draft",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 8,
+          "task_id": 2,
+          "title": "s1",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 9,
+          "task_id": 2,
+          "title": "X!",
+          "done": 1,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 11,
+          "task_id": 6,
+          "title": "x",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 12,
+          "task_id": 6,
+          "title": "y",
+          "done": 0,
+          "position": 3072,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 13,
+          "task_id": 7,
+          "title": "x",
+          "done": 0,
+          "position": 1024,
+          "created_at": "<ts>"
+        },
+        {
+          "id": 14,
+          "task_id": 7,
+          "title": "y",
+          "done": 0,
+          "position": 2048,
+          "created_at": "<ts>"
+        }
+      ],
+      "tags": [
+        {
+          "id": 1,
+          "name": "docs",
+          "color": "green",
+          "created_at": "<ts>"
+        },
+        {
+          "id": 2,
+          "name": "q4",
+          "color": "green",
+          "created_at": "<ts>"
+        },
+        {
+          "id": 3,
+          "name": "home",
+          "color": "violet",
+          "created_at": "<ts>"
+        },
+        {
+          "id": 4,
+          "name": "main",
+          "color": "blue",
+          "created_at": "<ts>"
+        },
+        {
+          "id": 8,
+          "name": "y",
+          "color": "blue",
+          "created_at": "<ts>"
+        },
+        {
+          "id": 12,
+          "name": "t2",
+          "color": "rose",
+          "created_at": "<ts>"
+        }
+      ],
+      "task_tags": [
+        {
+          "task_id": 5,
+          "tag_id": 1
+        },
+        {
+          "task_id": 5,
+          "tag_id": 2
+        },
+        {
+          "task_id": 6,
+          "tag_id": 8
+        },
+        {
+          "task_id": 7,
+          "tag_id": 8
+        }
+      ],
+      "tasks": [
+        {
+          "id": 1,
+          "column_id": 4,
+          "title": "Welcome to your board 👋",
+          "description": "Click any card to open it. Everything autosaves — there is no Save button.",
+          "note": "Tip: press N anywhere to add a task, / to search.",
+          "priority": "medium",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 1024,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": "<ts>",
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 2,
+          "column_id": 1,
+          "title": "Try a theme",
+          "description": "Use the palette icon in the top bar — Paper, Old Money, Nord, Midnight and more.",
+          "note": "[<stamp>] progress",
+          "priority": "low",
+          "due_at": null,
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 2048,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": 180,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 3,
+          "column_id": 4,
+          "title": "Connect your AI agent",
+          "description": "Run the MCP server so your agent can read and update this board. See the README.",
+          "note": "",
+          "priority": "low",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 2048,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": "<ts>",
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": 480,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 4,
+          "column_id": 3,
+          "title": "Waiting on someone? Park it here",
+          "description": "Follow-up is for tasks that are blocked or waiting. Rename or remove any column from its ⋯ menu.",
+          "note": "",
+          "priority": "none",
+          "due_at": null,
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 4096,
+          "archived": 1,
+          "archived_at": "<ts>",
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 5,
+          "column_id": 2,
+          "title": "Write docs",
+          "description": "d",
+          "note": "n",
+          "priority": "high",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 4096,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": "<date>",
+          "estimate_minutes": 120,
+          "repeat": "weekly",
+          "repeat_of": null
+        },
+        {
+          "id": 6,
+          "column_id": 4,
+          "title": "Auto task 2",
+          "description": "desc",
+          "note": "nn\n[<stamp>] log\nwrapped up",
+          "priority": "high",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 0,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": "<ts>",
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": null,
+          "repeat_of": null
+        },
+        {
+          "id": 7,
+          "column_id": 1,
+          "title": "Auto task 2",
+          "description": "desc",
+          "note": "",
+          "priority": "high",
+          "due_at": "<date>",
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 3072,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": null,
+          "repeat": "daily",
+          "repeat_of": null
+        },
+        {
+          "id": 8,
+          "column_id": 9,
+          "title": "Costed",
+          "description": "",
+          "note": "",
+          "priority": "urgent",
+          "due_at": null,
+          "due_has_time": 0,
+          "time_spent": 0,
+          "timer_started_at": null,
+          "position": 1024,
+          "archived": 0,
+          "archived_at": null,
+          "completed_at": null,
+          "created_at": "<ts>",
+          "updated_at": "<ts>",
+          "start_at": null,
+          "estimate_minutes": 360,
+          "repeat": null,
+          "repeat_of": null
+        }
+      ]
+    }
+  },
+  {
+    "op": "close"
+  },
+  {
+    "op": "claims",
+    "rows": [
+      {
+        "task_id": 5,
+        "agent": "Other Bot",
+        "note": "busy",
+        "session": "other-session"
+      }
+    ]
+  }
+]

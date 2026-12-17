@@ -132,7 +132,7 @@ export function Dialog({ open, onOpenChange, title, description, children, class
   );
 }
 
-export function Sheet({ open, onOpenChange, title, children, width = 560, header }) {
+export function Sheet({ open, onOpenChange, title, children, width = 560, header, onCloseAutoFocus }) {
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
@@ -145,6 +145,7 @@ export function Sheet({ open, onOpenChange, title, children, width = 560, header
             e.preventDefault();
             e.currentTarget.focus();
           }}
+          onCloseAutoFocus={onCloseAutoFocus}
           tabIndex={-1}
           style={{ width: `min(100vw, ${width}px)` }}
           className="anim-sheet fixed inset-y-0 right-0 z-50 flex flex-col border-l border-line bg-card shadow-pop outline-none"

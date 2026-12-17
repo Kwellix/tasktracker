@@ -28,13 +28,14 @@ export function ClaimChip({ claim }) {
   );
 }
 
-export function ClaimBanner({ task }) {
+/** `onReleased` refreshes whatever screen shows the task (defaults to reloading the board). */
+export function ClaimBanner({ task, onReleased = () => useBoard.getState().load() }) {
   const c = useActiveClaim(task.claim);
   if (!c) return null;
   const release = async () => {
     try {
       await api.releaseClaim(task.id);
-      useBoard.getState().load();
+      onReleased();
       toast.success('Released. Other agents won’t be warned about this card any more.');
     } catch (e) {
       toast.error(e.message);

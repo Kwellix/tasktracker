@@ -1,0 +1,1341 @@
+[
+ {
+  "op": "getTask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "getBoard",
+  "args": []
+ },
+ {
+  "op": "getBoard",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getBoard",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "board"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "theme"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "x"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "archived": "all"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "projectId": 1,
+    "columnId": 2
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "dueWithinDays": 3
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "dueWithinDays": 0
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "overdue": true
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "limit": 2
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "limit": "1"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "A"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "B",
+    "description": "d",
+    "note": "n",
+    "priority": "high",
+    "startAt": "2031-01-01",
+    "dueAt": "2031-02-03",
+    "estimateMinutes": "90",
+    "repeat": "weekly",
+    "subtasks": [
+     "s1",
+     " ",
+     "s2"
+    ],
+    "tags": [
+     "t1",
+     "T2"
+    ],
+    "columnId": 2,
+    "placement": "top"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "  Spaced  ",
+    "dueAt": "2031-02-03T10:00:00Z",
+    "startAt": "2031-02-01T08:00:00Z"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Local",
+    "dueAt": "2031-02-03T10:00"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Overflow",
+    "dueAt": "2031-02-30"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Doned",
+    "columnId": 4
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Fortnight",
+    "repeat": "every other week",
+    "estimateMinutes": 0,
+    "priority": "low"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {}
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "  "
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "priority": "bogus"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "dueAt": "nonsense"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "dueAt": "2031-13-40"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "startAt": "2031-05-01",
+    "dueAt": "2031-04-01"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "estimateMinutes": -5
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "estimateMinutes": 99999
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "repeat": "sometimes"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "columnId": 99
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "projectId": 99
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "tags": "abc"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "tags": [
+     "a,b"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "estimateMinutes": "abc"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "startAt": "nope"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "x",
+    "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM tasks"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM subtasks"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Rolled back",
+    "subtasks": [
+     "ok",
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    ],
+    "tags": [
+     "rb"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM tasks"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM subtasks"
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "title": "Renamed"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "description": null,
+    "note": "changed"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "priority": "urgent",
+    "dueAt": "2031-05-05",
+    "startAt": "2031-05-01",
+    "estimateMinutes": "45",
+    "repeat": "Every Month"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "dueAt": null
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "dueAt": ""
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "startAt": ""
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "estimateMinutes": null
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "estimateMinutes": 0
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "repeat": null
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "repeat": ""
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "timeSpent": "12.6"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "timeSpent": -5
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "timeSpent": "abc"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "tags": [
+     "a",
+     "b"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "tags": []
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "title": ""
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "priority": "nope"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "dueAt": "zzz"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "tags": "x"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "repeat": "nope"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "estimateMinutes": -1
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "columnId": 99
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "startAt": "2031-06-01",
+    "dueAt": "2031-01-01"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {}
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   99,
+   {
+    "title": "x"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "columnId": 3
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "columnId": 3
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "columnId": "3"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   3,
+   {
+    "dueAt": "2031-07-01"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   3,
+   {
+    "startAt": "2031-08-01"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "INSERT INTO claims (task_id, agent, session, note, claimed_at, expires_at) VALUES (3, 'Bot', 's1', 'n', strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now','+10 minutes'))"
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "INSERT INTO claims (task_id, agent, session, note, claimed_at, expires_at) VALUES (4, 'Old', 's2', 'n', '2000-01-01T00:00:00.000Z', '2000-01-01T00:30:00.000Z')"
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   4
+  ]
+ },
+ {
+  "op": "archiveTask",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM claims"
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "archived": true
+   }
+  ]
+ },
+ {
+  "op": "getBoard",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "hidden": true
+   }
+  ]
+ },
+ {
+  "op": "archiveTask",
+  "args": [
+   3,
+   false
+  ]
+ },
+ {
+  "op": "updateColumn",
+  "args": [
+   1,
+   {
+    "hidden": false
+   }
+  ]
+ },
+ {
+  "op": "archiveTask",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "archiveTask",
+  "args": [
+   3,
+   false
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "P2"
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 2,
+    "index": 0
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 2,
+    "index": 99
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 2,
+    "index": -4
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 2,
+    "index": 1
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {}
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "projectId": 2
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "projectId": 2,
+    "columnId": 2,
+    "index": 0
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 99
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "projectId": 99
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   99,
+   {
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   1,
+   {
+    "columnId": 1,
+    "index": "0"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET position = 10 WHERE id = 5"
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET position = 10.0000001 WHERE id = 6"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Squeeze",
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   7,
+   {
+    "columnId": 1,
+    "index": 1
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, column_id, position FROM tasks ORDER BY column_id, position, id"
+  ]
+ },
+ {
+  "op": "startTimer",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "startTimer",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET timer_started_at = strftime('%Y-%m-%dT%H:%M:%fZ','now','-90 seconds') WHERE id = 1"
+  ]
+ },
+ {
+  "op": "stopTimer",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "stopTimer",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "startTimer",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "stopTimer",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET timer_started_at = strftime('%Y-%m-%dT%H:%M:%fZ','now','-30 seconds') WHERE id = 5"
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   5,
+   {
+    "columnId": 4
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   5,
+   {
+    "columnId": 4,
+    "index": 0
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Rep",
+    "dueAt": "2020-01-01",
+    "startAt": "2019-12-30",
+    "repeat": "daily",
+    "subtasks": [
+     "a",
+     "b"
+    ],
+    "tags": [
+     "rt"
+    ],
+    "estimateMinutes": 30,
+    "description": "desc",
+    "priority": "high"
+   }
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   8
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, title, repeat, repeat_of, column_id, estimate_minutes, priority, description FROM tasks WHERE title = 'Rep' ORDER BY id"
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   8
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, repeat_of FROM tasks WHERE title = 'Rep' ORDER BY id"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT task_id, title FROM subtasks WHERE task_id IN (SELECT id FROM tasks WHERE title = 'Rep') ORDER BY task_id, position"
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   8,
+   {
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, repeat, repeat_of FROM tasks WHERE title = 'Rep' ORDER BY id"
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   8
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   9,
+   {
+    "note": "touched"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, repeat, repeat_of FROM tasks WHERE title = 'Rep' ORDER BY id"
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   8,
+   {
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, repeat, repeat_of FROM tasks WHERE title = 'Rep' ORDER BY id"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Weekly dateless",
+    "repeat": "weekly"
+   }
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   10
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, due_at, start_at, repeat_of FROM tasks WHERE title = 'Weekly dateless' ORDER BY id"
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Timed",
+    "repeat": "monthly",
+    "dueAt": "2031-01-31T09:30:00Z",
+    "startAt": "2031-01-30"
+   }
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   12
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, due_has_time, repeat_of FROM tasks WHERE title = 'Timed' ORDER BY id"
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   2,
+   "first line"
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   2,
+   "second"
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "note": "trailing   \n\n"
+   }
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   2,
+   "third"
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   2,
+   "  "
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   99,
+   "x"
+  ]
+ },
+ {
+  "op": "appendNote",
+  "args": [
+   2,
+   null
+  ]
+ },
+ {
+  "op": "addSubtask",
+  "args": [
+   2,
+   "x"
+  ]
+ },
+ {
+  "op": "addSubtask",
+  "args": [
+   2,
+   ""
+  ]
+ },
+ {
+  "op": "addSubtask",
+  "args": [
+   99,
+   "x"
+  ]
+ },
+ {
+  "op": "addSubtask",
+  "args": [
+   2,
+   null
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   1,
+   {
+    "title": "renamed",
+    "done": true,
+    "index": 0
+   }
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   1,
+   {
+    "done": false
+   }
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   1,
+   {
+    "title": ""
+   }
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   999,
+   {}
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   2,
+   {
+    "index": 99
+   }
+  ]
+ },
+ {
+  "op": "updateSubtask",
+  "args": [
+   2,
+   {
+    "index": -1
+   }
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "deleteSubtask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "deleteSubtask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, task_id, position FROM subtasks ORDER BY task_id, position"
+  ]
+ },
+ {
+  "op": "dueSoon",
+  "args": []
+ },
+ {
+  "op": "dueSoon",
+  "args": [
+   {
+    "days": 3000,
+    "limit": 3
+   }
+  ]
+ },
+ {
+  "op": "dueSoon",
+  "args": [
+   {
+    "days": 0,
+    "limit": 0
+   }
+  ]
+ },
+ {
+  "op": "deleteTask",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "deleteTask",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT COUNT(*) AS n FROM subtasks WHERE task_id = 2"
+  ]
+ }
+]

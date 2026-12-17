@@ -1,4 +1,6 @@
 node_modules
+target
 web/dist
 *.db
 *.db-*
+!test/characterization/fixtures/*.db

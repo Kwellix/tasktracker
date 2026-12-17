@@ -1,0 +1,1548 @@
+[
+ {
+  "op": "getAgentSettings",
+  "args": []
+ },
+ {
+  "op": "updateAgentSettings",
+  "args": [
+   {
+    "approval": "auto"
+   }
+  ]
+ },
+ {
+  "op": "updateAgentSettings",
+  "args": [
+   {
+    "approval": "bogus"
+   }
+  ]
+ },
+ {
+  "op": "updateAgentSettings",
+  "args": [
+   {
+    "approval": "ask"
+   }
+  ]
+ },
+ {
+  "op": "getAgentSettings",
+  "args": []
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   1,
+   {
+    "agent": "Bot",
+    "session": "s1",
+    "note": "working"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   1,
+   {
+    "agent": "Other",
+    "session": "s2"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   1,
+   {
+    "agent": "Bot",
+    "session": "s1",
+    "note": "still"
+   }
+  ]
+ },
+ {
+  "op": "getClaim",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getClaim",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "refreshClaim",
+  "args": [
+   1,
+   "s1"
+  ]
+ },
+ {
+  "op": "refreshClaim",
+  "args": [
+   1,
+   "s2"
+  ]
+ },
+ {
+  "op": "refreshClaim",
+  "args": [
+   99,
+   "s1"
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   99,
+   {
+    "agent": "x",
+    "session": "s"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   2,
+   {
+    "session": "s2"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   2,
+   {
+    "agent": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "session": "s3"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET column_id = 4 WHERE id = 4"
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   4,
+   {
+    "agent": "x",
+    "session": "s"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET archived = 1 WHERE id = 3"
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   3,
+   {
+    "agent": "x",
+    "session": "s"
+   }
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE tasks SET archived = 0 WHERE id = 3"
+  ]
+ },
+ {
+  "op": "sql",
+  "args": [
+   "UPDATE claims SET expires_at = '2000-01-01T00:00:00.000Z' WHERE task_id = 1"
+  ]
+ },
+ {
+  "op": "getClaim",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   3,
+   {
+    "agent": "Other",
+    "session": "s2"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT task_id, agent, session FROM claims ORDER BY task_id"
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   1,
+   {
+    "agent": "Late",
+    "session": "s9"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT task_id, agent, session FROM claims ORDER BY task_id"
+  ]
+ },
+ {
+  "op": "releaseClaim",
+  "args": [
+   1,
+   {
+    "session": "wrong"
+   }
+  ]
+ },
+ {
+  "op": "releaseClaim",
+  "args": [
+   1,
+   {
+    "session": "s9"
+   }
+  ]
+ },
+ {
+  "op": "releaseClaim",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "releaseClaim",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   1,
+   {
+    "agent": "A",
+    "session": "x1"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   2,
+   {
+    "agent": "A",
+    "session": "x1"
+   }
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   3,
+   {
+    "agent": "B",
+    "session": "x2"
+   }
+  ]
+ },
+ {
+  "op": "releaseSession",
+  "args": [
+   "x1"
+  ]
+ },
+ {
+  "op": "releaseSession",
+  "args": [
+   "x1"
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT task_id, session FROM claims ORDER BY task_id"
+  ]
+ },
+ {
+  "op": "releaseSession",
+  "args": [
+   "x2"
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "create_task",
+     "title": "New thing",
+     "project": "My Tasks",
+     "column": "in progress",
+     "priority": "med",
+     "due": "2031-06-01",
+     "start": "2031-05-20",
+     "estimate": "2h",
+     "repeat": "every week",
+     "subtasks": [
+      "a",
+      "b"
+     ],
+     "tags": [
+      "x",
+      "#y"
+     ],
+     "description": "d",
+     "note": "n"
+    },
+    {
+     "type": "update_task",
+     "task": "#1",
+     "title": "Renamed",
+     "priority": "high",
+     "due": "2031-07-01T10:00:00Z",
+     "estimate": "M",
+     "repeat": "daily",
+     "tags": [
+      "z"
+     ]
+    },
+    {
+     "type": "update_task",
+     "task": 2,
+     "add_tags": [
+      "q"
+     ],
+     "remove_tags": [
+      "nothing"
+     ]
+    },
+    {
+     "type": "move_task",
+     "task": 3,
+     "column": "done",
+     "position": "top"
+    },
+    {
+     "type": "complete_task",
+     "task": 2
+    },
+    {
+     "type": "archive_task",
+     "task": 2
+    },
+    {
+     "type": "add_subtasks",
+     "task": 1,
+     "subtasks": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "type": "create_project",
+     "name": "Proj",
+     "icon": "🚀",
+     "tags": [
+      "k"
+     ],
+     "priority": "high"
+    },
+    {
+     "type": "update_project",
+     "project": 1,
+     "name": "Home",
+     "hourly_rate": 120,
+     "currency": "eur",
+     "tags": [
+      "a"
+     ]
+    },
+    {
+     "type": "create_block",
+     "title": "Standup",
+     "start": "2031-03-31T10:00",
+     "end": "2031-03-31T10:30",
+     "repeat": "daily",
+     "repeat_until": "2031-04-05"
+    },
+    {
+     "type": "create_block",
+     "kind": "off",
+     "title": "Holiday",
+     "start": "2031-04-01",
+     "end": "2031-04-03"
+    },
+    {
+     "type": "create_block",
+     "task": 1,
+     "start": "2031-03-31T13:00:00Z",
+     "end": "2031-03-31T15:00:00Z"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "create_task",
+     "title": "New thing",
+     "project": "My Tasks",
+     "column": "in progress",
+     "priority": "med",
+     "due": "2031-06-01",
+     "start": "2031-05-20",
+     "estimate": "2h",
+     "repeat": "every week",
+     "subtasks": [
+      "a",
+      "b"
+     ],
+     "tags": [
+      "x",
+      "#y"
+     ],
+     "description": "d",
+     "note": "n"
+    },
+    {
+     "type": "update_task",
+     "task": "#1",
+     "title": "Renamed",
+     "priority": "high",
+     "due": "2031-07-01T10:00:00Z",
+     "estimate": "M",
+     "repeat": "daily",
+     "tags": [
+      "z"
+     ]
+    },
+    {
+     "type": "update_task",
+     "task": 2,
+     "add_tags": [
+      "q"
+     ],
+     "remove_tags": [
+      "nothing"
+     ]
+    },
+    {
+     "type": "move_task",
+     "task": 3,
+     "column": "done",
+     "position": "top"
+    },
+    {
+     "type": "complete_task",
+     "task": 2
+    },
+    {
+     "type": "archive_task",
+     "task": 2
+    },
+    {
+     "type": "add_subtasks",
+     "task": 1,
+     "subtasks": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "type": "create_project",
+     "name": "Proj",
+     "icon": "🚀",
+     "tags": [
+      "k"
+     ],
+     "priority": "high"
+    },
+    {
+     "type": "update_project",
+     "project": 1,
+     "name": "Home",
+     "hourly_rate": 120,
+     "currency": "eur",
+     "tags": [
+      "a"
+     ]
+    },
+    {
+     "type": "create_block",
+     "title": "Standup",
+     "start": "2031-03-31T10:00",
+     "end": "2031-03-31T10:30",
+     "repeat": "daily",
+     "repeat_until": "2031-04-05"
+    },
+    {
+     "type": "create_block",
+     "kind": "off",
+     "title": "Holiday",
+     "start": "2031-04-01",
+     "end": "2031-04-03"
+    },
+    {
+     "type": "create_block",
+     "task": 1,
+     "start": "2031-03-31T13:00:00Z",
+     "end": "2031-03-31T15:00:00Z"
+    }
+   ],
+   {
+    "source": "agent"
+   }
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    "nope",
+    null,
+    [],
+    {},
+    {
+     "type": "fly"
+    },
+    {
+     "type": "update_task"
+    },
+    {
+     "type": "update_task",
+     "task": 99
+    },
+    {
+     "type": "update_task",
+     "task": 1
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "title": "Welcome to your board 👋"
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "priority": "bogus"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "update_task",
+     "task": 1,
+     "due": "nonsense"
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "estimate": "abc"
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "repeat": "never-ish"
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "start": "nope"
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "title": 5
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "title": " "
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "tags": [
+      "a,b"
+     ]
+    },
+    {
+     "type": "update_task",
+     "task": 1,
+     "tags": [
+      1
+     ]
+    },
+    {
+     "type": "update_task",
+     "task": 3,
+     "due": "2031-01-01",
+     "start": "2031-02-01"
+    },
+    {
+     "type": "move_task",
+     "task": 1
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "move_task",
+     "task": 1,
+     "column": "nope"
+    },
+    {
+     "type": "move_task",
+     "task": 1,
+     "project": "zzz"
+    },
+    {
+     "type": "move_task",
+     "task": 1,
+     "column": "open"
+    },
+    {
+     "type": "complete_task",
+     "task": 4
+    },
+    {
+     "type": "archive_task",
+     "task": 99
+    },
+    {
+     "type": "restore_task",
+     "task": 1
+    },
+    {
+     "type": "add_subtasks",
+     "task": 1,
+     "subtasks": []
+    },
+    {
+     "type": "add_subtasks",
+     "task": 1,
+     "subtasks": [
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x",
+      "x"
+     ]
+    },
+    {
+     "type": "check_subtask",
+     "task": 1,
+     "subtask": "nothing like it"
+    },
+    {
+     "type": "check_subtask",
+     "task": 1,
+     "subtask": "open this"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "check_subtask",
+     "task": 1,
+     "subtask": "open this",
+     "done": false
+    },
+    {
+     "type": "update_subtask",
+     "subtask_id": 1,
+     "title": "Open this card"
+    },
+    {
+     "type": "update_subtask",
+     "subtask_id": 999,
+     "title": "x"
+    },
+    {
+     "type": "update_subtask"
+    },
+    {
+     "type": "delete_subtask",
+     "subtask_id": 1
+    },
+    {
+     "type": "add_note"
+    },
+    {
+     "type": "create_project"
+    },
+    {
+     "type": "create_project",
+     "name": "x",
+     "icon": 5
+    },
+    {
+     "type": "update_project",
+     "project": "nothing"
+    },
+    {
+     "type": "update_project",
+     "project": 1
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "update_project",
+     "project": 1,
+     "currency": "EU"
+    },
+    {
+     "type": "update_project",
+     "project": 1,
+     "hourly_rate": -1
+    },
+    {
+     "type": "update_project",
+     "project": 1,
+     "hourly_rate": null
+    },
+    {
+     "type": "tag_project",
+     "project": 1,
+     "add_tags": [
+      "t1"
+     ]
+    },
+    {
+     "type": "create_block"
+    },
+    {
+     "type": "create_block",
+     "kind": "party",
+     "start": "2031-03-31T10:00",
+     "end": "2031-03-31T11:00"
+    },
+    {
+     "type": "create_block",
+     "start": "2031-03-31T10:00",
+     "end": "2031-03-31T09:00"
+    },
+    {
+     "type": "update_block",
+     "block": 99
+    },
+    {
+     "type": "update_block"
+    },
+    {
+     "type": "delete_block",
+     "block": 99
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "schedule_note",
+     "text": "Left over"
+    },
+    {
+     "type": "schedule_note"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   []
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   "x"
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    },
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "x"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "delete_subtask",
+     "subtask_id": 1
+    },
+    {
+     "type": "delete_block",
+     "block": 1
+    }
+   ]
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "delete_subtask",
+     "subtask_id": 1
+    }
+   ],
+   {
+    "source": "agent"
+   }
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "create_task",
+     "title": "Applied",
+     "project": 1,
+     "column": "open",
+     "priority": "high",
+     "due": "2031-06-01",
+     "estimate": "90m",
+     "subtasks": [
+      "a"
+     ],
+     "tags": [
+      "t"
+     ]
+    },
+    {
+     "type": "add_note",
+     "task": 5,
+     "text": "hello"
+    },
+    {
+     "type": "update_task",
+     "task": 5,
+     "priority": "urgent"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "complete_task",
+     "task": 5
+    },
+    {
+     "type": "archive_task",
+     "task": 99
+    }
+   ]
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, title, column_id, archived FROM tasks ORDER BY id"
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "schedule_note",
+     "text": "only a note"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "create_project",
+     "name": "Zed"
+    },
+    {
+     "type": "update_project",
+     "project": "zed",
+     "hourly_rate": 10,
+     "currency": "usd"
+    },
+    {
+     "type": "create_block",
+     "title": "Mtg",
+     "start": "2031-04-04T09:00",
+     "end": "2031-04-04T10:00"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "update_block",
+     "block": 1,
+     "title": "Mtg 2"
+    },
+    {
+     "type": "delete_block",
+     "block": 1
+    }
+   ],
+   {
+    "source": "agent"
+   }
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "delete_subtask",
+     "subtask_id": 1
+    }
+   ]
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "delete_subtask",
+     "subtask_id": 1
+    }
+   ],
+   {
+    "source": "agent"
+   }
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "add_subtasks",
+     "task": 1,
+     "subtasks": [
+      "z1"
+     ]
+    },
+    {
+     "type": "check_subtask",
+     "task": 1,
+     "subtask": "z1"
+    },
+    {
+     "type": "move_task",
+     "task": 1,
+     "column": "done"
+    },
+    {
+     "type": "restore_task",
+     "task": 1
+    }
+   ]
+  ]
+ },
+ {
+  "op": "getTask",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "estimateMinutes": 240,
+    "dueAt": "2031-04-10",
+    "priority": "high"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   3,
+   {
+    "estimateMinutes": 90,
+    "dueAt": "2031-04-02",
+    "priority": "urgent"
+   }
+  ]
+ },
+ {
+  "op": "preview",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "review",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "review",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04",
+     "project": "nothing"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "review",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04",
+     "priority": "bogus"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "review",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04",
+     "tasks": [
+      99
+     ]
+    }
+   ]
+  ]
+ },
+ {
+  "op": "apply",
+  "args": [
+   [
+    {
+     "type": "schedule_tasks",
+     "from": "2031-03-28",
+     "to": "2031-04-04"
+    }
+   ]
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT kind, task_id, start_at, end_at FROM blocks ORDER BY id"
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "claude-code",
+    "actions": [
+     {
+      "type": "update_task",
+      "task": 2,
+      "title": "Agent title",
+      "priority": "low"
+     },
+     {
+      "type": "update_task",
+      "task": 99,
+      "title": "x"
+     },
+     {
+      "type": "add_note",
+      "task": 2,
+      "text": "agent note"
+     }
+    ],
+    "session": "agent-1"
+   }
+  ]
+ },
+ {
+  "op": "listProposals",
+  "args": [
+   {
+    "status": "pending"
+   }
+  ]
+ },
+ {
+  "op": "listProposals",
+  "args": [
+   {
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "op": "getProposal",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "annotateProposal",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "claimTask",
+  "args": [
+   2,
+   {
+    "agent": "Someone",
+    "session": "agent-2"
+   }
+  ]
+ },
+ {
+  "op": "annotateProposal",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "priority": "urgent"
+   }
+  ]
+ },
+ {
+  "op": "annotateProposal",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT title, priority FROM tasks WHERE id = 2"
+  ]
+ },
+ {
+  "op": "approve",
+  "args": [
+   1,
+   [
+    true,
+    false,
+    true
+   ]
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT title, priority, note FROM tasks WHERE id = 2"
+  ]
+ },
+ {
+  "op": "approve",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "dismiss",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "getProposal",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "listProposals",
+  "args": [
+   {
+    "status": "decided"
+   }
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "A",
+    "actions": [
+     {
+      "type": "update_task",
+      "task": 99
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "A",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "actions": [
+     {
+      "type": "add_note",
+      "task": 3,
+      "text": "n"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "op": "approve",
+  "args": [
+   2,
+   [
+    false
+   ]
+  ]
+ },
+ {
+  "op": "getProposal",
+  "args": [
+   2
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "B",
+    "actions": [
+     {
+      "type": "create_block",
+      "title": "x",
+      "start": "bad",
+      "end": "bad"
+     },
+     {
+      "type": "add_note",
+      "task": 3,
+      "text": "ok"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "op": "approve",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "getProposal",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "C",
+    "actions": [
+     {
+      "type": "add_note",
+      "task": 3,
+      "text": "will fail"
+     },
+     {
+      "type": "archive_task",
+      "task": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "op": "archiveTask",
+  "args": [
+   3
+  ]
+ },
+ {
+  "op": "approve",
+  "args": [
+   4
+  ]
+ },
+ {
+  "op": "getProposal",
+  "args": [
+   4
+  ]
+ },
+ {
+  "op": "dismiss",
+  "args": [
+   4
+  ]
+ },
+ {
+  "op": "dismiss",
+  "args": [
+   99
+  ]
+ },
+ {
+  "op": "propose",
+  "args": [
+   {
+    "agent": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "actions": [
+     {
+      "type": "create_task",
+      "title": "From agent"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT id, agent, status FROM proposals ORDER BY id"
+  ]
+ }
+]

@@ -1,0 +1,454 @@
+[
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Tagged one",
+    "tags": [
+     "Work",
+     "home",
+     "#Deep Work",
+     "work"
+    ],
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "Tagged two",
+    "tags": [
+     "WORK",
+     "b",
+     "A",
+     "a"
+    ],
+    "columnId": 2,
+    "description": "mentions banana"
+   }
+  ]
+ },
+ {
+  "op": "createProject",
+  "args": [
+   {
+    "name": "Tagged project",
+    "tags": [
+     "work",
+     "Fresh"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "WORK"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "#work"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "deep work"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "nothing"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "deep"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "banana"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "%"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "query": "s1"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "a,b"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   5,
+   {
+    "tags": [
+     "work",
+     "Zed"
+    ]
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "updateTag",
+  "args": [
+   "Work",
+   {
+    "name": "Labour"
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "tag": "labour"
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   5,
+   {
+    "tags": []
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   6,
+   {
+    "tags": []
+   }
+  ]
+ },
+ {
+  "op": "listTags",
+  "args": []
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "o1",
+    "columnId": 3
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "o2",
+    "columnId": 3
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "o3",
+    "columnId": 3,
+    "placement": "top"
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   9,
+   {
+    "columnId": 3,
+    "index": 1
+   }
+  ]
+ },
+ {
+  "op": "moveTask",
+  "args": [
+   7,
+   {
+    "columnId": 3,
+    "index": 0
+   }
+  ]
+ },
+ {
+  "op": "getBoard",
+  "args": [
+   1
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "late open",
+    "dueAt": "2000-01-01",
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "late done",
+    "dueAt": "2000-01-02",
+    "columnId": 1
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "late timed",
+    "dueAt": "2000-01-03T08:00:00Z",
+    "columnId": 2
+   }
+  ]
+ },
+ {
+  "op": "completeTask",
+  "args": [
+   12
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "overdue": true
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "dueWithinDays": 5000
+   }
+  ]
+ },
+ {
+  "op": "listTasks",
+  "args": [
+   {
+    "overdue": true,
+    "dueWithinDays": 10
+   }
+  ]
+ },
+ {
+  "op": "dueSoon",
+  "args": [
+   {
+    "days": 5000,
+    "limit": 100
+   }
+  ]
+ },
+ {
+  "op": "updateProject",
+  "args": [
+   1,
+   {
+    "hourlyRate": 120,
+    "currency": "eur"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   1,
+   {
+    "estimateMinutes": "60"
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   2,
+   {
+    "estimateMinutes": 90
+   }
+  ]
+ },
+ {
+  "op": "updateTask",
+  "args": [
+   4,
+   {
+    "estimateMinutes": 30
+   }
+  ]
+ },
+ {
+  "op": "listProjects",
+  "args": [
+   {
+    "includeArchived": false
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "est",
+    "estimateMinutes": 28800
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "est2",
+    "estimateMinutes": 28801
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "est3",
+    "estimateMinutes": 0.4
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "est4",
+    "estimateMinutes": 1.5
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-daily",
+    "repeat": "daily"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-Every Weekday",
+    "repeat": "Every Weekday"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-fortnightly",
+    "repeat": "fortnightly"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-every 2 wks",
+    "repeat": "every 2 wks"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-annually",
+    "repeat": "annually"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-never",
+    "repeat": "never"
+   }
+  ]
+ },
+ {
+  "op": "createTask",
+  "args": [
+   {
+    "title": "r-bogus",
+    "repeat": "bogus"
+   }
+  ]
+ },
+ {
+  "op": "rows",
+  "args": [
+   "SELECT title, repeat FROM tasks WHERE title LIKE 'r-%' OR title LIKE 'est%' ORDER BY id"
+  ]
+ }
+]

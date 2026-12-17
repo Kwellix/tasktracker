@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Toaster } from 'sonner';
+import { Toaster, toast } from 'sonner';
 import { subscribe } from './api';
 import { useBoard } from './store';
 import { Board } from './components/Board';
@@ -12,8 +12,10 @@ import { CalendarPage, CalendarView } from './components/Calendar';
 import { useCalendar } from './calendar';
 import { TipProvider } from './components/ui';
 import Home from './components/Home';
-import { useCalendarRoute, useProjectRoute } from './router';
-import { showReminderFallback, syncThemeColor } from './pwa';
+import OpenTasksPage from './components/OpenTasks';
+import { useCalendarRoute, useOpenTasksRoute, useProjectRoute } from './router';
+import { applyUpdate, registerSW, showReminderFallback, syncThemeColor, useUpdateReady } from './pwa';
+import { useOfflineState } from './offline';
 import { isDarkTheme } from './themes';
 
 const isTyping = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
@@ -25,9 +27,12 @@ export default function App() {
   const view = useBoard((s) => s.view);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const searchRef = useRef(null);
+  const offline = useOfflineState();
+  const updateReady = useUpdateReady();
   const routeProjectId = useProjectRoute();
   const onCalendar = useCalendarRoute();
-  const onHome = routeProjectId == null && !onCalendar;
+  const onOpenTasks = useOpenTasksRoute() != null;
+  const onHome = routeProjectId == null && !onCalendar && !onOpenTasks;
 
   // the URL decides what is on screen; "?task=12" (from a reminder) opens that task
   useEffect(() => {
@@ -43,6 +48,20 @@ export default function App() {
   useEffect(() => {
     if (project) document.title = `${project.name} · Task Tracker`;
   }, [project]);
+
+  useEffect(() => {
+    registerSW();
+  }, []);
+
+  useEffect(() => {
+    if (!updateReady) return;
+    // never reload on our own: the current page stays usable until the user chooses Reload
+    toast('A new version is available', {
+      id: 'tt-update',
+      duration: Infinity,
+      action: { label: 'Reload', onClick: () => applyUpdate() },
+    });
+  }, [updateReady]);
 
   useEffect(() => {
     const { load } = useBoard.getState();
@@ -62,7 +81,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(document.activeElement)) return;
       const s = useBoard.getState();
-      if (onCalendar || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
+      if (onCalendar || onOpenTasks || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
       if (onHome) {
         if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
@@ -82,14 +101,14 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [archiveOpen, onHome, onCalendar]);
+  }, [archiveOpen, onHome, onCalendar, onOpenTasks]);
 
   const dark = isDarkTheme(theme);
 
-  return (
-    <TipProvider>
-      {onCalendar ? (
+  const main = onCalendar ? (
         <CalendarPage />
+      ) : onOpenTasks ? (
+        <OpenTasksPage />
       ) : onHome ? (
         <Home />
       ) : (
@@ -103,7 +122,18 @@ export default function App() {
           <TaskSheet />
           <ArchiveSheet open={archiveOpen} onOpenChange={setArchiveOpen} />
         </>
-      )}
+      );
+
+  return (
+    <TipProvider>
+      <div className="flex h-full flex-col">
+        {offline.offline && (
+          <div role="status" className="flex shrink-0 items-center justify-center gap-2 border-b border-warn/40 bg-warn/10 px-4 py-1.5 text-center text-[12px] text-fg">
+            Offline — {offline.savedAt ? `showing data saved ${new Date(offline.savedAt).toLocaleString()}` : 'no saved data for this view'}. Changes are disabled until you reconnect.
+          </div>
+        )}
+        <div className="relative min-h-0 flex-1">{main}</div>
+      </div>
       <ChatSheet />
       <Toaster
         position="bottom-center"

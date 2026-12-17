@@ -1,0 +1,741 @@
+[
+ {
+  "method": "GET",
+  "path": "/api/health"
+ },
+ {
+  "method": "POST",
+  "path": "/api/health"
+ },
+ {
+  "method": "GET",
+  "path": "/api/board"
+ },
+ {
+  "method": "GET",
+  "path": "/api/home"
+ },
+ {
+  "method": "GET",
+  "path": "/api/projects"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tags"
+ },
+ {
+  "method": "GET",
+  "path": "/api/timeline"
+ },
+ {
+  "method": "GET",
+  "path": "/api/columns"
+ },
+ {
+  "method": "GET",
+  "path": "/api/columns?project=1"
+ },
+ {
+  "method": "GET",
+  "path": "/api/columns?project=nothing"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?archived=all&limit=2"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?project=my%20tasks&column=done"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?q=theme"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?overdue=true"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?dueWithinDays=30"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?tag=nothing"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks/1"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks/abc"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks/99999"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks/1.5"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "body": {
+   "title": "Char task",
+   "priority": "high",
+   "dueAt": "2031-02-03",
+   "tags": [
+    "Work"
+   ],
+   "subtasks": [
+    "s1"
+   ]
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "body": {
+   "title": "   "
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "body": {
+   "title": "x",
+   "priority": "bogus"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "body": {
+   "title": "x",
+   "columnId": 99
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "raw": "{\"title\":",
+  "statusOnly": true
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks",
+  "raw": "",
+  "statusOnly": true
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tasks/5",
+  "body": {
+   "description": "d",
+   "estimateMinutes": null
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tasks/abc",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tasks/99999",
+  "body": {
+   "title": "x"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tasks/5",
+  "body": {
+   "dueAt": "nonsense"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/timer/start"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/timer/start"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/timer/stop"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/abc/timer/start"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/subtasks",
+  "body": {
+   "title": "extra"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/subtasks",
+  "body": {
+   "title": ""
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/99999/subtasks",
+  "body": {
+   "title": "x"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/subtasks/1",
+  "body": {
+   "done": true,
+   "index": 0
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/subtasks/abc",
+  "body": {}
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/subtasks/99999"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/move",
+  "body": {
+   "columnId": 2,
+   "index": 0
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/move",
+  "body": {
+   "columnId": 99
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/abc/move",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/5/complete"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tasks/99999/complete"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tasks?query=Char"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/tasks/5/claim"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/tasks/abc/claim"
+ },
+ {
+  "method": "POST",
+  "path": "/api/projects",
+  "body": {
+   "name": "Char project"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/projects",
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/api/projects/2/board"
+ },
+ {
+  "method": "GET",
+  "path": "/api/projects/abc/board"
+ },
+ {
+  "method": "GET",
+  "path": "/api/projects/99/board"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/projects/2",
+  "body": {
+   "priority": "low",
+   "hourlyRate": 10,
+   "tags": [
+    "t1"
+   ]
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/projects/2",
+  "body": {
+   "color": "nope"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/projects/abc",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/projects/2/move",
+  "body": {
+   "index": 0
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/projects/2/move",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/projects/99/move",
+  "body": {
+   "index": 0
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/tags"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tags/1",
+  "body": {
+   "name": "Renamed",
+   "color": "rose"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tags/abc",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/tags/99",
+  "body": {}
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/tags/1"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/tags/99"
+ },
+ {
+  "method": "POST",
+  "path": "/api/columns",
+  "body": {
+   "projectId": 2,
+   "name": "Extra"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/columns",
+  "body": {
+   "name": ""
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/columns/5",
+  "body": {
+   "name": "Extra2"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/columns/abc",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/columns/99",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/columns/5/move",
+  "body": {
+   "index": 0
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/columns/5/move",
+  "body": {}
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/columns/5"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/columns/6?moveTo=7"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/columns/99"
+ },
+ {
+  "method": "POST",
+  "path": "/api/blocks",
+  "body": {
+   "kind": "busy",
+   "title": "Meet",
+   "startAt": "2031-01-05T09:00:00.000Z",
+   "endAt": "2031-01-05T10:00:00.000Z",
+   "repeat": "weekly"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/blocks",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/blocks/batch",
+  "body": {
+   "blocks": [
+    {
+     "title": "b1",
+     "startAt": "2031-02-05T09:00:00.000Z",
+     "endAt": "2031-02-05T10:00:00.000Z"
+    }
+   ]
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/blocks/batch",
+  "body": {
+   "blocks": []
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/blocks/batch",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/blocks/1?occurrence=2031-01-12",
+  "body": {
+   "title": "only one"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/blocks/1?occurrence=2031-01-12&scope=all",
+  "body": {
+   "title": "series"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/blocks/abc",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/blocks/99",
+  "body": {}
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/blocks/1?occurrence=2031-01-19"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/blocks/abc"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/blocks/2"
+ },
+ {
+  "method": "GET",
+  "path": "/api/calendar?from=2031-01-01&to=2031-01-08"
+ },
+ {
+  "method": "GET",
+  "path": "/api/calendar"
+ },
+ {
+  "method": "GET",
+  "path": "/api/calendar?from=2031-01-08&to=2031-01-01"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/calendar"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/calendar",
+  "body": {
+   "sessionMinutes": 90
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/calendar",
+  "body": {
+   "sessionMinutes": 1
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/calendar/suggest",
+  "body": {
+   "from": "2031-01-01",
+   "to": "2031-01-08"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/calendar/suggest",
+  "body": {
+   "from": "2031-01-08",
+   "to": "2031-01-01"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/reminders"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/reminders",
+  "body": {
+   "leadMinutes": 30,
+   "morningTime": "08:15"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/reminders",
+  "body": {
+   "leadMinutes": 1
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/reminders",
+  "body": {
+   "morningTime": "25:00"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/llm"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/llm",
+  "body": {
+   "baseUrl": "ftp://x"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/llm",
+  "body": {
+   "baseUrl": "http://127.0.0.1:9/v1/",
+   "model": "m",
+   "apiKey": "sk-secret-1234"
+  }
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/llm"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/agents"
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/agents",
+  "body": {
+   "approval": "auto"
+  }
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/settings/agents",
+  "body": {
+   "approval": "x"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/subscribe",
+  "body": {
+   "endpoint": "https://push.invalid/1",
+   "keys": {
+    "p256dh": "p",
+    "auth": "a"
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/subscribe",
+  "body": {
+   "endpoint": "x"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/unsubscribe",
+  "body": {
+   "endpoint": "https://push.invalid/1"
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/push/unsubscribe",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/actions/preview",
+  "body": {
+   "actions": []
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/actions/preview",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/actions/preview",
+  "body": {
+   "actions": [
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "hi"
+    },
+    {
+     "type": "nope"
+    }
+   ]
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/actions/apply",
+  "body": {
+   "actions": [
+    {
+     "type": "add_note",
+     "task": 1,
+     "text": "hi"
+    }
+   ]
+  }
+ },
+ {
+  "method": "POST",
+  "path": "/api/chat/actions/apply",
+  "body": {}
+ },
+ {
+  "method": "GET",
+  "path": "/api/proposals"
+ },
+ {
+  "method": "GET",
+  "path": "/api/proposals?status=recent&limit=5"
+ },
+ {
+  "method": "POST",
+  "path": "/api/proposals/99/apply",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/proposals/abc/apply",
+  "body": {}
+ },
+ {
+  "method": "POST",
+  "path": "/api/proposals/99/dismiss"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/tasks/99999"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/projects/99"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/projects/abc"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/projects/2"
+ },
+ {
+  "method": "GET",
+  "path": "/api/nope"
+ },
+ {
+  "method": "GET",
+  "path": "/api/"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/tasks/1",
+  "body": {}
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/board"
+ },
+ {
+  "method": "POST",
+  "path": "/api/board",
+  "body": {}
+ },
+ {
+  "method": "PATCH",
+  "path": "/api/health",
+  "body": {}
+ }
+]

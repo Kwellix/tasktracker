@@ -1,7 +1,16 @@
-import { useEffect, useState } from 'react';
-import { Bell, BellOff, BellRing, Download, Send } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Bell, BellOff, BellRing, Download, HardDrive, Send } from 'lucide-react';
 import { toast } from 'sonner';
-import { disablePush, enablePush, notificationsSupported, promptInstall, pushState, useCanInstall } from '../pwa';
+import {
+  disablePush,
+  enablePush,
+  promptInstall,
+  pushInfo,
+  retryPushRegistration,
+  useInstallState,
+  viewOfPushInfo,
+} from '../pwa';
+import { clearSnapshots, OFFLINE_KEY, setSnapshotEnabled, snapshotStats, useOfflineState } from '../offline';
 import { Button, cx, IconButton, Popover, PopoverContent, PopoverTrigger, Tip } from './ui';
 
 const LEADS = [
@@ -19,16 +28,41 @@ const request = (method, url, body) =>
     return data;
   });
 
-/** Offered only when the browser says the app can be installed. */
+/** Native install prompt where the browser offers one, platform instructions where it doesn't. */
 export function InstallButton() {
-  const canInstall = useCanInstall();
-  if (!canInstall) return null;
+  const { plan, native } = useInstallState();
+  if (!plan.visible) return null;
+  if (plan.kind === 'native' || native) {
+    return (
+      <Tip label="Install as an app">
+        <Button variant="ghost" onClick={() => promptInstall()} aria-label="Install app">
+          <Download className="size-4" /> <span className="hidden sm:inline">Install</span>
+        </Button>
+      </Tip>
+    );
+  }
+  const label = plan.kind === 'insecure' ? 'Install requires HTTPS' : plan.title;
   return (
-    <Tip label="Install as an app">
-      <Button variant="ghost" onClick={() => promptInstall()} aria-label="Install app">
-        <Download className="size-4" /> <span className="hidden sm:inline">Install</span>
-      </Button>
-    </Tip>
+    <Popover>
+      <Tip label={label}>
+        <PopoverTrigger asChild>
+          <Button variant="ghost" aria-label={label}>
+            <Download className="size-4" /> <span className="hidden sm:inline">Install</span>
+          </Button>
+        </PopoverTrigger>
+      </Tip>
+      <PopoverContent className="w-[min(88vw,320px)] p-4">
+        <h3 className="font-display text-[16px] text-fg">{plan.title}</h3>
+        <p className="mt-1 text-[12.5px] leading-snug text-muted">{plan.message}</p>
+        {plan.steps?.length > 0 && (
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-[12.5px] leading-snug text-fg">
+            {plan.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        )}
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -63,22 +97,32 @@ function Row({ title, hint, children }) {
   );
 }
 
-/** Bell in the top bar: turn reminders on for this device and choose when they fire. */
+/** Bell in the top bar: turn reminders on for this device, choose when they fire, and offline data. */
 export function RemindersButton() {
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState('off');
+  const [info, setInfo] = useState(null);
   const [settings, setSettings] = useState(null);
   const [busy, setBusy] = useState(false);
+  const offline = useOfflineState();
+  const [stats, setStats] = useState(null);
+
+  const refreshPush = useCallback(() => pushInfo().then(setInfo).catch(() => setInfo(null)), []);
 
   useEffect(() => {
-    pushState().then(setState);
-  }, []);
+    if (open) refreshPush();
+  }, [open, refreshPush]);
 
   useEffect(() => {
     if (!open) return;
-    pushState().then(setState);
+    refreshPush();
     request('GET', '/api/settings/reminders').then(setSettings).catch((e) => toast.error(e.message));
-  }, [open]);
+  }, [open, refreshPush]);
+
+  useEffect(() => {
+    if (open && offline.enabled) snapshotStats().then(setStats);
+  }, [open, offline.enabled]);
+
+  const view = info ? viewOfPushInfo(info) : null;
 
   const patch = async (p) => {
     setSettings((s) => ({ ...s, ...p }));
@@ -92,12 +136,19 @@ export function RemindersButton() {
   const toggleDevice = async () => {
     setBusy(true);
     try {
-      const next = state === 'on' ? await disablePush() : await enablePush();
-      setState(next);
-      if (next === 'on') toast.success('Reminders are on for this device');
-      if (next === 'denied') toast.error('Notifications are blocked. Allow them in your browser’s site settings.');
+      let next;
+      if (view?.canDisable) next = await disablePush();
+      else if (view?.state === 'server-error') next = await retryPushRegistration();
+      else next = await enablePush();
+      if (next === 'subscribed' || next === 'on') toast.success('Reminders are on for this device');
+      else if (next === 'denied') toast.error('Notifications are blocked. Allow them in your browser’s site settings.');
+      else if (next === 'install-required') toast('Add Task Tracker to your Home Screen first, then open the installed app to turn reminders on.');
+      else if (next === 'insecure') toast.error('Notifications need a secure (HTTPS) address.');
+      else if (next === 'error') toast.error('Could not turn on notifications. Try again.');
+      await refreshPush();
     } catch (e) {
-      toast.error(`Could not turn on notifications: ${e.message}`);
+      toast.error(`Could not change notifications: ${e.message}`);
+      await refreshPush();
     } finally {
       setBusy(false);
     }
@@ -112,19 +163,25 @@ export function RemindersButton() {
     }
   };
 
-  const Icon = state === 'on' && settings?.enabled !== false ? BellRing : state === 'denied' ? BellOff : Bell;
+  const setOffline = async (on) => {
+    await setSnapshotEnabled(on);
+    setStats(on ? await snapshotStats() : null);
+    if (!on) toast('Offline data cleared from this device');
+  };
+
+  const Icon = view?.state === 'subscribed' && settings?.enabled !== false ? BellRing : view?.state === 'denied' ? BellOff : Bell;
   const off = !settings?.enabled;
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <Tip label="Reminders">
         <PopoverTrigger asChild>
-          <IconButton aria-label="Reminders" className={cx(state === 'on' && 'text-accent')}>
+          <IconButton aria-label="Reminders" className={cx(view?.state === 'subscribed' && 'text-accent')}>
             <Icon className="size-4" />
           </IconButton>
         </PopoverTrigger>
       </Tip>
-      <PopoverContent className="w-[340px] p-4">
+      <PopoverContent className="w-[min(92vw,340px)] max-h-[min(85vh,640px)] overflow-y-auto p-4">
         <div className="flex items-center gap-2">
           <h3 className="font-display flex-1 text-[16px] text-fg">Reminders</h3>
           {settings && <Switch label="Reminders on" checked={settings.enabled} onChange={(v) => patch({ enabled: v })} />}
@@ -132,18 +189,31 @@ export function RemindersButton() {
 
         {/* this device */}
         <div className="mt-3 rounded-xl border border-line bg-bg/40 p-3">
-          {!notificationsSupported ? (
-            <p className="text-[12.5px] text-muted">This browser can’t show notifications.</p>
-          ) : state === 'denied' ? (
-            <p className="text-[12.5px] text-muted">Notifications are blocked for this site. Allow them in your browser’s site settings, then reopen this panel.</p>
+          {!view ? (
+            <p className="text-[12.5px] text-muted">Checking this device…</p>
+          ) : view.state === 'unsupported' ? (
+            <p className="text-[12.5px] text-muted">{view.message}</p>
+          ) : view.state === 'install-required' || view.state === 'insecure' || view.state === 'offline' || view.state === 'denied' ? (
+            <p className="text-[12.5px] text-muted">{view.message}</p>
           ) : (
             <div className="flex items-center gap-3">
-              <div className="min-w-0 flex-1 text-[12.5px] text-muted">
-                {state === 'on' ? 'This device gets reminders, even when the app is closed.' : 'Get system notifications on this device.'}
+              <div className="min-w-0 flex-1 text-[12.5px] leading-snug text-muted">
+                {view.message}
+                {view.state === 'error' && info?.error ? ` ${info.error}` : ''}
               </div>
-              <Button size="sm" variant={state === 'on' ? 'outline' : 'primary'} disabled={busy} onClick={toggleDevice}>
-                {state === 'on' ? 'Turn off' : 'Turn on'}
-              </Button>
+              {view.canDisable ? (
+                <Button size="sm" variant="outline" disabled={busy} onClick={toggleDevice}>
+                  Turn off
+                </Button>
+              ) : view.canRetry ? (
+                <Button size="sm" variant="primary" disabled={busy} onClick={toggleDevice}>
+                  Retry
+                </Button>
+              ) : view.canEnable ? (
+                <Button size="sm" variant="primary" disabled={busy} onClick={toggleDevice}>
+                  Turn on
+                </Button>
+              ) : null}
             </div>
           )}
         </div>
@@ -203,9 +273,35 @@ export function RemindersButton() {
           </div>
         )}
 
+        {/* this device's offline copy */}
+        <div className="mt-3 rounded-xl border border-line bg-bg/40 p-3">
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 text-[13px] text-fg">
+                <HardDrive className="size-3.5 text-muted" /> Offline data
+              </div>
+              <p className="mt-0.5 text-[11.5px] leading-snug text-faint">
+                Save the task lists you open on this device to read them without a connection (read-only). Stored for up to 7 days, up to 20 MB.
+              </p>
+            </div>
+            <Switch label="Offline data" checked={offline.enabled} onChange={setOffline} />
+          </div>
+          {offline.enabled && (
+            <div className="mt-2 flex items-center justify-between gap-2 text-[11.5px] text-faint">
+              <span>
+                {stats ? (stats.count ? `Saved: ${stats.count} view${stats.count === 1 ? '' : 's'} (${Math.ceil(stats.bytes / 1024)} KB)` : 'Nothing saved yet — open a board or task while online.') : 'Saving…'}
+                {offline.unavailable ? ` Unavailable: ${offline.unavailable}` : ''}
+              </span>
+              <Button size="sm" variant="ghost" onClick={async () => { await clearSnapshots(); setStats(await snapshotStats()); toast('Offline data cleared from this device'); }}>
+                Clear
+              </Button>
+            </div>
+          )}
+        </div>
+
         <div className="mt-3 flex items-center justify-between">
           <span className="text-[11px] text-faint">Done tasks never remind you.</span>
-          <Button size="sm" variant="ghost" onClick={test}>
+          <Button size="sm" variant="ghost" onClick={test} disabled={view ? !view.canTest : false}>
             <Send className="size-3.5" /> Send test
           </Button>
         </div>
