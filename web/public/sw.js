@@ -3,10 +3,13 @@
 const PREFIX = 'tt-shell-';
 // The build writes /sw-precache.json next to this file (version + every fingerprinted asset).
 const MANIFEST_URL = '/sw-precache.json';
+// Replaced with the build's content hash by the Vite plugin; an unreplaced placeholder is dev.
+const BUILD_VERSION = '__TT_BUILD_VERSION__';
 let currentCache = null;
 let currentVersion = null;
 
 const cacheName = (version) => `${PREFIX}${version}`;
+const injectedVersion = () => (/^[0-9a-f]{8,}$/.test(BUILD_VERSION) ? BUILD_VERSION : null);
 
 async function readManifest() {
   const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
@@ -19,8 +22,14 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const manifest = await readManifest().catch(() => null);
+      const build = injectedVersion();
+      // A production build must precache its complete manifest; failing lets the browser retry
+      // the install later instead of marking a partial shell as this version.
+      if (build && (!manifest?.files?.length || manifest.version !== build)) {
+        throw new Error('precache manifest unavailable or mismatched');
+      }
       // Without a manifest (development), cache only the minimal shell so the app still opens.
-      const version = manifest?.version || 'dev';
+      const version = manifest?.version || build || 'dev';
       const urls = manifest?.files?.length ? manifest.files : ['/', '/favicon.svg', '/manifest.webmanifest'];
       const name = cacheName(version);
       const cache = await caches.open(name);
@@ -40,10 +49,11 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
+      const keep = currentCache || (await activeCache());
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((n) => n.startsWith(PREFIX) && n !== currentCache)
+          .filter((n) => n.startsWith(PREFIX) && n !== keep)
           .map((n) => caches.delete(n))
       );
       await self.clients.claim();
@@ -57,8 +67,14 @@ self.addEventListener('message', (event) => {
 
 async function activeCache() {
   if (currentCache) return currentCache;
-  const names = (await caches.keys()).filter((n) => n.startsWith(PREFIX)).sort();
-  currentCache = names[names.length - 1] || null;
+  const names = (await caches.keys()).filter((n) => n.startsWith(PREFIX));
+  const build = injectedVersion();
+  if (build && names.includes(cacheName(build))) {
+    currentCache = cacheName(build);
+    return currentCache;
+  }
+  // An old `tt-shell-v1` cache migration: keep using the shell until this build activates.
+  currentCache = names.find((n) => n !== `${PREFIX}v1`) || names[0] || null;
   return currentCache;
 }
 

@@ -94,7 +94,7 @@ cargo build --release --locked
 npm start                   # → http://localhost:1717
 ```
 
-That's it. No database to install and no config files. The backend is Rust (Axum) with SQLite bundled into the binary; Node is needed only to build the React UI. An existing `~/.tasktracker/tasktracker.db` from the Node version is opened and upgraded in place.
+That's it. No database to install and no config files. The backend is Rust (Axum) with SQLite bundled into the binary; Node is needed only to build the React UI. Requires the Rust toolchain pinned in `rust-toolchain.toml` (**1.100.1**; crate MSRV 1.85) and Node **22.13+** for the build. An existing `~/.tasktracker/tasktracker.db` from the Node version is opened and upgraded in place.
 
 ## 🤖 Work with your AI agents (MCP)
 
@@ -342,6 +342,14 @@ Send invoice to Acme @fri !high #finance ~2h
 <br /><sub>Every field autosaves. Status, priority, deadline, start date, estimate, timer, tags, subtasks and note live in one calm panel.</sub>
 </div>
 
+### 📋 Open tasks across every project
+
+The **Open tasks** tile on the Home page opens `/tasks/open` — even when the count is zero. It lists exactly what the tile counts: every non-archived task in a non-done column of an active project, including tasks in hidden columns, grouped by project in your saved order and by column/task position inside each group. Cards show title, status (with hidden indicator), priority and deadline, and a direct link `/tasks/open/:id` refreshes or opens the same detail panel over the list using the task's own project columns and settings. Completing, moving, archiving, deleting or editing a task from here, another tab or an agent reconciles the list and detail live; Back/close keeps the list you came from, and a task that is no longer open shows an unavailable state with a way back.
+
+### 🙈 Hidden fields are presentation, not privacy
+
+Every task detail panel has a small hide control on optional fields and a stable **Hidden** menu that lists what is hidden and restores each entry in its original place: Priority, Deadline, Start, Repeat, Estimate, Time spent, Tags, Description, Subtasks and Note. Title, Status and actions cannot be hidden. Values are never deleted or disabled — a hidden timer keeps running, a repeating task still repeats, a hidden Note stays searchable, and a hidden field keeps its value when restored. A field with an unsaved edit is saved (or reports a failure and stays visible) before it can be hidden. The preference is stored per task in SQLite, follows the task through archive/restore/moves, and new repeating tasks start visible again. **Hidden is not privacy or access control:** it only simplifies the panel on every device that opens the same database.
+
 ### ⏱️ Estimates and cost, only where you want them
 
 - **Size a task in one tap:** XS (30m) · S (1h) · M (4h) · L (1d) · XL (3d), or type an exact amount like `90m` or `2.5h`.
@@ -577,6 +585,8 @@ rm -f ~/.tasktracker/tasktracker.db-wal ~/.tasktracker/tasktracker.db-shm
 cp tasktracker-backup.db ~/.tasktracker/tasktracker.db
 ```
 Before upgrading from an older Node backend, back up the database; the Rust server upgrades the schema in place and never downgrades a database written by a newer version.
+
+**Rollback:** stop every writer (the HTTP server and any MCP sessions), preserve a copy of the current database, and keep the previous binary, matching `web/dist` assets and environment configuration until smoke checks pass. If no post-cutover writes need keeping, restore the pre-cutover backup together with the matching prior binary and assets — never downgrade a live database in place. If writes happened after the cutover, export or reconcile them explicitly before restoring. Installed PWAs are real clients: keep the same origin so the manifest identity and push subscriptions survive, and deploy the matching worker/assets so its versioned cache is replaced without deleting unrelated origin caches. Do not run two reminder workers against one database.
 
 The AI provider (and optional voice models) is configured in the app (✨ → settings) and stored in the same database.
 

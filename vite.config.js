@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
 // After a production build, write dist/sw-precache.json: every built file (fingerprinted assets,
@@ -34,7 +34,13 @@ function swPrecache() {
         if (f === 'index.html') urls.unshift('/');
         else if (!f.endsWith('.map')) urls.push('/' + f);
       }
-      writeFileSync(join(outDir, 'sw-precache.json'), JSON.stringify({ version: hash.digest('hex').slice(0, 16), files: urls }));
+      const version = hash.digest('hex').slice(0, 16);
+      writeFileSync(join(outDir, 'sw-precache.json'), JSON.stringify({ version, files: urls }));
+      // A new build must change /sw.js bytes, otherwise the browser never installs the new worker.
+      const swPath = join(outDir, 'sw.js');
+      if (existsSync(swPath)) {
+        writeFileSync(swPath, readFileSync(swPath, 'utf8').replaceAll('__TT_BUILD_VERSION__', version));
+      }
     },
   };
 }

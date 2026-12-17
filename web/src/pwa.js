@@ -77,7 +77,7 @@ export function registerSW() {
 /** Resolves to an active registration, or null when unavailable. */
 export const swReady = () =>
   registerSW()
-    .then(() => (hasSW ? navigator.serviceWorker.ready : null))
+    .then((reg) => (reg && hasSW ? navigator.serviceWorker.ready : null))
     .catch(() => null);
 
 /** Let the waiting worker take over; the page reloads once it is in control. */
@@ -200,12 +200,12 @@ export async function pushInfo() {
     secure,
     standalone,
     os: platform.os,
-    supported,
+    supported: { ...supported, serviceWorker: hasSW && !!reg },
     permission,
     subscribed: !!sub,
     registration: localStorage.getItem(PUSH_REG_KEY) || 'unknown',
     online: !isOfflineView() && navigator.onLine,
-    error: pushError,
+    error: pushError || (hasSW && !reg ? swError || 'Service worker registration failed' : null),
   };
 }
 

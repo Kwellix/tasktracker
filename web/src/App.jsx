@@ -138,7 +138,7 @@ export default function App() {
       <Toaster
         position="bottom-center"
         theme={dark ? 'dark' : 'light'}
-        toastOptions={{ style: { background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)', fontFamily: 'var(--font-body)' } }}
+        toastOptions={{ style: { background: 'var(--card)', color: 'var(--text)', border: '1px solid var(--border)', fontFamily: 'var(--font-body)', pointerEvents: 'auto' } }}
       />
     </TipProvider>
   );

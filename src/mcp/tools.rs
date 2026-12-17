@@ -809,7 +809,7 @@ impl Tools {
     fn get_calendar(&mut self, a: &Args) -> Res<Value> {
         let days = a
             .get("days")
-            .map_or(7, |d| js_number(d).max(1.0).min(31.0) as u32);
+            .map_or(7, |d| js_number(d).clamp(1.0, 31.0) as u32);
         let context = crate::assistant::calendar_context(&self.conn, Utc::now(), days)?;
         Ok(text(context))
     }

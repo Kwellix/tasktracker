@@ -12,17 +12,25 @@ First off: **thank you!** 🎉 Whether it's your first open-source contribution 
 
 ## 🚀 Getting set up
 
-You need **Node.js 22.13 or newer**. That's the only requirement.
+You need:
+
+- **Rust 1.100.1** (pinned in `rust-toolchain.toml`; the crate's manifest MSRV is 1.85) for the backend, tests and MCP server. SQLite is bundled, so there is no database install.
+- **Node.js 22.13 or newer** for the Vite frontend and production build. The compiled `tasktracker` binary needs no Node runtime.
 
 ```bash
 # 1. Fork the repo on GitHub, then:
 git clone https://github.com/<your-username>/tasktracker.git
 cd tasktracker
-npm install
+npm install                 # UI dependencies + first production build
+cargo build --locked
 
-# 2. Run in dev mode (API + hot-reloading UI)
+# 2. Run in dev mode (Rust API on :1717 + hot-reloading UI on :5173)
 npm run dev
 # → open http://localhost:5173
+
+# MCP server over stdio (no web server needed)
+cargo run --locked -- mcp
+# or: ./target/debug/tasktracker mcp
 ```
 
 > 💡 **Tip:** to experiment without touching your real tasks, point the app at a throwaway database:
@@ -69,7 +77,8 @@ test/characterization/ ← recorded legacy fixtures/golden data used by the Rust
 ## ✅ Before you open a pull request
 
 - [ ] `npm test` (`cargo test --locked`) passes, and you've added tests for new data-layer behaviour; `cargo fmt --all -- --check` and `cargo clippy --locked --all-targets -- -D warnings` are clean
-- [ ] `npm run build` succeeds (and for service-worker changes, offline launch and an update with an old tab open still work)
+- [ ] `npm run build` succeeds (and for service-worker changes, offline launch and an update with an old tab open still work — the build injects the version into `sw.js` and `sw-precache.json`, never edit `web/dist` by hand)
+- [ ] New domain/HTTP/MCP behaviour has matching coverage; keep `web/src/pwa/*` pure policies and Rust domain rules in sync where they share a contract
 - [ ] You tried your change in the browser, ideally in a light theme **and** a dark one
 - [ ] UI changes include a screenshot or short GIF
 - [ ] The PR is focused on one thing (smaller PRs get merged faster)

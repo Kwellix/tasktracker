@@ -65,7 +65,12 @@ async fn record(
             .collect(),
         body: body.to_vec(),
     });
-    let status = uri.path().rsplit('/').next().and_then(|s| s.parse().ok()).unwrap_or(201);
+    let status = uri
+        .path()
+        .rsplit('/')
+        .next()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(201);
     axum::http::StatusCode::from_u16(status).unwrap()
 }
 
@@ -106,7 +111,11 @@ impl Browser {
     }
 
     pub fn public(&self) -> Vec<u8> {
-        self.secret.public_key().to_sec1_point(false).as_bytes().to_vec()
+        self.secret
+            .public_key()
+            .to_sec1_point(false)
+            .as_bytes()
+            .to_vec()
     }
 
     /// The subscription as the browser reports (and the app stores) it.
@@ -136,7 +145,8 @@ impl Browser {
             .unwrap();
         let (mut cek, mut nonce) = ([0u8; 16], [0u8; 12]);
         let h = Hkdf::<Sha256>::new(Some(salt), &ikm);
-        h.expand(b"Content-Encoding: aes128gcm\0", &mut cek).unwrap();
+        h.expand(b"Content-Encoding: aes128gcm\0", &mut cek)
+            .unwrap();
         h.expand(b"Content-Encoding: nonce\0", &mut nonce).unwrap();
         let mut plain = Aes128Gcm::new_from_slice(&cek)
             .unwrap()
@@ -152,11 +162,17 @@ impl Browser {
 
 /// Check a `vapid t=<jwt>, k=<key>` header: signature by `public_key`, audience and subject.
 pub fn verify_vapid(authorization: &str, public_key: &str, audience: &str, subject: &str) {
-    let rest = authorization.strip_prefix("vapid t=").expect("vapid scheme");
+    let rest = authorization
+        .strip_prefix("vapid t=")
+        .expect("vapid scheme");
     let (jwt, k) = rest.split_once(", k=").expect("k parameter");
     assert_eq!(k, public_key);
     let mut parts = jwt.split('.');
-    let (h, c, s) = (parts.next().unwrap(), parts.next().unwrap(), parts.next().unwrap());
+    let (h, c, s) = (
+        parts.next().unwrap(),
+        parts.next().unwrap(),
+        parts.next().unwrap(),
+    );
     assert!(parts.next().is_none());
     let header: Value = serde_json::from_slice(&B64.decode(h).unwrap()).unwrap();
     assert_eq!(header, json!({ "typ": "JWT", "alg": "ES256" }));
@@ -165,7 +181,10 @@ pub fn verify_vapid(authorization: &str, public_key: &str, audience: &str, subje
     assert_eq!(claims["sub"], subject);
     let now = tasktracker::webpush::unix_now() as i64;
     let exp = claims["exp"].as_i64().unwrap();
-    assert!(exp > now && exp <= now + 24 * 3600, "exp within 24h: {exp} vs {now}");
+    assert!(
+        exp > now && exp <= now + 24 * 3600,
+        "exp within 24h: {exp} vs {now}"
+    );
     let key = VerifyingKey::from_sec1_bytes(&B64.decode(public_key).unwrap()).unwrap();
     let sig = Signature::from_slice(&B64.decode(s).unwrap()).unwrap();
     key.verify(format!("{h}.{c}").as_bytes(), &sig)
