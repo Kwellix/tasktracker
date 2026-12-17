@@ -101,26 +101,52 @@ function Row({ title, hint, children }) {
 export function RemindersButton() {
   const [open, setOpen] = useState(false);
   const [info, setInfo] = useState(null);
+  useEffect(() => {
+    pushInfo().then(setInfo).catch(() => {});
+  }, []);
+  const view = info ? viewOfPushInfo(info) : null;
+  const Icon = view?.state === 'subscribed' ? BellRing : view?.state === 'denied' ? BellOff : Bell;
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <Tip label="Reminders">
+        <PopoverTrigger asChild>
+          <IconButton aria-label="Reminders" className={cx(view?.state === 'subscribed' && 'text-accent')}>
+            <Icon className="size-4" />
+          </IconButton>
+        </PopoverTrigger>
+      </Tip>
+      <PopoverContent className="w-[min(92vw,340px)] max-h-[min(85vh,640px)] overflow-y-auto p-4">
+        {open && <RemindersPanel onInfo={setInfo} />}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+/** The reminder, push and offline controls; mounted while their surface is open. */
+export function RemindersPanel({ onInfo }) {
+  const [info, setInfo] = useState(null);
   const [settings, setSettings] = useState(null);
   const [busy, setBusy] = useState(false);
   const offline = useOfflineState();
   const [stats, setStats] = useState(null);
 
-  const refreshPush = useCallback(() => pushInfo().then(setInfo).catch(() => setInfo(null)), []);
+  const refreshPush = useCallback(() => {
+    return pushInfo()
+      .then((next) => {
+        setInfo(next);
+        onInfo?.(next);
+      })
+      .catch(() => setInfo(null));
+  }, [onInfo]);
 
   useEffect(() => {
-    if (open) refreshPush();
-  }, [open, refreshPush]);
-
-  useEffect(() => {
-    if (!open) return;
     refreshPush();
     request('GET', '/api/settings/reminders').then(setSettings).catch((e) => toast.error(e.message));
-  }, [open, refreshPush]);
+  }, [refreshPush]);
 
   useEffect(() => {
-    if (open && offline.enabled) snapshotStats().then(setStats);
-  }, [open, offline.enabled]);
+    if (offline.enabled) snapshotStats().then(setStats);
+  }, [offline.enabled]);
 
   const view = info ? viewOfPushInfo(info) : null;
 
@@ -169,19 +195,10 @@ export function RemindersButton() {
     if (!on) toast('Offline data cleared from this device');
   };
 
-  const Icon = view?.state === 'subscribed' && settings?.enabled !== false ? BellRing : view?.state === 'denied' ? BellOff : Bell;
   const off = !settings?.enabled;
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <Tip label="Reminders">
-        <PopoverTrigger asChild>
-          <IconButton aria-label="Reminders" className={cx(view?.state === 'subscribed' && 'text-accent')}>
-            <Icon className="size-4" />
-          </IconButton>
-        </PopoverTrigger>
-      </Tip>
-      <PopoverContent className="w-[min(92vw,340px)] max-h-[min(85vh,640px)] overflow-y-auto p-4">
+    <>
         <div className="flex items-center gap-2">
           <h3 className="font-display flex-1 text-[16px] text-fg">Reminders</h3>
           {settings && <Switch label="Reminders on" checked={settings.enabled} onChange={(v) => patch({ enabled: v })} />}
@@ -305,7 +322,6 @@ export function RemindersButton() {
             <Send className="size-3.5" /> Send test
           </Button>
         </div>
-      </PopoverContent>
-    </Popover>
+    </>
   );
 }

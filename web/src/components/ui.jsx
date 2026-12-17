@@ -122,7 +122,7 @@ export function Dialog({ open, onOpenChange, title, description, children, class
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
         <D.Overlay className="anim-overlay fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]" />
-        <D.Content className={cx('anim-dialog fixed left-1/2 top-1/2 z-50 w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-line bg-card p-5 shadow-pop outline-none', className)}>
+        <D.Content className={cx('anim-dialog fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[min(92vw,440px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-line bg-card p-5 shadow-pop outline-none', className)}>
           <D.Title className="font-display text-lg text-fg">{title}</D.Title>
           {description && <D.Description className="mt-1 text-[13px] leading-relaxed text-muted">{description}</D.Description>}
           <div className="mt-4">{children}</div>
@@ -147,8 +147,13 @@ export function Sheet({ open, onOpenChange, title, children, width = 560, header
           }}
           onCloseAutoFocus={onCloseAutoFocus}
           tabIndex={-1}
-          style={{ width: `min(100vw, ${width}px)` }}
-          className="anim-sheet fixed inset-y-0 right-0 z-50 flex flex-col border-l border-line bg-card shadow-pop outline-none"
+          style={{
+            width: `min(100vw, ${width}px)`,
+            top: 'env(safe-area-inset-top)',
+            bottom: 'env(safe-area-inset-bottom)',
+            maxHeight: '100dvh',
+          }}
+          className="anim-sheet fixed right-0 z-50 flex flex-col border-l border-line bg-card pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-pop outline-none"
         >
           <div className="flex items-center gap-2 border-b border-line px-5 py-3">
             <D.Title className="flex-1 truncate text-[13px] font-medium text-muted">{title}</D.Title>

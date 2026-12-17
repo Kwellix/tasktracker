@@ -22,18 +22,6 @@ export function AgentInboxButton() {
   const pending = useBoard((s) => s.proposals.length);
   const [open, setOpen] = useState(false);
 
-  // announce requests that arrive while the app is open
-  useEffect(() => {
-    setProposalListener((p) =>
-      toast(`${p.agent} wants to make ${count(p.items.filter((i) => i.ok).length)}`, {
-        icon: <Bot className="size-4" />,
-        action: { label: 'Review', onClick: () => setOpen(true) },
-        duration: 8000,
-      })
-    );
-    return () => setProposalListener(null);
-  }, []);
-
   return (
     <>
       <Tip label={pending ? `${pending} agent request${pending === 1 ? '' : 's'} waiting` : 'Agent requests'}>
@@ -44,16 +32,29 @@ export function AgentInboxButton() {
           )}
         </IconButton>
       </Tip>
-      <AgentInbox open={open} onOpenChange={setOpen} />
+      <AgentInboxSheet open={open} onOpenChange={setOpen} />
     </>
   );
 }
 
-function AgentInbox({ open, onOpenChange }) {
+/** The single inbox surface; render it once per screen and control `open`. */
+export function AgentInboxSheet({ open, onOpenChange }) {
   const proposals = useBoard((s) => s.proposals);
   const [approval, setApproval] = useState(null);
   const [recent, setRecent] = useState([]);
   const [showRecent, setShowRecent] = useState(false);
+
+  // announce requests that arrive while the app is open
+  useEffect(() => {
+    setProposalListener((p) =>
+      toast(`${p.agent} wants to make ${count(p.items.filter((i) => i.ok).length)}`, {
+        icon: <Bot className="size-4" />,
+        action: { label: 'Review', onClick: () => onOpenChange(true) },
+        duration: 8000,
+      })
+    );
+    return () => setProposalListener(null);
+  }, [onOpenChange]);
 
   useEffect(() => {
     if (!open) return;

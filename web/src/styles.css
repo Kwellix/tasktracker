@@ -1133,10 +1133,21 @@
     height: 100%;
   }
 
+  /* Dynamic viewport: follows mobile browser chrome and the on-screen keyboard. */
+  @supports (height: 100dvh) {
+    html,
+    body,
+    #root {
+      height: 100dvh;
+    }
+  }
+
   /* Installed on a notched phone: keep content clear of the notch and home indicator. */
   #root {
-    padding-left: env(safe-area-inset-left);
+    padding-top: env(safe-area-inset-top);
     padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
   }
 
   body {

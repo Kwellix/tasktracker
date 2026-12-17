@@ -8,8 +8,8 @@ import { useBoard } from '../store';
 import { subscribeChanges } from '../changeBus';
 import { createRequestGate, isAbort } from '../requestGate';
 import { withHidden } from '../fieldVisibility';
-import { useOfflineState } from '../offline';
-import { countCards, isOpenTask, loadExtent, mergePage } from '../openTasks';
+import { isOfflineView, useOfflineState } from '../offline';
+import { countCards, isOpenTask, loadExtent, mergePage, mergeServerTask } from '../openTasks';
 import { closeOpenTaskDetail, LIST_ENTRY_STATE, navigate, openTaskPath, projectPath, useOpenTasksRoute } from '../router';
 import { DueChip } from './Due';
 import { PriorityIcon } from './TaskCard';
@@ -29,14 +29,32 @@ function useOpenTaskList() {
   const refresh = useCallback(
     async ({ initial = false } = {}) => {
       const { token, signal } = gate.begin();
-      if (initial) setState((s) => ({ ...s, status: 'loading', error: null }));
+      setState((s) => ({ ...s, ...(initial ? { status: 'loading', error: null } : {}), loadingMore: false }));
       try {
         const wanted = Math.max(PAGE, countCards(groupsRef.current));
-        const { groups, nextCursor } = await loadExtent((cursor) => api.openTasks({ cursor, limit: PAGE, signal }), wanted);
+        let pagesLoaded = 0;
+        // Re-read the extent the user already scrolled through (with one page of headroom).
+        const { groups, nextCursor } = await loadExtent(
+          async (cursor) => {
+            try {
+              const page = await api.openTasks({ cursor, limit: PAGE, signal });
+              pagesLoaded += 1;
+              return page;
+            } catch (err) {
+              // Offline: show the pages that were saved; an unvisited later page is not an error.
+              if (pagesLoaded > 0 && isOfflineView()) return { groups: [], nextCursor: null };
+              throw err;
+            }
+          },
+          wanted,
+          { maxPages: Math.max(12, Math.ceil(wanted / PAGE) + 1) }
+        );
         if (gate.isCurrent(token)) setState({ groups, nextCursor, status: 'ready', error: null, loadingMore: false });
       } catch (err) {
         if (isAbort(err) || !gate.isCurrent(token)) return;
-        setState((s) => (s.status === 'ready' ? s : { ...s, status: 'error', error: err.message }));
+        setState((s) =>
+          s.status === 'ready' ? { ...s, loadingMore: false } : { ...s, status: 'error', error: err.message, loadingMore: false }
+        );
         if (!initial) toast.error(`Could not refresh open tasks: ${err.message}`);
       }
     },
@@ -134,11 +152,31 @@ function Card({ card, onOpen, cardRef }) {
 export default function OpenTasksPage() {
   const route = useOpenTasksRoute();
   const list = useOpenTaskList();
+  const offlineState = useOfflineState();
   const { view, setView, reload } = useTaskDetail(route?.taskId ?? null, route?.invalid ?? false);
   const projects = useBoard((s) => s.projects);
-  const readOnly = useOfflineState().offline;
+  const readOnly = offlineState.offline;
   const lastCard = useRef(null);
   const heading = useRef(null);
+  const pendingKeys = useRef(new Map()); // `${taskId}:${field}` -> write sequence
+  const pendingVis = useRef(new Map()); // `${taskId}:${field}` -> desired hidden flag
+  const writeSeq = useRef(0);
+
+  /** Apply the server's task without discarding unrelated edits that are still in flight. */
+  const applyServerTask = useCallback((task) => {
+    setView((v) => {
+      if (v?.kind !== 'task' || v.task.id !== task.id) return v;
+      const prefix = `${task.id}:`;
+      const fields = [...pendingKeys.current.keys()].filter((k) => k.startsWith(prefix)).map((k) => k.slice(prefix.length));
+      let merged = mergeServerTask(v.task, task, fields);
+      let hidden = merged.hiddenFields || [];
+      for (const [k, desired] of pendingVis.current) {
+        if (k.startsWith(prefix)) hidden = withHidden(hidden, k.slice(prefix.length), desired);
+      }
+      merged = { ...merged, hiddenFields: hidden };
+      return { ...v, task: merged };
+    });
+  }, [setView]);
 
   useEffect(() => {
     document.title = 'Open tasks · Task Tracker';
@@ -167,13 +205,22 @@ export default function OpenTasksPage() {
         throw err;
       }
     };
-    const apply = (task) => setView((v) => (v?.kind === 'task' && v.task.id === task.id ? { ...v, task } : v));
+    const apply = (task) => applyServerTask(task);
     return {
       async updateTask(patch) {
-        const task = await run(() => api.updateTask(id, patch));
-        apply(task);
-        list.refresh();
-        return task;
+        const keys = Object.keys(patch);
+        const seq = ++writeSeq.current;
+        for (const k of keys) pendingKeys.current.set(`${id}:${k}`, seq);
+        try {
+          const task = await run(() => api.updateTask(id, patch));
+          for (const k of keys) if (pendingKeys.current.get(`${id}:${k}`) === seq) pendingKeys.current.delete(`${id}:${k}`);
+          apply(task);
+          list.refresh();
+          return task;
+        } catch (err) {
+          for (const k of keys) if (pendingKeys.current.get(`${id}:${k}`) === seq) pendingKeys.current.delete(`${id}:${k}`);
+          throw err;
+        }
       },
       moveToColumn: (columnId) => run(() => api.moveTask(id, columnId, 0)).then(after),
       startTimer: () => run(() => api.startTimer(id)).then(apply),
@@ -199,12 +246,17 @@ export default function OpenTasksPage() {
         after();
       },
       async setFieldHidden(field, hidden) {
-        const before = view?.task?.hiddenFields || [];
-        setView((v) => (v?.kind === 'task' ? { ...v, task: { ...v.task, hiddenFields: withHidden(before, field, hidden) } } : v));
+        const wasHidden = !!view?.task?.hiddenFields?.includes(field);
+        const key = `${id}:${field}`;
+        pendingVis.current.set(key, hidden);
+        setView((v) => (v?.kind === 'task' ? { ...v, task: { ...v.task, hiddenFields: withHidden(v.task.hiddenFields, field, hidden) } } : v));
         try {
-          apply(await api.setFieldVisibility(id, field, hidden));
+          const task = await api.setFieldVisibility(id, field, hidden);
+          if (pendingVis.current.get(key) === hidden) pendingVis.current.delete(key);
+          apply(task);
         } catch (err) {
-          setView((v) => (v?.kind === 'task' ? { ...v, task: { ...v.task, hiddenFields: before } } : v));
+          if (pendingVis.current.get(key) === hidden) pendingVis.current.delete(key);
+          setView((v) => (v?.kind === 'task' ? { ...v, task: { ...v.task, hiddenFields: withHidden(v.task.hiddenFields, field, wasHidden) } } : v));
           toast.error(`Couldn’t change whether this field is hidden: ${err.message}`);
           throw err;
         }
@@ -213,7 +265,7 @@ export default function OpenTasksPage() {
       refreshTags: () => useBoard.getState().refreshTags(),
       refreshTask: () => reload({ silent: true }),
     };
-  }, [route?.taskId, view?.task?.title, view?.task?.hiddenFields, list, after, reload, setView]);
+  }, [route?.taskId, view?.task?.title, view?.task?.hiddenFields, list, after, reload, setView, applyServerTask]);
 
   const total = countCards(list.groups);
   const detailView =

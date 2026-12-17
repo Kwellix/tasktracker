@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef } from 'react';
 export function createFieldSync() {
   const flushers = new Map(); // field -> Set<() => void>
   const inflight = new Map(); // field -> Set<Promise>
+  const failed = new Map(); // field -> last failed save, until a later save succeeds
 
   return {
     /** Register a function that sends this field's unsaved local edit (if any). Returns an unregister function. */
@@ -22,7 +23,17 @@ export function createFieldSync() {
         entry.failed = err ?? null;
         set.delete(entry);
       };
-      const settled = Promise.resolve(promise).then(() => done(), (err) => done(err || new Error('Save failed')));
+      const settled = Promise.resolve(promise).then(
+        () => {
+          failed.delete(field);
+          done();
+        },
+        (err) => {
+          const error = err || new Error('Save failed');
+          failed.set(field, error);
+          done(error);
+        }
+      );
       entry.settled = settled;
       return settled;
     },
@@ -31,8 +42,8 @@ export function createFieldSync() {
       for (const fn of [...(flushers.get(field) || [])]) fn();
       const entries = [...(inflight.get(field) || [])];
       await Promise.all(entries.map((e) => e.settled));
-      const failed = entries.find((e) => e.failed);
-      if (failed) throw failed.failed;
+      const failedNow = entries.find((e) => e.failed)?.failed || failed.get(field);
+      if (failedNow) throw failedNow;
     },
   };
 }

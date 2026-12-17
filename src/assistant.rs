@@ -537,6 +537,7 @@ pub fn calendar_context(conn: &Connection, now: DateTime<Utc>, days: u32) -> Dom
 
 pub fn system_prompt(context: &str) -> String {
     include_str!("assistant/system_prompt.txt")
+        .replace("\r\n", "\n")
         .replace("@@FENCE@@", ACTIONS_FENCE)
         .replace("@@MAX@@", &MAX_ACTIONS.to_string())
         .replace("@@CONTEXT@@", context)

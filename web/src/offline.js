@@ -68,12 +68,20 @@ export async function saveSnapshot(method, url, data) {
 export async function loadSnapshot(method, url, err) {
   const key = snapshotKey(method, url);
   if (isAuthoritativeDenial(err)) {
+    // The server answered, so this is not an offline view; drop the saved copy it denied.
     if (enabled && key) await store.purge(key);
-    offline = true;
-    emit();
+    if (offline || savedAt != null) {
+      offline = false;
+      savedAt = null;
+      emit();
+    }
     return null;
   }
-  if (!isConnectivityLoss(err)) return null;
+  if (!isConnectivityLoss(err)) {
+    // Any other HTTP answer proves the server is reachable.
+    if (offline || savedAt != null) markOnline();
+    return null;
+  }
   if (!key) {
     if (!offline) {
       offline = true;

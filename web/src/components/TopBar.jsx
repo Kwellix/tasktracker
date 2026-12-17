@@ -271,9 +271,47 @@ function HiddenColumns() {
   );
 }
 
-export function ThemePicker() {
+/** The theme swatches; used by the popover and by the narrow-screen sheet. */
+export function ThemeGrid() {
   const theme = useBoard((s) => s.theme);
   const setTheme = useBoard((s) => s.setTheme);
+  return (
+    <>
+      <p className="mb-2 px-1 text-[11px] font-medium uppercase tracking-wider text-faint">Theme</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {THEMES.map((t) => {
+          const [bg, card, ink, accent] = t.swatch;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTheme(t.id)}
+              className={cx('group overflow-hidden rounded-xl border text-left transition-all hover:-translate-y-0.5', theme === t.id ? 'border-accent ring-2 ring-accent/30' : 'border-line hover:border-line-strong')}
+            >
+              <div className="flex h-14 gap-1 p-2" style={{ background: bg }}>
+                {[0.9, 0.6, 0.35].map((h, i) => (
+                  <div key={i} className="flex flex-1 flex-col gap-1 rounded-md p-1" style={{ background: `color-mix(in oklab, ${ink} 6%, ${bg})` }}>
+                    <div className="h-1.5 rounded-sm" style={{ background: card, width: `${h * 100}%`, boxShadow: `0 0 0 1px color-mix(in oklab, ${ink} 10%, transparent)` }} />
+                    {i === 0 && <div className="h-1.5 w-2/3 rounded-sm" style={{ background: accent }} />}
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-2 px-2.5 py-2">
+                <div className="min-w-0 flex-1">
+                  <div className="text-[12.5px] font-medium text-fg">{t.name}</div>
+                  <div className="truncate text-[11px] text-faint">{t.tagline}</div>
+                </div>
+                {theme === t.id && <Check className="size-4 shrink-0 text-accent" />}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export function ThemePicker() {
   return (
     <Popover>
       <Tip label="Theme">
@@ -284,36 +322,7 @@ export function ThemePicker() {
         </PopoverTrigger>
       </Tip>
       <PopoverContent className="max-h-[min(85vh,640px)] w-[min(94vw,600px)] overflow-y-auto p-3">
-        <p className="mb-2 px-1 text-[11px] font-medium uppercase tracking-wider text-faint">Theme</p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {THEMES.map((t) => {
-            const [bg, card, ink, accent] = t.swatch;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTheme(t.id)}
-                className={cx('group overflow-hidden rounded-xl border text-left transition-all hover:-translate-y-0.5', theme === t.id ? 'border-accent ring-2 ring-accent/30' : 'border-line hover:border-line-strong')}
-              >
-                <div className="flex h-14 gap-1 p-2" style={{ background: bg }}>
-                  {[0.9, 0.6, 0.35].map((h, i) => (
-                    <div key={i} className="flex flex-1 flex-col gap-1 rounded-md p-1" style={{ background: `color-mix(in oklab, ${ink} 6%, ${bg})` }}>
-                      <div className="h-1.5 rounded-sm" style={{ background: card, width: `${h * 100}%`, boxShadow: `0 0 0 1px color-mix(in oklab, ${ink} 10%, transparent)` }} />
-                      {i === 0 && <div className="h-1.5 w-2/3 rounded-sm" style={{ background: accent }} />}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex items-center gap-2 px-2.5 py-2">
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[12.5px] font-medium text-fg">{t.name}</div>
-                    <div className="truncate text-[11px] text-faint">{t.tagline}</div>
-                  </div>
-                  {theme === t.id && <Check className="size-4 shrink-0 text-accent" />}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+        <ThemeGrid />
       </PopoverContent>
     </Popover>
   );

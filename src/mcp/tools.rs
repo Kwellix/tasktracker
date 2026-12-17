@@ -807,9 +807,11 @@ impl Tools {
     }
 
     fn get_calendar(&mut self, a: &Args) -> Res<Value> {
-        let days = a.get("days").map_or(7, |d| js_number(d) as u32);
-        let _ = days;
-        fail("PENDING-assistant-calendar-context")
+        let days = a
+            .get("days")
+            .map_or(7, |d| js_number(d).max(1.0).min(31.0) as u32);
+        let context = crate::assistant::calendar_context(&self.conn, Utc::now(), days)?;
+        Ok(text(context))
     }
 
     // ---------- task writes ----------

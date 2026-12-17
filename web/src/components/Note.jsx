@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Maximize2, Pencil, X } from 'lucide-react';
 import { useBoard } from '../store';
+import { useFlushRegistration } from '../fieldSync';
 import { cx, IconButton } from './ui';
 import { isDarkTheme } from '../themes';
 
@@ -202,6 +203,7 @@ export function NoteField({ value, onSave }) {
     clearTimeout(timer.current);
     if (local !== value) onSave(local);
   };
+  useFlushRegistration('note', flush);
   const toggle = (n) => {
     const next = toggleTask(local, n);
     setLocal(next);
