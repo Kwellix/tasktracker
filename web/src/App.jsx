@@ -3,6 +3,7 @@ import { Toaster, toast } from 'sonner';
 import { subscribe } from './api';
 import { useBoard } from './store';
 import { Board } from './components/Board';
+import { BoardList } from './components/BoardList';
 import { TopBar } from './components/TopBar';
 import { TaskSheet } from './components/TaskSheet';
 import { ArchiveSheet } from './components/ArchiveSheet';
@@ -116,7 +117,7 @@ export default function App() {
           <div className="flex h-full flex-col">
             <TopBar ref={searchRef} onOpenArchive={() => setArchiveOpen(true)} />
             <main className="min-h-0 flex-1">
-              {!loaded ? <BoardSkeleton /> : view === 'timeline' ? <BoardTimeline /> : view === 'calendar' ? <CalendarView projectId={project.id} /> : <Board />}
+              {!loaded ? <BoardSkeleton /> : view === 'list' ? <BoardList /> : view === 'timeline' ? <BoardTimeline /> : view === 'calendar' ? <CalendarView projectId={project.id} /> : <Board />}
             </main>
           </div>
           <TaskSheet />

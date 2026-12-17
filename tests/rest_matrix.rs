@@ -69,7 +69,7 @@ async fn every_route_matches_the_legacy_matrix_and_leaves_the_same_rows() {
     let rows = store
         .run(|c| {
             let tables: Vec<String> = c.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
-            tables.into_iter().filter(|t| t != "settings" && t != "task_hidden_fields").map(|t| (t.clone(), common::rows(c, &format!("SELECT * FROM {t} ORDER BY 1, 2")))).collect::<Vec<_>>()
+            tables.into_iter().filter(|t| t != "settings" && t != "project_hidden_fields").map(|t| (t.clone(), common::rows(c, &format!("SELECT * FROM {t} ORDER BY 1, 2")))).collect::<Vec<_>>()
         })
         .await
         .unwrap();

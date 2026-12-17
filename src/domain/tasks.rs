@@ -66,11 +66,11 @@ pub struct Task {
     pub subtasks: Vec<Subtask>,
     pub tags: Vec<String>,
     pub claim: Option<Value>,
-    /// Optional detail fields the user hid for this task (presentation only), in canonical order.
+    /// Optional detail fields the user hid for this task's project (presentation only), in canonical order.
     pub hidden_fields: Vec<String>,
 }
 
-/// Optional fields a task's details may hide, in the order the details render them.
+/// Optional fields a project's task details may hide, in the order the details render them.
 pub const HIDDEN_FIELDS: [&str; 10] = [
     "priority",
     "dueAt",
@@ -144,7 +144,14 @@ fn hydrate(conn: &Connection, mut tasks: Vec<Task>) -> Result<Vec<Task>> {
     let mut tags = tags_for(conn, "task_tags", "task_id", &ids)?;
     let mut claims = claims_for(conn, &ids)?;
     let mut hidden: HashMap<i64, Vec<String>> = HashMap::new();
-    let mut hs = conn.prepare_cached("SELECT task_id, field FROM task_hidden_fields WHERE task_id IN (SELECT value FROM json_each(?))")?;
+    // Hidden fields belong to the task's project, so every task in that project shares them.
+    let mut hs = conn.prepare_cached(
+        "SELECT t.id, h.field
+         FROM tasks t
+         JOIN columns c ON c.id = t.column_id
+         JOIN project_hidden_fields h ON h.project_id = c.project_id
+         WHERE t.id IN (SELECT value FROM json_each(?))",
+    )?;
     for row in hs.query_map([serde_json::to_string(&ids).unwrap_or_default()], |r| {
         Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
     })? {
@@ -982,8 +989,9 @@ pub fn delete_subtask_in(c: &Connection, id: i64) -> Result<Value> {
 
 // ---------- field visibility ----------
 
-/// Hide or restore one optional detail field of a task. Idempotent; only presentation changes
-/// (no task column, timestamp or ordering is touched). Returns the task and whether anything changed.
+/// Hide or restore one optional detail field for every task in the task's project. Idempotent;
+/// only presentation changes (no task column, timestamp or ordering is touched). Returns the
+/// requesting task and whether the project's visibility changed.
 pub fn set_field_visibility(
     conn: &mut Connection,
     id: i64,
@@ -1004,15 +1012,20 @@ pub fn set_field_visibility(
     };
     tx(conn, |c| {
         let task = get(c, id)?;
+        let project_id: i64 = c.query_row(
+            "SELECT project_id FROM columns WHERE id = ?",
+            params![task.column_id],
+            |r| r.get(0),
+        )?;
         let changed = if hidden {
             c.execute(
-                "INSERT OR IGNORE INTO task_hidden_fields (task_id, field) VALUES (?, ?)",
-                params![task.id, field],
+                "INSERT OR IGNORE INTO project_hidden_fields (project_id, field) VALUES (?, ?)",
+                params![project_id, field],
             )?
         } else {
             c.execute(
-                "DELETE FROM task_hidden_fields WHERE task_id = ? AND field = ?",
-                params![task.id, field],
+                "DELETE FROM project_hidden_fields WHERE project_id = ? AND field = ?",
+                params![project_id, field],
             )?
         } > 0;
         Ok((get(c, task.id)?, changed))

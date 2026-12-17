@@ -9,7 +9,7 @@ Task Tracker’s backend, reminder delivery, and MCP tooling currently share a N
 - Make the PWA installable and usable in standalone mode on Android Chromium and on iOS/iPadOS Safari as well as desktop. Deliver safe updates, an offline shell and opt-in read-only offline viewing of recent task data; retain deadline notifications on supported platforms. Document secure mobile access to the local server without exposing its unauthenticated API publicly.
 - Make all Home header actions reachable without horizontal page overflow at mobile widths, including when Install and unread agent requests are visible.
 - Turn **Open tasks** into a route with cards grouped by project. Open the existing task details in place; users can follow direct links and return to their place in the list.
-- Let users hide optional fields from a task’s detail view and restore them individually through **Hidden**. Save visibility per task without changing the field values or behaviors elsewhere.
+- Let users hide optional fields from a task’s detail view and restore them individually through **Hidden**. Save visibility per project so the choice applies to every task in that project without changing the field values or behaviors elsewhere.
 
 ## Capabilities
 
@@ -19,7 +19,7 @@ Task Tracker’s backend, reminder delivery, and MCP tooling currently share a N
 - `installable-pwa`: platform-specific installation, versioned offline shell, opt-in offline task views, and push notifications.
 - `mobile-home-header`: responsive, accessible Home navigation without clipped actions.
 - `open-tasks`: dedicated grouped list, shared task details, and navigation/synchronization behavior.
-- `task-field-visibility`: reversible, durable per-task presentation preferences.
+- `task-field-visibility`: reversible, durable per-project presentation preferences for tasks.
 
 ### Modified Capabilities
 

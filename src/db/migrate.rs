@@ -1,15 +1,15 @@
-//! Schema v1–v12. Each step runs in its own `BEGIN IMMEDIATE` transaction that also bumps
+//! Schema v1–v13. Each step runs in its own `BEGIN IMMEDIATE` transaction that also bumps
 //! `user_version`; the version is read *after* the write lock is held, so concurrent
 //! initializers serialize and never apply a step twice.
 use super::DbError;
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 
-pub const LATEST: i64 = 12;
+pub const LATEST: i64 = 13;
 
 pub type Step = fn(&Transaction) -> rusqlite::Result<()>;
 
 /// Steps in order; index + 1 is the schema version the step produces.
-pub const STEPS: [Step; LATEST as usize] = [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12];
+pub const STEPS: [Step; LATEST as usize] = [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13];
 
 pub fn migrate(conn: &mut Connection, path: &str) -> Result<(), DbError> {
     run_steps(conn, path, &STEPS)
@@ -314,6 +314,26 @@ CREATE TABLE task_hidden_fields (
   field   TEXT    NOT NULL,
   PRIMARY KEY (task_id, field)
 );
+",
+    )
+}
+
+/// v13: hidden detail fields are a project presentation preference. Fold any v12 per-task
+/// choices in a project into the project union and drop the old per-task table.
+fn v13(tx: &Transaction) -> rusqlite::Result<()> {
+    tx.execute_batch(
+        "
+CREATE TABLE project_hidden_fields (
+  project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  field      TEXT    NOT NULL,
+  PRIMARY KEY (project_id, field)
+);
+INSERT OR IGNORE INTO project_hidden_fields (project_id, field)
+  SELECT DISTINCT c.project_id, h.field
+  FROM task_hidden_fields h
+  JOIN tasks t ON t.id = h.task_id
+  JOIN columns c ON c.id = t.column_id;
+DROP TABLE task_hidden_fields;
 ",
     )
 }

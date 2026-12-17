@@ -342,9 +342,15 @@ async fn detail_carries_the_tasks_own_project_and_columns_and_404s_when_not_open
 }
 
 #[tokio::test]
-async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_the_task() {
+async fn field_visibility_is_project_wide_idempotent_validated_and_does_not_touch_the_task() {
     let e = env();
-    let (_, a, _) = call(&e.app, "POST", "/api/tasks", Some(json!({ "title": "A", "description": "keep me", "dueAt": "2031-02-03", "repeat": "daily", "subtasks": ["s"] }))).await;
+    let (_, a, _) = call(
+        &e.app,
+        "POST",
+        "/api/tasks",
+        Some(json!({ "title": "A", "description": "keep me", "dueAt": "2031-02-03", "repeat": "daily", "subtasks": ["s"] })),
+    )
+    .await;
     let (_, b, _) = call(&e.app, "POST", "/api/tasks", Some(json!({ "title": "B" }))).await;
     let (ida, idb) = (a["id"].as_i64().unwrap(), b["id"].as_i64().unwrap());
     assert_eq!(a["hiddenFields"], json!([]));
@@ -354,9 +360,26 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         json!([]),
         "migrated/seeded tasks default to visible"
     );
+    // a second project starts with no hidden fields
+    call(
+        &e.app,
+        "POST",
+        "/api/projects",
+        Some(json!({ "name": "Other" })),
+    )
+    .await;
+    let (_, other, _) = call(
+        &e.app,
+        "POST",
+        "/api/tasks",
+        Some(json!({ "title": "Other", "projectId": 2 })),
+    )
+    .await;
+    let ido = other["id"].as_i64().unwrap();
+    assert_eq!(other["hiddenFields"], json!([]));
 
     let patch = |field: &str, hidden: Value| json!({ "field": field, "hidden": hidden });
-    // two "clients" hide different fields; a normal edit lands in between
+    // hiding through one task updates every task in that project, not the other project
     let (st, t, h) = call(
         &e.app,
         "PATCH",
@@ -367,6 +390,24 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
     assert_eq!(st, StatusCode::OK);
     assert!(h.get("x-tasktracker-unchanged").is_none());
     assert_eq!(t["hiddenFields"], json!(["dueAt"]));
+    for id in [ida, idb, 1, 2, 3, 4] {
+        assert_eq!(
+            call(&e.app, "GET", &format!("/api/tasks/{id}"), None)
+                .await
+                .1["hiddenFields"],
+            json!(["dueAt"]),
+            "task {id} in the same project"
+        );
+    }
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{ido}"), None)
+            .await
+            .1["hiddenFields"],
+        json!([]),
+        "another project is unaffected"
+    );
+
+    // a normal edit lands in between; visibility through another task of the project still applies to all
     call(
         &e.app,
         "PATCH",
@@ -377,7 +418,7 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
     let (_, t, _) = call(
         &e.app,
         "PATCH",
-        &format!("/api/tasks/{ida}/field-visibility"),
+        &format!("/api/tasks/{idb}/field-visibility"),
         Some(patch("description", json!(true))),
     )
     .await;
@@ -386,12 +427,16 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         json!(["dueAt", "description"]),
         "canonical order, not insertion order"
     );
-    assert_eq!(t["title"], "A edited");
-    assert_eq!(t["description"], "keep me");
-    assert_eq!(t["dueAt"], "2031-02-03");
-    assert_eq!(t["repeat"], "daily");
-    assert_eq!(t["subtasks"].as_array().unwrap().len(), 1);
-    // idempotent: same request again changes nothing and says so
+    assert_eq!(t["title"], "B");
+    let (_, a, _) = call(&e.app, "GET", &format!("/api/tasks/{ida}"), None).await;
+    assert_eq!(a["title"], "A edited");
+    assert_eq!(a["description"], "keep me");
+    assert_eq!(a["dueAt"], "2031-02-03");
+    assert_eq!(a["repeat"], "daily");
+    assert_eq!(a["subtasks"].as_array().unwrap().len(), 1);
+    assert_eq!(a["hiddenFields"], json!(["dueAt", "description"]));
+
+    // idempotent: same project-level request again changes nothing and says so
     let (_, again, _) = call(
         &e.app,
         "PATCH",
@@ -399,8 +444,9 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         Some(patch("dueAt", json!(true))),
     )
     .await;
-    assert_eq!(again["hiddenFields"], t["hiddenFields"]);
-    // restore one; the other task is unaffected
+    assert_eq!(again["hiddenFields"], a["hiddenFields"]);
+
+    // restore one; every task in the project loses that flag
     let (_, t, _) = call(
         &e.app,
         "PATCH",
@@ -413,11 +459,19 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         call(&e.app, "GET", &format!("/api/tasks/{idb}"), None)
             .await
             .1["hiddenFields"],
+        json!(["dueAt"])
+    );
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{ido}"), None)
+            .await
+            .1["hiddenFields"],
         json!([])
     );
+
     // visibility alone never changes updatedAt
     let (_, x, _) = call(&e.app, "GET", &format!("/api/tasks/{ida}"), None).await;
-    let stamp = x["updatedAt"].clone();
+    let (_, y, _) = call(&e.app, "GET", &format!("/api/tasks/{idb}"), None).await;
+    let (stamp_a, stamp_b) = (x["updatedAt"].clone(), y["updatedAt"].clone());
     call(
         &e.app,
         "PATCH",
@@ -429,7 +483,13 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         call(&e.app, "GET", &format!("/api/tasks/{ida}"), None)
             .await
             .1["updatedAt"],
-        stamp
+        stamp_a
+    );
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{idb}"), None)
+            .await
+            .1["updatedAt"],
+        stamp_b
     );
 
     // invalid requests change nothing
@@ -482,7 +542,7 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         json!(["dueAt", "note"])
     );
 
-    // the preference follows the task through archive/restore/move and dies with it; a repeat starts clean
+    // the project preference follows archive/restore and column moves, and generated repeats inherit it
     call(
         &e.app,
         "PATCH",
@@ -518,15 +578,92 @@ async fn field_visibility_is_per_task_idempotent_validated_and_does_not_touch_th
         .iter()
         .find(|t| t["id"] != ida)
         .expect("the repeat");
-    assert_eq!(next["hiddenFields"], json!([]));
+    assert_eq!(
+        next["hiddenFields"],
+        json!(["dueAt", "note"]),
+        "a generated repeat is in the same project"
+    );
+
+    // moving between projects derives visibility from the destination project and back again
+    call(
+        &e.app,
+        "PATCH",
+        &format!("/api/tasks/{ido}/field-visibility"),
+        Some(patch("tags", json!(true))),
+    )
+    .await;
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{ido}"), None)
+            .await
+            .1["hiddenFields"],
+        json!(["tags"])
+    );
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{idb}"), None)
+            .await
+            .1["hiddenFields"],
+        json!(["dueAt", "note"]),
+        "other project visibility does not leak into the first project"
+    );
+    let (_, moved, _) = call(
+        &e.app,
+        "POST",
+        &format!("/api/tasks/{idb}/move"),
+        Some(json!({ "projectId": 2 })),
+    )
+    .await;
+    assert_eq!(moved["hiddenFields"], json!(["tags"]));
+    let (_, moved_back, _) = call(
+        &e.app,
+        "POST",
+        &format!("/api/tasks/{idb}/move"),
+        Some(json!({ "projectId": 1 })),
+    )
+    .await;
+    assert_eq!(moved_back["hiddenFields"], json!(["dueAt", "note"]));
+
+    // deleting a task leaves the project preference intact; deleting the project removes its rows
     call(&e.app, "DELETE", &format!("/api/tasks/{ida}"), None).await;
-    let rows: i64 = e
+    let project_rows: i64 = e
         .store
         .run(|c| {
-            c.query_row("SELECT COUNT(*) FROM task_hidden_fields", [], |r| r.get(0))
-                .unwrap()
+            c.query_row(
+                "SELECT COUNT(*) FROM project_hidden_fields WHERE project_id = 1",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
         })
         .await
         .unwrap();
-    assert_eq!(rows, 0, "hidden-field rows are removed with their task");
+    assert_eq!(
+        project_rows, 2,
+        "task deletion keeps project presentation preferences"
+    );
+    assert_eq!(
+        call(&e.app, "GET", &format!("/api/tasks/{idb}"), None)
+            .await
+            .1["hiddenFields"],
+        json!(["dueAt", "note"])
+    );
+    assert_eq!(
+        call(&e.app, "DELETE", "/api/projects/2", None).await.0,
+        StatusCode::OK
+    );
+    let other_rows: i64 = e
+        .store
+        .run(|c| {
+            c.query_row(
+                "SELECT COUNT(*) FROM project_hidden_fields WHERE project_id = 2",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        other_rows, 0,
+        "project deletion cascades hidden-field preferences"
+    );
 }

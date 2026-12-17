@@ -1,4 +1,4 @@
-// Per-task hidden detail fields: metadata, helpers and a write queue that keeps each field+task independent.
+// Project-wide hidden detail fields: metadata, helpers and a write queue that keeps each field independent.
 
 /** Hideable fields in the order the detail view renders them. Title and Status are never hideable. */
 export const HIDEABLE_FIELDS = [
@@ -29,9 +29,10 @@ export function withHidden(hiddenFields, field, hidden) {
 }
 
 /**
- * Serialises visibility writes per (task, field). Rapid toggles of one field collapse into at most one request
- * in flight plus one follow-up with the latest wish; a failure puts the field back to the last value the server
- * confirmed. Different fields and tasks never wait for or overwrite each other.
+ * Serialises visibility writes per (request anchor task, field). Rapid toggles of one field collapse into at most one
+ * request in flight plus one follow-up with the latest wish; a failure puts the field back to the last value the
+ * server confirmed. Different fields never wait for or overwrite each other. The server applies a field change to
+ * the anchor task's whole project.
  *
  * @param {(taskId:number, field:string, hidden:boolean) => Promise<{hiddenFields:string[]}>} send
  */
@@ -40,6 +41,8 @@ export function createVisibilityQueue(send) {
 
   return {
     isPending: (taskId, field) => entries.has(`${taskId}:${field}`),
+    /** Whether any in-flight request is changing this field (project-wide state). */
+    isPendingField: (field) => [...entries.keys()].some((key) => key.endsWith(`:${field}`)),
     /**
      * @param {boolean} wasHidden the field's state before this request (the confirmed value for a fresh entry)
      * @param {{apply:(field:string, hidden:boolean)=>void, fail?:(err:Error)=>void}} hooks apply sets the local state

@@ -374,15 +374,15 @@ function HiddenMenu() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size="sm" variant="ghost" aria-label={`Hidden fields: ${hidden.length}`} title="Fields hidden on this task">
+        <Button size="sm" variant="ghost" aria-label={`Hidden fields: ${hidden.length}`} title="Fields hidden in this project">
           <EyeOff className="size-3.5" /> Hidden
           {hidden.length > 0 && <span className="rounded-full bg-hover px-1.5 text-[11px] tabular-nums text-muted">{hidden.length}</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(88vw,280px)]" aria-label="Hidden fields">
-        <p className="px-1 pb-2 text-[12px] leading-snug text-faint">Hidden fields keep their values. Restoring puts a field back where it was.</p>
+        <p className="px-1 pb-2 text-[12px] leading-snug text-faint">Hidden fields keep their values and apply to every task in this project. Restoring puts a field back where it was.</p>
         {hidden.length === 0 ? (
-          <p className="px-1 py-1.5 text-[13px] text-muted">Nothing is hidden on this task.</p>
+          <p className="px-1 py-1.5 text-[13px] text-muted">Nothing is hidden in this project.</p>
         ) : (
           <ul className="space-y-0.5">
             {hidden.map((field) => (

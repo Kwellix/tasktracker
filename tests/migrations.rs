@@ -112,7 +112,7 @@ fn fresh_database_is_seeded_and_consistent() {
             .unwrap(),
         today
     );
-    assert_eq!(count(&c, "SELECT COUNT(*) FROM task_hidden_fields"), 0);
+    assert_eq!(count(&c, "SELECT COUNT(*) FROM project_hidden_fields"), 0);
     assert_eq!(fk_violations(&c), 0);
     assert_eq!(
         c.query_row::<String, _, _>("PRAGMA journal_mode", [], |r| r.get(0))
@@ -144,7 +144,11 @@ fn schema_matches_the_legacy_runtime() {
     let c = db::open(&dir.path().join("s.db")).unwrap();
     let ours: Vec<_> = schema(&c)
         .into_iter()
-        .filter(|(_, n, _)| !n.starts_with("task_hidden_fields") && !n.contains("autoindex"))
+        .filter(|(_, n, _)| {
+            !n.starts_with("project_hidden_fields")
+                && !n.starts_with("task_hidden_fields")
+                && !n.contains("autoindex")
+        })
         .collect();
     let legacy: Vec<_> = legacy
         .into_iter()
@@ -235,7 +239,7 @@ fn populated_legacy_v11_database_is_preserved() {
     );
     assert_eq!(count(&c, "SELECT COUNT(*) FROM push_subscriptions"), 1);
     assert_eq!(count(&c, "SELECT COUNT(*) FROM reminders_sent"), 1);
-    assert_eq!(count(&c, "SELECT COUNT(*) FROM task_hidden_fields"), 0);
+    assert_eq!(count(&c, "SELECT COUNT(*) FROM project_hidden_fields"), 0);
     assert_eq!(fk_violations(&c), 0);
     // v10's trigger is still in force: touching a repeat follow-up unlinks it.
     c.execute(
@@ -254,6 +258,57 @@ fn populated_legacy_v11_database_is_preserved() {
         .unwrap(),
         None
     );
+}
+
+#[test]
+fn v12_task_hidden_fields_fold_into_project_visibility() {
+    let dir = tmp();
+    let path = dir.path().join("v12-preferences.db");
+    {
+        let mut c = Connection::open(&path).unwrap();
+        db::configure(&c).unwrap();
+        migrate::run_steps(&mut c, "v12", &migrate::STEPS[..12]).unwrap();
+        assert_eq!(version(&c), 12);
+        c.execute_batch(
+            "INSERT INTO task_hidden_fields (task_id, field) VALUES
+               (1, 'dueAt'), (2, 'dueAt'), (2, 'note'), (3, 'description');",
+        )
+        .unwrap();
+    }
+    let c = db::open(&path).unwrap();
+    assert_eq!(version(&c), migrate::LATEST);
+    let hidden: Vec<(i64, String)> = c
+        .prepare("SELECT project_id, field FROM project_hidden_fields ORDER BY project_id, field")
+        .unwrap()
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(
+        hidden,
+        vec![
+            (1, "description".to_string()),
+            (1, "dueAt".to_string()),
+            (1, "note".to_string())
+        ]
+    );
+    assert_eq!(
+        count(
+            &c,
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'task_hidden_fields'"
+        ),
+        0
+    );
+    // Every task in the project now reports the project's hidden fields in render order.
+    for id in 1..=4 {
+        let task = tasktracker::domain::tasks::get(&c, id).unwrap();
+        assert_eq!(
+            task.hidden_fields,
+            ["dueAt", "description", "note"],
+            "task {id}"
+        );
+    }
+    assert_eq!(fk_violations(&c), 0);
 }
 
 #[test]

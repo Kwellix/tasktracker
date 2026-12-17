@@ -250,22 +250,6 @@ export default function Home() {
           <StatTile icon={CheckCircle2} label="Done this week" value={totals.completed} tone={totals.completed ? 'ok' : null} />
         </section>
 
-        {/* due soon across projects */}
-        <section className="mt-12">
-          <SectionTitle title="Coming up" hint="Next 7 days, every project" />
-          {loaded && dueSoon.length === 0 ? (
-            <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-card/60 px-5 py-4 text-[14px] text-muted">
-              <Sparkles className="size-4 text-accent" /> Nothing due in the next 7 days.
-            </div>
-          ) : (
-            <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)]">
-              {dueSoon.map((t) => (
-                <DueSoonCard key={t.id} task={t} />
-              ))}
-            </div>
-          )}
-        </section>
-
         {/* projects */}
         <section className="mt-12">
           <SectionTitle
@@ -335,6 +319,22 @@ export default function Home() {
               </div>
             </SortableContext>
             </DndContext>
+          )}
+        </section>
+
+        {/* due soon across projects */}
+        <section className="mt-12">
+          <SectionTitle title="Coming up" hint="Next 7 days, every project" />
+          {loaded && dueSoon.length === 0 ? (
+            <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-card/60 px-5 py-4 text-[14px] text-muted">
+              <Sparkles className="size-4 text-accent" /> Nothing due in the next 7 days.
+            </div>
+          ) : (
+            <div className="-mx-1 flex gap-3 overflow-x-auto px-1 pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)]">
+              {dueSoon.map((t) => (
+                <DueSoonCard key={t.id} task={t} />
+              ))}
+            </div>
           )}
         </section>
 

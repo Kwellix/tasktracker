@@ -249,8 +249,12 @@ Click ✨ in the top bar. Connect any OpenAI-compatible provider once (one-click
 
 - **Totals and status breakdown** for each project, with a progress ring, overdue and due-this-week counts
 - **Priority and tags on projects**: mark what matters most, and filter the home page by tag (`work`, `personal`, `Q4`…)
-- **Coming up**: everything due in the next 7 days across *all* projects; click a card to open that task
 - **Drag projects to reorder them**, or **sort by priority** (urgent first); create, edit, archive or delete them. New projects start with four columns, or copy another project's
+- **Coming up** (below the projects): everything due in the next 7 days across *all* projects; click a card to open that task
+
+### 📋 List view: scan a project at a glance
+
+Every project switches between **Board · List · Timeline · Calendar**. **List** shows the project's tasks grouped by column in a compact vertical list with priority and deadline, keeping the same search, tag and due filters; click any row to open the shared task panel. Hidden columns stay hidden. It is handy on a phone or when you want to read down a long backlog instead of scanning columns.
 
 ### 🗓️ Timeline: plan across time, drag to reschedule
 
@@ -271,7 +275,7 @@ On the home page, switch **Projects** to **Timeline** to see every project at on
 
 <img src="docs/screenshots/calendar-plan.png" alt="The week view with working hours, a repeating standup, a client meeting and a day off, and a suggested plan shown as dashed sessions waiting to be booked" width="100%" />
 
-Open **Calendar** from the home page (every project) or a board's **Board · Timeline · Calendar** switch (that project's tasks). Day, week and month views.
+Open **Calendar** from the home page (every project) or a board's **Board · List · Timeline · Calendar** switch (that project's tasks). Day, week and month views.
 
 - **Working hours** for each day, with breaks (presets like *Mon–Fri 9–6, lunch 1–2*). Time outside them is shaded, and plans only use them.
 - **Block time**: drag across empty time for a meeting or appointment, double-click the all-day row for time off. Drag a block to move it, pull its bottom edge to resize it. Blocks can repeat (every weekday, every week…) until a date; change or delete just one event, or the whole series.
@@ -348,7 +352,7 @@ The **Open tasks** tile on the Home page opens `/tasks/open` — even when the c
 
 ### 🙈 Hidden fields are presentation, not privacy
 
-Every task detail panel has a small hide control on optional fields and a stable **Hidden** menu that lists what is hidden and restores each entry in its original place: Priority, Deadline, Start, Repeat, Estimate, Time spent, Tags, Description, Subtasks and Note. Title, Status and actions cannot be hidden. Values are never deleted or disabled — a hidden timer keeps running, a repeating task still repeats, a hidden Note stays searchable, and a hidden field keeps its value when restored. A field with an unsaved edit is saved (or reports a failure and stays visible) before it can be hidden. The preference is stored per task in SQLite, follows the task through archive/restore/moves, and new repeating tasks start visible again. **Hidden is not privacy or access control:** it only simplifies the panel on every device that opens the same database.
+Every task detail panel has a small hide control on optional fields and a stable **Hidden** menu that lists what is hidden and restores each entry in its original place: Priority, Deadline, Start, Repeat, Estimate, Time spent, Tags, Description, Subtasks and Note. Title, Status and actions cannot be hidden. Values are never deleted or disabled — a hidden timer keeps running, a repeating task still repeats, a hidden Note stays searchable, and a hidden field keeps its value when restored. Hiding any field applies to **every task in the same project**, not just the task where you clicked it: other tasks in the project hide that field too, including new tasks, generated repeats and tasks moved in from another project. Moving a task to another project uses that project's hidden fields. The preference belongs to the project in SQLite (migrated from older per-task choices), survives archive/restore, and starts empty for a new project. A field with an unsaved edit is saved (or reports a failure and stays visible) before it can be hidden. **Hidden is not privacy or access control:** it only simplifies the panel on every device that opens the same database.
 
 ### ⏱️ Estimates and cost, only where you want them
 
@@ -605,7 +609,7 @@ The AI provider (and optional voice models) is configured in the app (✨ → se
 | `GET` | `/api/timeline` | Active projects with their dated tasks, for the home-page timeline |
 | `GET` | `/api/tasks/open?cursor=&limit=` | Open tasks across projects, grouped by project (`{ groups, nextCursor }`; default 50, max 200 per page) |
 | `GET` | `/api/tasks/:id/detail` | `{ task, project, columns }` for an open task (404 when not open) |
-| `PATCH` | `/api/tasks/:id/field-visibility` | `{ field, hidden }` hides/restores one detail field (`hiddenFields` in task payloads) |
+| `PATCH` | `/api/tasks/:id/field-visibility` | `{ field, hidden }` hides/restores one detail field for every task in the task's project (`hiddenFields` in task payloads) |
 | `GET` | `/api/tasks?project=&q=&tag=&column=&overdue=&dueWithinDays=&archived=` | Search and filter |
 | `POST` | `/api/tasks` | Create |
 | `PATCH` | `/api/tasks/:id` | Update fields (incl. `startAt`, `dueAt`, `tags`), archive or restore |

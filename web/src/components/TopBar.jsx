@@ -1,5 +1,5 @@
 import { forwardRef, useMemo, useState } from 'react';
-import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, LayoutGrid, Paintbrush, Plus, Search, SquareKanban, X } from 'lucide-react';
+import { Archive, CalendarDays, Check, ChevronDown, Eye, EyeOff, GanttChart, LayoutGrid, List, Paintbrush, Plus, Search, SquareKanban, X } from 'lucide-react';
 import { dueInfo } from '../../../shared/due.js';
 import { useBoard } from '../store';
 import { THEMES } from '../themes';
@@ -67,6 +67,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
         <div className="inline-flex h-8 items-center rounded-lg border border-line bg-card/70 p-0.5 text-[12px]" role="radiogroup" aria-label="View">
           {[
             ['board', 'Board', SquareKanban],
+            ['list', 'List', List],
             ['timeline', 'Timeline', GanttChart],
             ['calendar', 'Calendar', CalendarDays],
           ].map(([key, label, Icon]) => (
@@ -90,7 +91,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
             <label
               title="Search everything (/)"
               className={cx(
-                'relative flex h-8 cursor-text items-center rounded-lg border transition-[width,background-color,border-color] duration-200 ease-out',
+                'relative flex h-8 cursor-text items-center overflow-hidden rounded-lg border transition-[width,background-color,border-color] duration-200 ease-out',
                 query ? 'w-64 border-line bg-card/70' : 'w-8 border-transparent hover:bg-hover focus-within:w-64 focus-within:border-line focus-within:bg-card/70'
               )}
             >

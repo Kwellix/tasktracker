@@ -34,7 +34,7 @@ export const useBoard = create((set, get) => {
     tasks: task.archived
       ? s.tasks.filter((t) => t.id !== task.id)
       : s.tasks.some((t) => t.id === task.id)
-        ? replaceTask(s.tasks, keepPendingHidden(s.tasks.find((t) => t.id === task.id), task))
+        ? replaceTask(s.tasks, keepPendingHidden(s.tasks.find((t) => t.id === task.id) || s.tasks[0], task))
         : [...s.tasks, task],
   });
 
@@ -55,8 +55,8 @@ export const useBoard = create((set, get) => {
     tags: [],
     tagFilter: [],
     homeTagFilter: [],
-    // how a project is shown ('board' | 'timeline' | 'calendar') and how the home page lists projects ('cards' | 'timeline')
-    view: ['timeline', 'calendar'].includes(localStorage.getItem('tt-view')) ? localStorage.getItem('tt-view') : 'board',
+    // how a project is shown ('board' | 'list' | 'timeline' | 'calendar') and how the home page lists projects ('cards' | 'timeline')
+    view: ['list', 'timeline', 'calendar'].includes(localStorage.getItem('tt-view')) ? localStorage.getItem('tt-view') : 'board',
     homeView: localStorage.getItem('tt-home-view') === 'timeline' ? 'timeline' : 'cards',
     homeSort: localStorage.getItem('tt-home-sort') === 'priority' ? 'priority' : 'custom',
     selectedId: null,
@@ -297,11 +297,11 @@ export const useBoard = create((set, get) => {
       await optimistic((s) => ({ tasks: s.tasks.filter((t) => t.id !== id), selectedId: s.selectedId === id ? null : s.selectedId }), () => api.deleteTask(id));
     },
 
-    /** Hide or restore one optional detail field of a task; only that flag is written and merged back. */
+    /** Hide or restore an optional detail field across the project; the task id anchors the request. */
     setFieldHidden(taskId, field, hidden) {
       const was = !!get().tasks.find((t) => t.id === taskId)?.hiddenFields?.includes(field);
       return visibility.request(taskId, field, hidden, was, {
-        apply: (f, h) => set((s) => ({ tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, hiddenFields: withHidden(t.hiddenFields, f, h) } : t)) })),
+        apply: (f, h) => set((s) => ({ tasks: s.tasks.map((t) => ({ ...t, hiddenFields: withHidden(t.hiddenFields, f, h) })) })),
         fail: (err) => toast.error(`Couldn’t change whether ${FIELD_LABELS[field]} is hidden: ${err.message}`),
       });
     },
