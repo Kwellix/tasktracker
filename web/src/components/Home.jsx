@@ -35,10 +35,10 @@ import { ALL_PROJECTS_PATH, CALENDAR_PATH, navigate, projectPath } from '../rout
 import { COLUMN_COLORS } from '../themes';
 import { DueChip } from './Due';
 import { ProjectIcon } from './ProjectIcon';
-import { Logo, ThemeGrid, ThemePicker } from './TopBar';
-import { InstallButton, RemindersButton, RemindersPanel } from './Reminders';
-import { ChatButton, useChat } from './Chat';
-import { AgentInboxButton, AgentInboxSheet } from './AgentInbox';
+import { Logo, ThemeGrid } from './TopBar';
+import { RemindersPanel } from './Reminders';
+import { useChat } from './Chat';
+import { AgentInboxSheet } from './AgentInbox';
 import { promptInstall, useInstallState } from '../pwa';
 import { ManageTagsDialog, TagChip, TagEditor, TagList, useTagColor } from './Tags';
 import { PRIORITY, PriorityIcon } from './TaskCard';
@@ -156,6 +156,44 @@ export default function Home() {
 
   const today = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
+  const menuButton = (
+    <Button variant="outline" aria-label="More actions" className="relative h-8 px-2.5">
+      <MenuIcon className="size-4" />
+      <span>Menu</span>
+      {pendingProposals > 0 && (
+        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
+      )}
+    </Button>
+  );
+
+  const actionsMenu = (
+    <MenuContent className="w-[min(88vw,260px)]">
+      <MenuLabel>Actions</MenuLabel>
+      <MenuItem onSelect={() => afterMenu(() => setInboxOpen(true))}>
+        <Bot /> <span className="flex-1">Agent requests</span>
+        {pendingProposals > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{pendingProposals}</span>}
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => useChat.setState({ open: true }))}>
+        <Sparkles /> Ask about your tasks
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => setRemindersOpen(true))}>
+        <Bell /> Reminders
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => setThemeOpen(true))}>
+        <Paintbrush /> Theme
+      </MenuItem>
+      {installPlan.visible && (
+        <MenuItem onSelect={() => (installPlan.kind === 'native' ? promptInstall() : afterMenu(() => setInstallOpen(true)))}>
+          <Download /> {installPlan.kind === 'native' ? 'Install app' : installPlan.title}
+        </MenuItem>
+      )}
+      <MenuSeparator />
+      <MenuItem onSelect={() => navigate(CALENDAR_PATH)}>
+        <CalendarDays /> Calendar
+      </MenuItem>
+    </MenuContent>
+  );
+
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-[1240px] px-6 pb-16 sm:px-10">
@@ -165,15 +203,11 @@ export default function Home() {
             <Logo />
             <span className="font-display min-w-0 truncate text-[20px] text-fg">Task Tracker</span>
             <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
-              <Button variant="ghost" onClick={() => navigate(CALENDAR_PATH)}>
-                <CalendarDays className="size-4" /> <span className="hidden sm:inline">Calendar</span>
-              </Button>
-              <AgentInboxButton />
-              <ChatButton />
-              <RemindersButton />
-              <ThemePicker />
-              <InstallButton />
-              <Button variant="primary" onClick={() => setNewOpen(true)}>
+              <Menu open={actionsOpen} onOpenChange={setActionsOpen}>
+                <MenuTrigger asChild>{menuButton}</MenuTrigger>
+                {actionsMenu}
+              </Menu>
+              <Button variant="primary" onClick={() => setNewOpen(true)} className="h-8">
                 <Plus className="size-4" /> New project
               </Button>
             </div>
@@ -184,42 +218,10 @@ export default function Home() {
             <span className="font-display min-w-0 flex-1 truncate text-[20px] text-fg">Task Tracker</span>
             <div className="flex shrink-0 items-center gap-1.5">
               <Menu open={actionsOpen} onOpenChange={setActionsOpen}>
-                <MenuTrigger asChild>
-                  <Button variant="outline" aria-label="More actions" className="relative px-2.5">
-                    <MenuIcon className="size-4" />
-                    <span>Menu</span>
-                    {pendingProposals > 0 && (
-                      <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
-                    )}
-                  </Button>
-                </MenuTrigger>
-                <MenuContent className="w-[min(88vw,260px)]">
-                  <MenuLabel>Actions</MenuLabel>
-                  <MenuItem onSelect={() => afterMenu(() => setInboxOpen(true))}>
-                    <Bot /> <span className="flex-1">Agent requests</span>
-                    {pendingProposals > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{pendingProposals}</span>}
-                  </MenuItem>
-                  <MenuItem onSelect={() => afterMenu(() => useChat.setState({ open: true }))}>
-                    <Sparkles /> Ask about your tasks
-                  </MenuItem>
-                  <MenuItem onSelect={() => afterMenu(() => setRemindersOpen(true))}>
-                    <Bell /> Reminders
-                  </MenuItem>
-                  <MenuItem onSelect={() => afterMenu(() => setThemeOpen(true))}>
-                    <Paintbrush /> Theme
-                  </MenuItem>
-                  {installPlan.visible && (
-                    <MenuItem onSelect={() => (installPlan.kind === 'native' ? promptInstall() : afterMenu(() => setInstallOpen(true)))}>
-                      <Download /> {installPlan.kind === 'native' ? 'Install app' : installPlan.title}
-                    </MenuItem>
-                  )}
-                  <MenuSeparator />
-                  <MenuItem onSelect={() => navigate(CALENDAR_PATH)}>
-                    <CalendarDays /> Calendar
-                  </MenuItem>
-                </MenuContent>
+                <MenuTrigger asChild>{menuButton}</MenuTrigger>
+                {actionsMenu}
               </Menu>
-              <Button variant="primary" onClick={() => setNewOpen(true)} aria-label="New project" className="px-2.5">
+              <Button variant="primary" onClick={() => setNewOpen(true)} aria-label="New project" className="h-8 px-2.5">
                 <Plus className="size-4" /> <span className="hidden sm:inline">New project</span><span className="sm:hidden">New</span>
               </Button>
             </div>
@@ -378,33 +380,29 @@ export default function Home() {
         )}
       </div>
 
-      {!isDesktop && (
-        <>
-          <AgentInboxSheet open={inboxOpen} onOpenChange={setInboxOpen} />
-          <Sheet open={remindersOpen} onOpenChange={setRemindersOpen} title="Reminders" width={420}>
-            <div className="p-4">
-              <RemindersPanel />
-            </div>
-          </Sheet>
-          <Sheet open={themeOpen} onOpenChange={setThemeOpen} title="Theme" width={640}>
-            <div className="p-4">
-              <ThemeGrid />
-            </div>
-          </Sheet>
-          <Sheet open={installOpen} onOpenChange={setInstallOpen} title={installPlan.title || 'Install Task Tracker'} width={480}>
-            <div className="p-5 text-[13px] leading-relaxed text-muted">
-              <p>{installPlan.message}</p>
-              {installPlan.steps?.length > 0 && (
-                <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg">
-                  {installPlan.steps.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ol>
-              )}
-            </div>
-          </Sheet>
-        </>
-      )}
+      <AgentInboxSheet open={inboxOpen} onOpenChange={setInboxOpen} />
+      <Sheet open={remindersOpen} onOpenChange={setRemindersOpen} title="Reminders" width={420}>
+        <div className="p-4">
+          <RemindersPanel />
+        </div>
+      </Sheet>
+      <Sheet open={themeOpen} onOpenChange={setThemeOpen} title="Theme" width={640}>
+        <div className="p-4">
+          <ThemeGrid />
+        </div>
+      </Sheet>
+      <Sheet open={installOpen} onOpenChange={setInstallOpen} title={installPlan.title || 'Install Task Tracker'} width={480}>
+        <div className="p-5 text-[13px] leading-relaxed text-muted">
+          <p>{installPlan.message}</p>
+          {installPlan.steps?.length > 0 && (
+            <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg">
+              {installPlan.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </Sheet>
 
       <ProjectDialog open={newProjectOpen} onClose={() => setNewOpen(false)} projects={active} />
       <ProjectDialog open={!!editing} project={editing} onClose={() => setEditing(null)} />

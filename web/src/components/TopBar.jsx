@@ -4,9 +4,9 @@ import { dueInfo } from '../../../shared/due.js';
 import { useBoard } from '../store';
 import { THEMES } from '../themes';
 import { ALL_PROJECTS_PATH, navigate, projectPath, useAllProjectsRoute } from '../router';
-import { InstallButton, RemindersButton, RemindersPanel } from './Reminders';
-import { ChatButton, useChat } from './Chat';
-import { AgentInboxButton, AgentInboxSheet } from './AgentInbox';
+import { RemindersPanel } from './Reminders';
+import { useChat } from './Chat';
+import { AgentInboxSheet } from './AgentInbox';
 import { ManageTagsDialog, TagFilter } from './Tags';
 import { ProjectIcon } from './ProjectIcon';
 import { promptInstall, useInstallState } from '../pwa';
@@ -187,6 +187,66 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
     if (firstColumn) setQuickAdd(firstColumn.id);
   };
 
+  const actionsMenu = (
+    <MenuContent className="w-[min(88vw,260px)]">
+      <MenuLabel>Actions</MenuLabel>
+      <MenuItem onSelect={() => afterMenu(() => setInboxOpen(true))}>
+        <Bot /> <span className="flex-1">Agent requests</span>
+        {pendingProposals > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{pendingProposals}</span>}
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => useChat.setState({ open: true }))}>
+        <Sparkles /> Ask about your tasks
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => setRemindersOpen(true))}>
+        <Bell /> Reminders
+      </MenuItem>
+      <MenuItem onSelect={() => afterMenu(() => setThemeOpen(true))}>
+        <Paintbrush /> Theme
+      </MenuItem>
+      {installPlan.visible && (
+        <MenuItem onSelect={() => (installPlan.kind === 'native' ? promptInstall() : afterMenu(() => setInstallOpen(true)))}>
+          <Download /> {installPlan.kind === 'native' ? 'Install app' : installPlan.title}
+        </MenuItem>
+      )}
+      {!allProjects && (
+        <>
+          <MenuSeparator />
+          <MenuItem onSelect={() => afterMenu(onOpenArchive)}>
+            <Archive /> Archived tasks
+          </MenuItem>
+        </>
+      )}
+    </MenuContent>
+  );
+
+  const overlays = (
+    <>
+      <AgentInboxSheet open={inboxOpen} onOpenChange={setInboxOpen} />
+      <Sheet open={remindersOpen} onOpenChange={setRemindersOpen} title="Reminders" width={420}>
+        <div className="p-4">
+          <RemindersPanel />
+        </div>
+      </Sheet>
+      <Sheet open={themeOpen} onOpenChange={setThemeOpen} title="Theme" width={640}>
+        <div className="p-4">
+          <ThemeGrid />
+        </div>
+      </Sheet>
+      <Sheet open={installOpen} onOpenChange={setInstallOpen} title={installPlan.title || 'Install Task Tracker'} width={480}>
+        <div className="p-5 text-[13px] leading-relaxed text-muted">
+          <p>{installPlan.message}</p>
+          {installPlan.steps?.length > 0 && (
+            <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg">
+              {installPlan.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </Sheet>
+    </>
+  );
+
   if (!isDesktop) {
     return (
       <>
@@ -219,35 +279,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
                   )}
                 </IconButton>
               </MenuTrigger>
-              <MenuContent className="w-[min(88vw,260px)]">
-                <MenuLabel>Actions</MenuLabel>
-                <MenuItem onSelect={() => afterMenu(() => setInboxOpen(true))}>
-                  <Bot /> <span className="flex-1">Agent requests</span>
-                  {pendingProposals > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{pendingProposals}</span>}
-                </MenuItem>
-                <MenuItem onSelect={() => afterMenu(() => useChat.setState({ open: true }))}>
-                  <Sparkles /> Ask about your tasks
-                </MenuItem>
-                <MenuItem onSelect={() => afterMenu(() => setRemindersOpen(true))}>
-                  <Bell /> Reminders
-                </MenuItem>
-                <MenuItem onSelect={() => afterMenu(() => setThemeOpen(true))}>
-                  <Paintbrush /> Theme
-                </MenuItem>
-                {installPlan.visible && (
-                  <MenuItem onSelect={() => (installPlan.kind === 'native' ? promptInstall() : afterMenu(() => setInstallOpen(true)))}>
-                    <Download /> {installPlan.kind === 'native' ? 'Install app' : installPlan.title}
-                  </MenuItem>
-                )}
-                {!allProjects && (
-                  <>
-                    <MenuSeparator />
-                    <MenuItem onSelect={() => afterMenu(onOpenArchive)}>
-                      <Archive /> Archived tasks
-                    </MenuItem>
-                  </>
-                )}
-              </MenuContent>
+              {actionsMenu}
             </Menu>
           </div>
 
@@ -272,93 +304,74 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
           )}
         </header>
 
-        <AgentInboxSheet open={inboxOpen} onOpenChange={setInboxOpen} />
-        <Sheet open={remindersOpen} onOpenChange={setRemindersOpen} title="Reminders" width={420}>
-          <div className="p-4">
-            <RemindersPanel />
-          </div>
-        </Sheet>
-        <Sheet open={themeOpen} onOpenChange={setThemeOpen} title="Theme" width={640}>
-          <div className="p-4">
-            <ThemeGrid />
-          </div>
-        </Sheet>
-        <Sheet open={installOpen} onOpenChange={setInstallOpen} title={installPlan.title || 'Install Task Tracker'} width={480}>
-          <div className="p-5 text-[13px] leading-relaxed text-muted">
-            <p>{installPlan.message}</p>
-            {installPlan.steps?.length > 0 && (
-              <ol className="mt-3 list-decimal space-y-1 pl-5 text-fg">
-                {installPlan.steps.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ol>
-            )}
-          </div>
-        </Sheet>
+        {overlays}
       </>
     );
   }
 
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5">
-      <div className="flex items-center gap-3">
-        <Tip label="Home">
-          <button type="button" aria-label="Home" onClick={() => navigate('/')} className="rounded-[10px] transition-transform hover:scale-105 active:scale-95">
-            <Logo />
-          </button>
-        </Tip>
-        <div className="leading-tight">
-          <ProjectSwitcher />
-          <p className="text-[12px] text-muted">
-            {stats.open} open
-            {stats.overdue > 0 && <span className="text-danger"> · {stats.overdue} overdue</span>}
-            {stats.week > 0 && <span> · {stats.week} due this week</span>}
-          </p>
-        </div>
-      </div>
-
-      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
-        <ViewTabs view={view} />
-
-        {/* the calendar has its own list to filter; the board's filters don't apply to it */}
-        {view !== 'calendar' && (
-          <>
-            <SearchBox query={query} setQuery={setQuery} searchRef={searchRef} />
-            <DueFilter dueFilter={dueFilter} setDueFilter={setDueFilter} stats={stats} />
-            <TagFilter
-              names={boardTags}
-              selected={tagFilter}
-              onToggle={(name) => useBoard.getState().toggleTagFilter(name)}
-              onClear={() => useBoard.getState().clearTagFilter()}
-              onManage={() => setManageTags(true)}
-            />
-            <ManageTagsDialog open={manageTags} onClose={() => setManageTags(false)} />
-          </>
-        )}
-
-        {!allProjects && view === 'board' && <HiddenColumns />}
-
-        {!allProjects && (
-          <Tip label="Archived tasks">
-            <Button variant="ghost" onClick={onOpenArchive} aria-label="Archived tasks">
-              <Archive className="size-4" />
-            </Button>
+    <>
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div className="flex min-w-0 items-center gap-3">
+          <Tip label="Home">
+            <button type="button" aria-label="Home" onClick={() => navigate('/')} className="rounded-[10px] transition-transform hover:scale-105 active:scale-95">
+              <Logo />
+            </button>
           </Tip>
-        )}
+          <div className="min-w-0 leading-tight">
+            <ProjectSwitcher />
+            <p className="truncate text-[12px] text-muted">
+              {stats.open} open
+              {stats.overdue > 0 && <span className="text-danger"> · {stats.overdue} overdue</span>}
+              {stats.week > 0 && <span> · {stats.week} due this week</span>}
+            </p>
+          </div>
+        </div>
 
-        <AgentInboxButton />
-        <ChatButton />
-        <RemindersButton />
-        <ThemePicker />
-        <InstallButton />
+        <div className="order-2 flex shrink-0 justify-center lg:order-none lg:col-start-2 lg:row-start-1">
+          <ViewTabs view={view} />
+        </div>
 
-        {!allProjects && (
-          <Button variant="primary" onClick={newTask}>
-            <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
-          </Button>
-        )}
-      </div>
-    </header>
+        <div className="order-3 flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 lg:order-none lg:col-start-3 lg:row-start-1">
+          {/* the calendar has its own list to filter; the board's filters don't apply to it */}
+          {view !== 'calendar' && (
+            <>
+              <SearchBox query={query} setQuery={setQuery} searchRef={searchRef} />
+              <DueFilter dueFilter={dueFilter} setDueFilter={setDueFilter} stats={stats} />
+              <TagFilter
+                names={boardTags}
+                selected={tagFilter}
+                onToggle={(name) => useBoard.getState().toggleTagFilter(name)}
+                onClear={() => useBoard.getState().clearTagFilter()}
+                onManage={() => setManageTags(true)}
+              />
+              <ManageTagsDialog open={manageTags} onClose={() => setManageTags(false)} />
+            </>
+          )}
+
+          {!allProjects && view === 'board' && <HiddenColumns />}
+
+          <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+            <MenuTrigger asChild>
+              <IconButton label="More actions" className="relative h-8 w-8 shrink-0">
+                <MenuIcon className="size-4" />
+                {pendingProposals > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
+                )}
+              </IconButton>
+            </MenuTrigger>
+            {actionsMenu}
+          </Menu>
+
+          {!allProjects && (
+            <Button variant="primary" onClick={newTask}>
+              <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
+            </Button>
+          )}
+        </div>
+      </header>
+      {overlays}
+    </>
   );
 });
 
@@ -384,7 +397,7 @@ function ProjectSwitcher() {
           ) : (
             <ProjectIcon project={project} className="text-[20px]" imageClassName="size-5 rounded-md" />
           )}
-          <h1 tabIndex={-1} className="font-display min-w-0 truncate text-[20px] text-fg outline-none sm:text-[22px]">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
+          <h1 tabIndex={-1} className="font-display min-w-0 break-words text-[20px] text-fg outline-none sm:text-[22px]">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
           <ChevronDown className="size-4 shrink-0 text-faint transition-transform group-data-[state=open]:rotate-180" />
         </button>
       </PopoverTrigger>
