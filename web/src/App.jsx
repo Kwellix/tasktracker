@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Toaster, toast } from 'sonner';
 import { subscribe } from './api';
 import { useBoard } from './store';
@@ -11,7 +11,7 @@ import { ChatSheet } from './components/Chat';
 import { BoardTimeline } from './components/TimelineViews';
 import { CalendarPage, CalendarView } from './components/Calendar';
 import { useCalendar } from './calendar';
-import { TipProvider } from './components/ui';
+import { cx, TipProvider } from './components/ui';
 import Home from './components/Home';
 import { AllProjectsList } from './components/AllProjectsList';
 import { AllProjectsTimeline } from './components/TimelineViews';
@@ -40,7 +40,8 @@ export default function App() {
 
   // the URL decides what is on screen; "?task=12" on a project (from a reminder) opens that task.
   // On /p/all the query stays in place because it is the detail overlay's own route.
-  useEffect(() => {
+  // Layout effect: project switches clear the old board before the browser paints the new route.
+  useLayoutEffect(() => {
     const task = Number(new URLSearchParams(location.search).get('task'));
     if (!onAllProjects && task) {
       useBoard.setState({ pendingSelect: task });
@@ -122,7 +123,15 @@ export default function App() {
             <TopBar ref={searchRef} onOpenArchive={() => setArchiveOpen(true)} />
             <main className="min-h-0 flex-1">
               {!loaded ? (
-                <BoardSkeleton />
+                view === 'list' ? (
+                  <ListSkeleton allProjects={onAllProjects} />
+                ) : view === 'timeline' ? (
+                  <TimelineSkeleton />
+                ) : view === 'calendar' ? (
+                  <CalendarSkeleton />
+                ) : (
+                  <BoardSkeleton />
+                )
               ) : view === 'list' ? (
                 onAllProjects ? <AllProjectsList /> : <BoardList />
               ) : view === 'timeline' ? (
@@ -161,7 +170,7 @@ export default function App() {
 
 function BoardSkeleton() {
   return (
-    <div className="flex gap-3 px-6">
+    <div data-skeleton="board" aria-hidden="true" className="flex gap-3 px-6">
       {[5, 3, 2, 4].map((n, i) => (
         <div key={i} className="w-[300px] shrink-0 space-y-2 rounded-[calc(var(--radius)+6px)] bg-surface/70 p-3">
           <div className="h-4 w-24 animate-pulse rounded bg-hover" />
@@ -170,6 +179,73 @@ function BoardSkeleton() {
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+function ListSkeleton({ allProjects = false }) {
+  return (
+    <div data-skeleton="list" aria-hidden="true" className="h-full overflow-hidden px-4 pb-10 pt-1 sm:px-6">
+      <div className="mx-auto max-w-[900px]">
+        {Array.from({ length: allProjects ? 2 : 1 }).map((_, g) => (
+          <div key={g} className="mt-6 first:mt-2">
+            <div className="mb-2 flex items-center gap-2">
+              <div className="size-2.5 animate-pulse rounded-full bg-hover" />
+              <div className="h-3.5 w-24 animate-pulse rounded bg-hover" />
+              <div className="h-4 w-6 animate-pulse rounded-full bg-hover" />
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className={cx('flex items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3', i > 0 && 'border-t border-line')}>
+                  <div className="size-4 shrink-0 animate-pulse rounded bg-hover" />
+                  <div className="h-4 min-w-0 flex-1 animate-pulse rounded bg-hover" />
+                  {allProjects && <div className="h-5 w-16 shrink-0 animate-pulse rounded-md bg-hover" />}
+                  <div className="h-5 w-12 shrink-0 animate-pulse rounded-md bg-hover sm:w-16" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TimelineSkeleton() {
+  return (
+    <div data-skeleton="timeline" aria-hidden="true" className="flex h-full flex-col">
+      <div className="flex items-center gap-3 px-6 pb-3">
+        <div className="ml-auto h-7 w-32 animate-pulse rounded-lg bg-hover" />
+      </div>
+      <div className="min-h-0 flex-1 space-y-3 px-6">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="grid grid-cols-[180px_1fr] items-center gap-3">
+            <div className="h-4 w-28 animate-pulse rounded bg-hover" />
+            <div className="relative h-9 overflow-hidden rounded-xl bg-surface/70">
+              <div
+                className="absolute top-2 h-5 animate-pulse rounded bg-card/80"
+                style={{ left: `${12 + i * 17}%`, width: `${24 + i * 8}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CalendarSkeleton() {
+  return (
+    <div data-skeleton="calendar" aria-hidden="true" className="flex h-full flex-col px-6 pb-6">
+      <div className="mb-3 flex items-center gap-2">
+        <div className="h-8 w-32 animate-pulse rounded-lg bg-hover" />
+        <div className="ml-auto h-8 w-40 animate-pulse rounded-lg bg-hover" />
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-7 gap-1.5">
+        {Array.from({ length: 35 }).map((_, i) => (
+          <div key={i} className="min-h-16 animate-pulse rounded-[var(--radius)] bg-card/70" />
+        ))}
+      </div>
     </div>
   );
 }

@@ -76,3 +76,9 @@
 - [x] 11.2 Rebuild the project/all-projects TopBar for narrow screens: structured header rows (logo/title/stats + compact New task and More actions menu, full-width four-tab view switcher, search with tag/hidden filters, single-line due filter); the More actions menu opens Agent inbox, Chat, Reminders, Theme, Install and Archived surfaces as sheets/popovers. Verify 320/390px fit, no overlap/clipping, every surface opens/closes, desktop layout unchanged.
 - [x] 11.3 Group the all-projects List by status/column name across active projects (merge same-named columns, keep unique columns, saved project/column order) like a project List, with the project badge on every row at all widths; keep filters, empty states and detail opening.
 - [x] 11.4 Update README/CHANGELOG/design/specs and run final fmt/clippy/full tests/MCP golden/browser checks/OpenSpec validation.
+
+## 12. Follow-up: project-switch flicker and grayscale PWA splash (2026-12-18)
+
+- [x] 12.1 Clear the old project and sync the route in `useLayoutEffect` before paint; render loading placeholders matching the active view (List, Timeline, Calendar, Board) so switching projects in List no longer flashes Kanban columns/skeleton. Verify delayed-response switching in every view records only the matching skeleton and never paints the old project after the target route.
+- [x] 12.2 Convert the PWA icon set (`icon-192`, `icon-512`, `maskable-512`, `apple-touch-icon`, `badge-96`) to pure grayscale and set the manifest launch splash colors to the Grayscale palette (`background_color #e6e6e6`, `theme_color #262626`); set the shell's initial `theme-color` to match. Verify every opaque pixel has R=G=B and icon dimensions are unchanged.
+- [x] 12.3 Update README/CHANGELOG, rerun the all-projects browser regression, and validate OpenSpec.
