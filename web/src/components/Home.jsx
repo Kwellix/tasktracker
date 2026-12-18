@@ -788,7 +788,7 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
     setIcon(value);
     setImageUrl('');
     setImageFailed(false);
-    if (existingImage && value !== project?.icon) setRemoveImage(true);
+    if (existingImage) setRemoveImage(true);
   };
   const changeImageUrl = (value) => {
     setImageUrl(value);

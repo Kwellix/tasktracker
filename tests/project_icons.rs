@@ -11,6 +11,7 @@ use tokio::net::TcpListener;
 use tower::ServiceExt;
 
 const PNG: &[u8] = include_bytes!("../web/public/icons/icon-192.png");
+const BADGE: &[u8] = include_bytes!("../web/public/icons/badge-96.png");
 
 async fn image_server() -> (String, tokio::task::JoinHandle<()>) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -33,6 +34,7 @@ async fn image_server() -> (String, tokio::task::JoinHandle<()>) {
                     .unwrap_or("/");
                 let (status, ctype, body, declared) = match path {
                     "/icon.png" => ("200 OK", "image/png", PNG.to_vec(), None),
+                    "/icon2.png" => ("200 OK", "image/png", BADGE.to_vec(), None),
                     "/text" => ("200 OK", "text/plain", b"not an image".to_vec(), None),
                     "/big" => ("200 OK", "image/png", Vec::new(), Some(3_000_000usize)),
                     "/bad-type" => ("200 OK", "image/png", b"{\"not\":\"png\"}".to_vec(), None),
@@ -169,6 +171,89 @@ async fn downloads_applies_serves_and_clears_a_project_icon_image() {
     let (st, _, bytes) = call(&app, Method::GET, new_url, None).await;
     assert_eq!(st, StatusCode::OK);
     assert_eq!(bytes, PNG);
+
+    // Editing other fields while the icon stays the same keeps the stored image.
+    let res = call(
+        &app,
+        Method::PATCH,
+        &format!("/api/projects/{id}"),
+        Some(json!({ "name": "Renamed", "icon": "🧪" })),
+    )
+    .await;
+    assert_eq!(res.0, StatusCode::OK);
+    let kept = body_json(&res.2);
+    assert_eq!(kept["name"], "Renamed");
+    assert_eq!(kept["iconImage"], new_url);
+    let (st, _, bytes) = call(&app, Method::GET, new_url, None).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(bytes, PNG);
+
+    // Replacing the image overwrites the single per-project row and changes the versioned URL.
+    let res = call(
+        &app,
+        Method::PATCH,
+        &format!("/api/projects/{id}"),
+        Some(json!({ "iconImageUrl": format!("{base}/icon2.png") })),
+    )
+    .await;
+    assert_eq!(res.0, StatusCode::OK, "{}", String::from_utf8_lossy(&res.2));
+    let replaced_img = body_json(&res.2);
+    let replacement_url = replaced_img["iconImage"].as_str().unwrap();
+    assert_ne!(replacement_url, new_url);
+    let (st, _, bytes) = call(&app, Method::GET, replacement_url, None).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(bytes, BADGE);
+    let count = _store
+        .run(|c| {
+            c.query_row("SELECT COUNT(*) FROM project_icons", [], |r| {
+                r.get::<_, i64>(0)
+            })
+        })
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(count, 1);
+
+    // Changing the icon to an emoji clears the old image bytes even without iconImageUrl.
+    let res = call(
+        &app,
+        Method::PATCH,
+        &format!("/api/projects/{id}"),
+        Some(json!({ "icon": "🦀" })),
+    )
+    .await;
+    assert_eq!(res.0, StatusCode::OK, "{}", String::from_utf8_lossy(&res.2));
+    let replaced = body_json(&res.2);
+    assert_eq!(replaced["icon"], "🦀");
+    assert!(replaced.get("iconImage").is_none(), "{replaced}");
+    let (st, _, _) = call(&app, Method::GET, replacement_url, None).await;
+    assert_eq!(st, StatusCode::NOT_FOUND);
+
+    // Re-attaching after the emoji change works and replaces the row in place.
+    let res = call(
+        &app,
+        Method::PATCH,
+        &format!("/api/projects/{id}"),
+        Some(json!({ "iconImageUrl": format!("{base}/icon.png") })),
+    )
+    .await;
+    assert_eq!(res.0, StatusCode::OK);
+    let again = body_json(&res.2);
+    let again_url = again["iconImage"].as_str().unwrap();
+    let (st, _, bytes) = call(&app, Method::GET, again_url, None).await;
+    assert_eq!(st, StatusCode::OK);
+    assert_eq!(bytes, PNG);
+    // Only one icon row exists per project; the storage table is keyed by project_id.
+    let count = _store
+        .run(|c| {
+            c.query_row("SELECT COUNT(*) FROM project_icons", [], |r| {
+                r.get::<_, i64>(0)
+            })
+        })
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(count, 1);
 
     server.abort();
 }

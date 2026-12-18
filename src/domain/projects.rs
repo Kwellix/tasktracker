@@ -476,9 +476,12 @@ pub fn update_in(c: &Connection, id: i64, patch: &Value) -> Result<Project> {
         sets.push("name = ?");
         vals.push(clean_text(Some(v), "name", 80, true)?.into());
     }
+    let mut icon_changed = false;
     if let Some(v) = present(patch, "icon") {
+        let icon = clean_text(Some(v), "icon", 32, true)?;
+        icon_changed = icon != p.icon;
         sets.push("icon = ?");
-        vals.push(clean_text(Some(v), "icon", 32, true)?.into());
+        vals.push(icon.into());
     }
     if let Some(v) = present(patch, "description") {
         sets.push("description = ?");
@@ -513,6 +516,10 @@ pub fn update_in(c: &Connection, id: i64, patch: &Value) -> Result<Project> {
         }
         sets.push("archived = ?");
         vals.push(i64::from(truthy(v)).into());
+    }
+    if icon_changed {
+        c.execute("DELETE FROM project_icons WHERE project_id = ?", [p.id])?;
+        sets.push("icon_image_version = NULL");
     }
     let tags = present(patch, "tags");
     if let Some(t) = tags {
