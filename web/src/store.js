@@ -53,6 +53,10 @@ export const useBoard = create((set, get) => {
   return {
     // current route: null = home page, otherwise the open project's id
     projectId: null,
+    // which project/scope the rendered project data belongs to (project id or 'all')
+    dataProjectId: null,
+    // true while switching from one loaded project to another; the old view stays until the new board arrives
+    switching: false,
     project: null,
     columns: [],
     tasks: [],
@@ -86,18 +90,45 @@ export const useBoard = create((set, get) => {
       if (projectId === 'all') {
         try {
           const { project, projects, columns, tasks, tags } = await api.allBoard();
-          if (!get().dragging && get().projectId === 'all') set({ project: project ?? ALL_PROJECT, projects, columns, tasks: keepPendingHiddenAll(get().tasks, tasks), tags, loaded: true });
+          if (!get().dragging && get().projectId === 'all') {
+            const same = get().dataProjectId === 'all';
+            set({
+              project: project ?? ALL_PROJECT,
+              projects,
+              columns,
+              tasks: same ? keepPendingHiddenAll(get().tasks, tasks) : tasks,
+              tags,
+              loaded: true,
+              dataProjectId: 'all',
+              switching: false,
+              ...(same ? {} : { query: '', dueFilter: 'all', tagFilter: [] }),
+            });
+          }
         } catch (err) {
           toast.error(`Could not load tasks: ${err.message}`);
+          if (get().projectId === 'all') set({ switching: false, loaded: false, dataProjectId: null, project: null, columns: [], tasks: [] });
         }
         return;
       }
       try {
         const { project, columns, tasks, tags } = await api.board(projectId);
-        if (!get().dragging && get().projectId === projectId) set({ project, columns, tasks: keepPendingHiddenAll(get().tasks, tasks), tags, loaded: true });
+        if (!get().dragging && get().projectId === projectId) {
+          const same = get().dataProjectId === projectId;
+          set({
+            project,
+            columns,
+            tasks: same ? keepPendingHiddenAll(get().tasks, tasks) : tasks,
+            tags,
+            loaded: true,
+            dataProjectId: projectId,
+            switching: false,
+            ...(same ? {} : { query: '', dueFilter: 'all', tagFilter: [] }),
+          });
+        }
       } catch (err) {
         if (err.status === 404) return get().openProject(null);
         toast.error(`Could not load board: ${err.message}`);
+        if (get().projectId === projectId) set({ switching: false, loaded: false, dataProjectId: null, project: null, columns: [], tasks: [] });
       }
     },
 
@@ -132,11 +163,27 @@ export const useBoard = create((set, get) => {
 
     /** Switch views (called by the router). `id` null = home page. */
     openProject(id) {
-      if (id === get().projectId) {
-        if (get().pendingSelect != null) set({ selectedId: get().pendingSelect, pendingSelect: null });
+      const s = get();
+      const selectedId = s.pendingSelect ?? null;
+      if (id === s.projectId) {
+        if (s.pendingSelect != null) set({ selectedId: s.pendingSelect, pendingSelect: null });
+        return s.load({ notify: false });
+      }
+      if (id == null) {
+        set({ projectId: null, dataProjectId: null, switching: false, project: null, columns: [], tasks: [], loaded: false, query: '', dueFilter: 'all', tagFilter: [], quickAddColumn: null, selectedId, pendingSelect: null });
         return get().load({ notify: false });
       }
-      set({ projectId: id, project: null, columns: [], tasks: [], loaded: false, query: '', dueFilter: 'all', tagFilter: [], quickAddColumn: null, selectedId: get().pendingSelect ?? null, pendingSelect: null });
+      // Back/forward to the board that is already rendered: keep it and just revalidate.
+      if (s.loaded && s.dataProjectId === id) {
+        set({ projectId: id, switching: false, quickAddColumn: null, selectedId, pendingSelect: null });
+        return get().load({ notify: false });
+      }
+      // Project-to-project switch: keep the current screen until the target board arrives so no placeholder flashes.
+      if (s.loaded && s.dataProjectId != null) {
+        set({ projectId: id, switching: true, quickAddColumn: null, selectedId, pendingSelect: null });
+        return get().load({ notify: false });
+      }
+      set({ projectId: id, dataProjectId: null, switching: false, project: null, columns: [], tasks: [], loaded: false, query: '', dueFilter: 'all', tagFilter: [], quickAddColumn: null, selectedId, pendingSelect: null });
       return get().load({ notify: false });
     },
     pendingSelect: null,

@@ -25,6 +25,7 @@ const isTyping = (el) => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAR
 
 export default function App() {
   const loaded = useBoard((s) => s.loaded);
+  const switching = useBoard((s) => s.switching);
   const theme = useBoard((s) => s.theme);
   const project = useBoard((s) => s.project);
   const view = useBoard((s) => s.view);
@@ -88,7 +89,7 @@ export default function App() {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(document.activeElement)) return;
       const s = useBoard.getState();
-      if (onCalendar || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
+      if (s.switching || onCalendar || s.selectedId != null || archiveOpen || document.querySelector('[role=dialog]')) return;
       if (onHome) {
         if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
@@ -119,7 +120,7 @@ export default function App() {
         <Home />
       ) : (
         <>
-          <div className="flex h-full flex-col">
+          <div className={cx('flex h-full flex-col', switching && 'pointer-events-none')} aria-busy={switching || undefined}>
             <TopBar ref={searchRef} onOpenArchive={() => setArchiveOpen(true)} />
             <main className="min-h-0 flex-1">
               {!loaded ? (

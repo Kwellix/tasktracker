@@ -1,5 +1,6 @@
 // The List view on /p/all: every active project's tasks grouped by status (column name), like a project list.
 import { useMemo } from 'react';
+import { groupAllColumns } from '../allProjects';
 import { tasksForColumn, useBoard } from '../store';
 import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate } from '../router';
 import { dueMatches, matches, tagMatches } from './Board';
@@ -47,28 +48,21 @@ export function AllProjectsList() {
   // Group by status name across projects (saved project order, then column order). A project's
   // Open merges with another project's Open; a status unique to one project still gets its own section.
   const groups = useMemo(() => {
-    const active = projects.filter((p) => !p.archived);
-    const order = new Map(active.map((p, i) => [p.id, i]));
-    const activeCols = columns
-      .filter((c) => order.has(c.projectId) && !c.hidden)
-      .sort((a, b) => order.get(a.projectId) - order.get(b.projectId) || a.position - b.position);
-    const byStatus = new Map();
-    for (const column of activeCols) {
-      const project = active.find((p) => p.id === column.projectId);
-      if (!project) continue;
-      const rows = tasksForColumn(tasks, column.id).filter(
-        (t) => matches(t, column, query) && dueMatches(t, dueFilter, column.isDone) && tagMatches(t, tagFilter)
-      );
-      if (!rows.length) continue;
-      const key = column.name.trim().toLowerCase();
-      let group = byStatus.get(key);
-      if (!group) {
-        group = { key, name: column.name, color: column.color, rows: [] };
-        byStatus.set(key, group);
+    const active = new Map(projects.filter((p) => !p.archived).map((p) => [p.id, p]));
+    const out = [];
+    for (const group of groupAllColumns(columns, projects)) {
+      const rows = [];
+      for (const column of group.columns) {
+        const project = active.get(column.projectId);
+        if (!project) continue;
+        const matching = tasksForColumn(tasks, column.id).filter(
+          (t) => matches(t, column, query) && dueMatches(t, dueFilter, column.isDone) && tagMatches(t, tagFilter)
+        );
+        for (const task of matching) rows.push({ task, column, project });
       }
-      for (const task of rows) group.rows.push({ task, column, project });
+      if (rows.length) out.push({ ...group, rows });
     }
-    return [...byStatus.values()];
+    return out;
   }, [projects, columns, tasks, query, dueFilter, tagFilter]);
 
   const total = groups.reduce((n, g) => n + g.rows.length, 0);

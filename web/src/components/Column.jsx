@@ -56,19 +56,19 @@ export function Column({ column, taskIds, tasksById, totalCount, filtered, isFir
         <span className="rounded-full bg-hover px-1.5 text-[11px] font-medium tabular-nums text-muted">{filtered ? `${taskIds.length}/${totalCount}` : totalCount}</span>
         {!column.isDone && <WorkLeft ids={taskIds} tasksById={tasksById} />}
         {column.isDone && <CheckCircle2 className="size-3.5 text-ok" aria-label="Done column" />}
-        <div className="ml-auto flex cursor-default items-center" onPointerDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-          <IconButton size="sm" label="Add task" onClick={() => setQuickAdd(column.id)}>
-            <Plus className="size-4" />
-          </IconButton>
-          {!allMode && (
+        {!allMode && (
+          <div className="ml-auto flex cursor-default items-center" onPointerDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+            <IconButton size="sm" label="Add task" onClick={() => setQuickAdd(column.id)}>
+              <Plus className="size-4" />
+            </IconButton>
             <div className="opacity-0 transition-opacity focus-within:opacity-100 group-hover/col:opacity-100 has-[[data-state=open]]:opacity-100">
               <ColumnMenu column={column} isFirst={isFirst} isLast={isLast} onRename={() => setRenaming(true)} onRemove={onRemove} />
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </header>
 
-      {quickAddOpen && (
+      {!allMode && quickAddOpen && (
         <div className="px-2 pb-2">
           <QuickAdd column={column} onClose={() => setQuickAdd(null)} />
         </div>

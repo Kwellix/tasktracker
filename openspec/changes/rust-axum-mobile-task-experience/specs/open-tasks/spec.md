@@ -5,7 +5,7 @@ Make the Home open-task count and all-project work actionable inside the shared 
 ## ADDED Requirements
 
 ### Requirement: All projects screen `/p/all` spans active projects in every view
-The application SHALL keep each project screen's **Board · List · Timeline · Calendar** views. Selecting the Home **Open tasks** tile, the project switcher's **All projects** entry, or visiting `/p/all` SHALL open the same shell in all-projects mode with all four views and the shared search/due/tag filters. All-projects mode SHALL load every active project's columns (respecting hidden columns in Board/List/Timeline) and every non-archived task, including done columns, and exclude archived projects and archived tasks. It SHALL hide project-only mutations (New task, Add column, column menus, Archive) and allow task details, completion, edits and drag movement through the task's real project. Legacy `/tasks/open` and `/tasks/open/:id` URLs SHALL redirect to `/p/all` and `/p/all?task=:id`.
+The application SHALL keep each project screen's **Board · List · Timeline · Calendar** views. Selecting the Home **Open tasks** tile, the project switcher's **All projects** entry, or visiting `/p/all` SHALL open the same shell in all-projects mode with all four views and the shared search/due/tag filters. All-projects mode SHALL load every active project's columns (respecting hidden columns in Board/List/Timeline) and every non-archived task, including done columns, and exclude archived projects and archived tasks. All-projects **Board and List** SHALL merge columns/rows with the same status name across projects in saved project/column order, keeping unique statuses separate; dragging a card into a merged Board column SHALL move it to the matching status column in the task's own project (or leave it unchanged if that project has no such status). It SHALL hide project-only mutations (New task, Add column, column menus, Archive) and allow task details, completion, edits and drag movement through the task's real project. Legacy `/tasks/open` and `/tasks/open/:id` URLs SHALL redirect to `/p/all` and `/p/all?task=:id`.
 
 #### Scenario: Mixed project, column and task states
 - **WHEN** active projects contain visible non-done, hidden-column, done-column and archived tasks, and another project is archived
@@ -20,11 +20,11 @@ The application SHALL keep each project screen's **Board · List · Timeline · 
 - **THEN** it lands on `/p/all` or `/p/all?task=12` without rendering a separate list page
 
 ### Requirement: Cards and rows in all-projects mode identify their project
-Every task card in all-projects Board (and dragging overlay) and every task row/chip in all-projects List, Timeline and Calendar SHALL show the task's project identity (icon and project name badge), using the task's own project even after moves or detail edits. All-projects List SHALL group rows by status/column name across projects (same-named columns from different projects share one section in saved project/column order, unique columns get their own section), like a project's List, and every row SHALL keep its project badge. Timeline project headers and the project switcher SHALL still navigate to the project's screen.
+Every task card in all-projects Board (and dragging overlay) and every task row/chip in all-projects List, Timeline and Calendar SHALL show the task's project identity (icon and project name badge), using the task's own project even after moves or detail edits. All-projects Board and List SHALL group columns/rows by status name across projects (same-named columns from different projects share one column/section in saved project/column order, unique columns get their own), and every card/row SHALL keep its project badge. Timeline project headers and the project switcher SHALL still navigate to the project's screen.
 
 #### Scenario: Two projects with similar column names
 - **WHEN** `/p/all` shows an Open column for project A and an Open column for project B in Board or List
-- **THEN** each card/row visibly carries its own project's badge, List merges both into one Open section, and details open in that task's project context
+- **THEN** each card/row visibly carries its own project's badge, Board and List merge both into one Open column/section (unique statuses keep their own), dragging into a merged status resolves to the task's project column, and details open in that task's project context
 
 #### Scenario: Narrow-screen project header
 - **WHEN** `/p/all` or a project screen is open on a 320–390px viewport

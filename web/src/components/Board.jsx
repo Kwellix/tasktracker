@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { closestCenter, closestCorners, DndContext, DragOverlay, KeyboardSensor, PointerSensor, pointerWithin, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, horizontalListSortingStrategy, SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { dueInfo } from '../../../shared/due.js';
+import { groupAllColumns } from '../allProjects';
 import { tasksForColumn, useBoard } from '../store';
 import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate } from '../router';
 import { AddColumn, Column, ColumnOverlay } from './Column';
@@ -77,6 +78,7 @@ function collision(args) {
 
 export function Board() {
   const columns = useBoard((s) => s.columns);
+  const projects = useBoard((s) => s.projects);
   const tasks = useBoard((s) => s.tasks);
   const query = useBoard((s) => s.query);
   const dueFilter = useBoard((s) => s.dueFilter);
@@ -87,19 +89,39 @@ export function Board() {
   const openTask = (id) => navigate(allTaskPath(id), { state: ALL_TASK_ENTRY_STATE });
 
   const visible = useMemo(() => columns.filter((c) => !c.hidden), [columns]);
+  // In all-projects mode one Open/In Progress/Done column spans every project with that status.
+  const boardColumns = useMemo(() => {
+    if (!allMode) return visible.map((c) => ({ id: c.id, name: c.name, color: c.color, isDone: c.isDone, members: [c] }));
+    return groupAllColumns(columns, projects).map((g) => ({
+      id: `status:${g.key}`,
+      name: g.name,
+      color: g.color,
+      isDone: g.isDone,
+      members: g.columns,
+    }));
+  }, [allMode, columns, projects, visible]);
   const tasksById = useMemo(() => new Map(tasks.map((t) => [t.id, t])), [tasks]);
   const filtered = !!query || dueFilter !== 'all' || tagFilter.length > 0;
 
-  // column key -> ordered task ids, honouring the active filters
-  const derived = useMemo(() => {
+  // column key -> ordered task ids, honouring the active filters (all projects keep their project/column order)
+  const { derived, totals, groupsByKey } = useMemo(() => {
     const out = {};
-    for (const c of visible) {
-      out[colKey(c.id)] = tasksForColumn(tasks, c.id)
+    const counts = {};
+    const byKey = new Map();
+    for (const c of boardColumns) {
+      const key = colKey(c.id);
+      const members = new Map(c.members.map((m, i) => [m.id, i]));
+      const columnTasks = tasks
+        .filter((t) => members.has(t.columnId))
+        .sort((a, b) => members.get(a.columnId) - members.get(b.columnId) || a.position - b.position || a.id - b.id);
+      byKey.set(key, c);
+      counts[key] = columnTasks.length;
+      out[key] = columnTasks
         .filter((t) => matches(t, c, query) && dueMatches(t, dueFilter, c.isDone) && tagMatches(t, tagFilter))
         .map((t) => t.id);
     }
-    return out;
-  }, [visible, tasks, query, dueFilter, tagFilter]);
+    return { derived: out, totals: counts, groupsByKey: byKey };
+  }, [boardColumns, tasks, query, dueFilter, tagFilter]);
 
   // while dragging we work on a local copy so cards can hop between columns smoothly
   const [dragItems, setDragItems] = useState(null);
@@ -155,13 +177,22 @@ export function Board() {
     const overIndex = list.indexOf(over.id);
     if (overIndex >= 0 && oldIndex !== overIndex) list = arrayMove(list, oldIndex, overIndex);
 
-    const columnId = Number(container.slice(4));
     const task = tasksById.get(active.id);
-    // translate the (possibly filtered) visual index into an index among *all* tasks in the column
-    const pos = list.indexOf(active.id);
-    const nextId = list[pos + 1];
+    const target = groupsByKey.get(container);
+    if (!task || !target) return finish();
+    // In all-projects mode resolve the merged status back to the task's own project column.
+    const projectId = task.projectId ?? columns.find((c) => c.id === task.columnId)?.projectId;
+    const targetColumn = allMode ? target.members.find((c) => c.projectId === projectId) : target.members[0];
+    if (!targetColumn) return finish();
+    const columnId = targetColumn.id;
+
+    // translate the (possibly filtered/merged) visual index into an index among this column's tasks
     const all = tasksForColumn(tasks, columnId).filter((t) => t.id !== active.id);
-    const index = nextId != null ? all.findIndex((t) => t.id === nextId) : list[pos - 1] != null ? all.findIndex((t) => t.id === list[pos - 1]) + 1 : 0;
+    const columnIds = new Set(all.map((t) => t.id));
+    const pos = list.indexOf(active.id);
+    const nextId = list.slice(pos + 1).find((id) => columnIds.has(id));
+    const prevId = list.slice(0, pos).reverse().find((id) => columnIds.has(id));
+    const index = nextId != null ? all.findIndex((t) => t.id === nextId) : prevId != null ? all.findIndex((t) => t.id === prevId) + 1 : 0;
 
     const currentIndex = tasksForColumn(tasks, task.columnId).findIndex((t) => t.id === task.id);
     finish();
@@ -174,17 +205,17 @@ export function Board() {
     <>
       <DndContext sensors={sensors} collisionDetection={collision} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={finish}>
         <div className="flex h-full items-start gap-3 overflow-x-auto px-6 pb-6 pt-1">
-          <SortableContext items={visible.map((c) => `colsort-${c.id}`)} strategy={horizontalListSortingStrategy}>
-          {visible.map((c, i) => (
+          <SortableContext items={boardColumns.map((c) => `colsort-${c.id}`)} strategy={horizontalListSortingStrategy}>
+          {boardColumns.map((c, i) => (
             <Column
               key={c.id}
               column={c}
               taskIds={items[colKey(c.id)] || []}
               tasksById={tasksById}
-              totalCount={tasks.filter((t) => t.columnId === c.id).length}
+              totalCount={totals[colKey(c.id)] ?? 0}
               filtered={filtered}
               isFirst={i === 0}
-              isLast={i === visible.length - 1}
+              isLast={i === boardColumns.length - 1}
               onRemove={() => setRemoving(c)}
               allMode={allMode}
               showProject={allMode}
@@ -198,7 +229,7 @@ export function Board() {
           {activeColumnId != null && (
             <ColumnOverlay column={columns.find((c) => c.id === activeColumnId)} tasks={tasksForColumn(tasks, activeColumnId)} />
           )}
-          {activeTask && <TaskCardOverlay task={activeTask} isDone={visible.find((c) => c.id === activeTask.columnId)?.isDone} showProject={allMode} />}
+          {activeTask && <TaskCardOverlay task={activeTask} isDone={columns.find((c) => c.id === activeTask.columnId)?.isDone} showProject={allMode} />}
         </DragOverlay>
       </DndContext>
       <RemoveColumnDialog column={removing} onClose={() => setRemoving(null)} />
