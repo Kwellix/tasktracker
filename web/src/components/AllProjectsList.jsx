@@ -26,12 +26,16 @@ function TaskRow({ task, column, project, onOpen }) {
         <ProjectIcon project={project} className="text-[10.5px]" imageClassName="size-[14px] rounded-[3px]" />
         <span className="truncate">{project.name}</span>
       </span>
-      <span className="hidden shrink-0 sm:inline-flex">
-        <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} />
-      </span>
-      <span className="shrink-0 sm:hidden">
-        <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} compact />
-      </span>
+      {task.dueAt && (
+        <>
+          <span className="hidden shrink-0 sm:inline-flex">
+            <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} />
+          </span>
+          <span className="shrink-0 sm:hidden">
+            <DueChip dueAt={task.dueAt} hasTime={task.dueHasTime} done={column.isDone} compact />
+          </span>
+        </>
+      )}
     </a>
   );
 }
