@@ -259,7 +259,7 @@ export default function Home() {
 
         {/* due soon across projects */}
         <section className="mt-12">
-          <SectionTitle title="Coming up" hint="Next 7 days, every project">
+          <SectionTitle title="Coming up" hint="Next 7 days, every project" hintClassName="hidden md:inline">
             <button
               type="button"
               onClick={toggleComing}
@@ -440,11 +440,11 @@ function Segmented({ label, value, onChange, options }) {
   );
 }
 
-function SectionTitle({ title, hint, children }) {
+function SectionTitle({ title, hint, hintClassName = '', children }) {
   return (
     <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-2">
       <h2 className="font-display text-[22px] text-fg">{title}</h2>
-      {hint && <span className="text-[12.5px] text-faint">{hint}</span>}
+      {hint && <span className={cx('text-[12.5px] text-faint', hintClassName)}>{hint}</span>}
       {children}
     </div>
   );
