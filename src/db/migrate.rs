@@ -1,15 +1,16 @@
-//! Schema v1–v13. Each step runs in its own `BEGIN IMMEDIATE` transaction that also bumps
+//! Schema v1–v14. Each step runs in its own `BEGIN IMMEDIATE` transaction that also bumps
 //! `user_version`; the version is read *after* the write lock is held, so concurrent
 //! initializers serialize and never apply a step twice.
 use super::DbError;
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 
-pub const LATEST: i64 = 13;
+pub const LATEST: i64 = 14;
 
 pub type Step = fn(&Transaction) -> rusqlite::Result<()>;
 
 /// Steps in order; index + 1 is the schema version the step produces.
-pub const STEPS: [Step; LATEST as usize] = [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13];
+pub const STEPS: [Step; LATEST as usize] =
+    [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14];
 
 pub fn migrate(conn: &mut Connection, path: &str) -> Result<(), DbError> {
     run_steps(conn, path, &STEPS)
@@ -334,6 +335,22 @@ INSERT OR IGNORE INTO project_hidden_fields (project_id, field)
   JOIN tasks t ON t.id = h.task_id
   JOIN columns c ON c.id = t.column_id;
 DROP TABLE task_hidden_fields;
+",
+    )
+}
+
+/// v14: an optional downloaded image replaces a project's emoji icon. The bytes live in the
+/// database so a backup/restore moves the icon with the project; deleting a project cascades.
+fn v14(tx: &Transaction) -> rusqlite::Result<()> {
+    tx.execute_batch(
+        "
+ALTER TABLE projects ADD COLUMN icon_image_version TEXT;
+CREATE TABLE project_icons (
+  project_id INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+  mime       TEXT    NOT NULL,
+  data       BLOB    NOT NULL,
+  updated_at TEXT    NOT NULL
+);
 ",
     )
 }

@@ -101,6 +101,12 @@ pub fn normalize(v: &Value) -> Value {
             o.shift_remove("hiddenFields");
             normalize(&Value::Object(o))
         }
+        // Additive column for projects with a downloaded image icon; null means legacy emoji icon.
+        Value::Object(o) if o.get("icon_image_version").is_some_and(Value::is_null) => {
+            let mut o = o.clone();
+            o.shift_remove("icon_image_version");
+            normalize(&Value::Object(o))
+        }
         Value::String(s) => Value::String(normalize_str(s)),
         Value::Array(a) => Value::Array(a.iter().map(normalize).collect()),
         Value::Object(o) => Value::Object(

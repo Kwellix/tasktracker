@@ -39,11 +39,17 @@ fn rows(c: &Connection, table: &str) -> Vec<Value> {
     let mut s = c
         .prepare(&format!("SELECT * FROM {table} ORDER BY 1, 2"))
         .unwrap();
-    let n = s.column_count();
+    let keep: Vec<usize> = s
+        .column_names()
+        .iter()
+        .enumerate()
+        .filter(|(_, name)| **name != "icon_image_version")
+        .map(|(i, _)| i)
+        .collect();
     s.query_map([], |r| {
         Ok(Value::Array(
-            (0..n)
-                .map(|i| match r.get_ref(i).unwrap() {
+            keep.iter()
+                .map(|i| match r.get_ref(*i).unwrap() {
                     ValueRef::Null => Value::Null,
                     ValueRef::Integer(v) => json!(v),
                     ValueRef::Real(v) => json!(v),
@@ -147,6 +153,7 @@ fn schema_matches_the_legacy_runtime() {
         .filter(|(_, n, _)| {
             !n.starts_with("project_hidden_fields")
                 && !n.starts_with("task_hidden_fields")
+                && n != "project_icons"
                 && !n.contains("autoindex")
         })
         .collect();
@@ -160,7 +167,10 @@ fn schema_matches_the_legacy_runtime() {
         (
             t.0.clone(),
             t.1.clone(),
-            t.2.split_whitespace().collect::<Vec<_>>().join(" "),
+            t.2.replace(", icon_image_version TEXT", "")
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" "),
         )
     };
     for (a, b) in ours.iter().map(squash).zip(legacy.iter().map(squash)) {
@@ -383,6 +393,37 @@ fn future_schema_is_rejected_and_left_untouched() {
 fn failing_step(tx: &rusqlite::Transaction) -> rusqlite::Result<()> {
     tx.execute_batch("CREATE TABLE half_done (x); INSERT INTO half_done VALUES (1); ALTER TABLE projects ADD COLUMN broken TEXT;")?;
     tx.execute_batch("THIS IS NOT SQL")
+}
+
+#[test]
+fn v14_adds_project_icon_image_storage_to_existing_projects() {
+    let dir = tmp();
+    let path = dir.path().join("v13-icons.db");
+    {
+        let mut c = Connection::open(&path).unwrap();
+        db::configure(&c).unwrap();
+        migrate::run_steps(&mut c, "v13", &migrate::STEPS[..13]).unwrap();
+        assert_eq!(version(&c), 13);
+    }
+    let c = db::open(&path).unwrap();
+    assert_eq!(version(&c), migrate::LATEST);
+    assert!(tables(&c).contains(&"project_icons".to_string()));
+    assert_eq!(
+        count(
+            &c,
+            "SELECT COUNT(*) FROM pragma_table_info('projects') WHERE name = 'icon_image_version'"
+        ),
+        1
+    );
+    assert_eq!(
+        count(
+            &c,
+            "SELECT COUNT(*) FROM projects WHERE icon_image_version IS NOT NULL"
+        ),
+        0
+    );
+    assert_eq!(count(&c, "SELECT COUNT(*) FROM project_icons"), 0);
+    assert_eq!(fk_violations(&c), 0);
 }
 
 #[test]

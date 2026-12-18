@@ -250,7 +250,7 @@ Click ✨ in the top bar. Connect any OpenAI-compatible provider once (one-click
 - **Totals and status breakdown** for each project, with a progress ring, overdue and due-this-week counts
 - **Coming up** (collapsible strip above the projects): everything due in the next 7 days across *all* projects; click a card to open that task. The show/hide state is remembered on this device.
 - **Priority and tags on projects**: mark what matters most, and filter the home page by tag (`work`, `personal`, `Q4`…)
-- **Drag projects to reorder them**, or **sort by priority** (urgent first); create, edit, archive or delete them. New projects start with four columns, or copy another project's
+- **Drag projects to reorder them**, or **sort by priority** (urgent first); create, edit, archive or delete them. New projects start with four columns, or copy another project's. In the project dialog, **Priority**, **Tags** and **Hourly rate** are collapsed by default with a current-value summary; the icon can be any emoji you type or an image link (`http://`/`https://`) that the server downloads (PNG, JPEG, GIF or WebP up to 2 MB, stored in SQLite and served as `/api/projects/:id/icon`) — remove it to return to the emoji. Project cards' **⋯** actions button is always visible on touch phones and appears on hover/focus on desktop.
 
 ### 📋 List view: scan a project at a glance
 

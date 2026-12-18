@@ -1147,8 +1147,15 @@ pub fn calendar(conn: &Connection, from: Option<&Value>, to: Option<&Value>) -> 
             .collect()
     };
     let projects: Vec<Value> = conn
-        .prepare("SELECT id, name, icon, color FROM projects WHERE archived = 0 ORDER BY position")?
-        .query_map([], |r| Ok(json!({ "id": r.get::<_, i64>(0)?, "name": r.get::<_, String>(1)?, "icon": r.get::<_, String>(2)?, "color": r.get::<_, String>(3)? })))?
+        .prepare("SELECT id, name, icon, color, icon_image_version FROM projects WHERE archived = 0 ORDER BY position")?
+        .query_map([], |r| {
+            let id: i64 = r.get(0)?;
+            let mut p = json!({ "id": id, "name": r.get::<_, String>(1)?, "icon": r.get::<_, String>(2)?, "color": r.get::<_, String>(3)? });
+            if let Some(version) = r.get::<_, Option<String>>(4)?.filter(|v| !v.is_empty()) {
+                p["iconImage"] = json!(format!("/api/projects/{id}/icon?v={version}"));
+            }
+            Ok(p)
+        })?
         .collect::<rusqlite::Result<_>>()?;
     Ok(json!({
         "settings": calendar_settings(conn)?,

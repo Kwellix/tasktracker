@@ -22,6 +22,7 @@ import { ClaimBanner } from './Claim';
 import { EstimatePicker } from './Estimate';
 import { NoteField } from './Note';
 import { PRIORITY, PriorityIcon } from './TaskCard';
+import { ProjectIcon } from './ProjectIcon';
 import { Button, ColorDot, cx, IconButton, Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger, Popover, PopoverContent, PopoverTrigger, Sheet, useNow } from './ui';
 
 const DetailContext = createContext(null);
@@ -357,7 +358,9 @@ function MoveToProject() {
       <MenuSubContent className="max-h-[50vh] min-w-[200px] overflow-y-auto">
         {others.map((p) => (
           <MenuItem key={p.id} onSelect={() => caps.moveToProject(p.id).catch(() => {})}>
-            <span className="w-4 text-center text-[14px] leading-none">{p.icon}</span>
+            <span className="flex w-4 shrink-0 items-center justify-center text-[14px] leading-none">
+              <ProjectIcon project={p} imageClassName="size-4 rounded-[4px]" />
+            </span>
             <span className="min-w-0 flex-1 truncate">{p.name}</span>
           </MenuItem>
         ))}

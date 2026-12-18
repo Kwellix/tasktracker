@@ -4,6 +4,7 @@ import { tasksForColumn, useBoard } from '../store';
 import { ALL_TASK_ENTRY_STATE, allTaskPath, navigate } from '../router';
 import { dueMatches, matches, tagMatches } from './Board';
 import { DueChip } from './Due';
+import { ProjectIcon } from './ProjectIcon';
 import { PriorityIcon } from './TaskCard';
 import { ColorDot, cx } from './ui';
 
@@ -21,7 +22,7 @@ function TaskRow({ task, column, project, onOpen }) {
       <PriorityIcon priority={task.priority} />
       <span className={cx('min-w-0 flex-1 truncate text-[13.5px] sm:text-[14px]', column.isDone ? 'text-muted line-through decoration-faint' : 'text-fg')}>{task.title}</span>
       <span className="inline-flex max-w-[92px] shrink-0 items-center gap-1 rounded-md bg-hover px-1.5 py-0.5 text-[10.5px] font-medium text-muted sm:max-w-[140px]">
-        {project.icon && <span className="leading-none">{project.icon}</span>}
+        <ProjectIcon project={project} className="text-[10.5px]" imageClassName="size-[14px] rounded-[3px]" />
         <span className="truncate">{project.name}</span>
       </span>
       <span className="hidden shrink-0 sm:inline-flex">

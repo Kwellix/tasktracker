@@ -1175,6 +1175,24 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
+  /* Project card ⋯ is always visible on touch/mobile; hover/focus reveals it on desktop. */
+  .project-card-menu {
+    opacity: 1;
+    transition: opacity 0.15s ease;
+  }
+
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .project-card-menu {
+      opacity: 0;
+    }
+
+    .group:hover .project-card-menu,
+    .project-card-menu:focus-within,
+    .project-card-menu:has([data-state='open']) {
+      opacity: 1;
+    }
+  }
+
   /* On phones/tablets pin the page to the visual viewport so pull-to-refresh and bounce cannot move it. */
   @media (pointer: coarse), (max-width: 767px) {
     body,

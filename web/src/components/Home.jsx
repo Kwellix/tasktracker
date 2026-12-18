@@ -15,6 +15,7 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   CircleDot,
   Download,
   Flag,
@@ -33,6 +34,7 @@ import { useBoard } from '../store';
 import { ALL_PROJECTS_PATH, CALENDAR_PATH, navigate, projectPath } from '../router';
 import { COLUMN_COLORS } from '../themes';
 import { DueChip } from './Due';
+import { ProjectIcon } from './ProjectIcon';
 import { Logo, ThemeGrid, ThemePicker } from './TopBar';
 import { InstallButton, RemindersButton, RemindersPanel } from './Reminders';
 import { ChatButton, useChat } from './Chat';
@@ -494,7 +496,7 @@ function DueSoonCard({ task }) {
       className="group flex w-[248px] shrink-0 flex-col rounded-2xl border border-line bg-card p-4 text-left shadow-card transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift"
     >
       <span className="flex items-center gap-1.5 text-[11.5px] text-muted">
-        <span className="text-[13px] leading-none">{task.project.icon}</span>
+        <ProjectIcon project={task.project} className="text-[13px]" imageClassName="size-[15px] rounded-[4px]" />
         <span className="truncate">{task.project.name}</span>
         <span className="text-faint">·</span>
         <span className="truncate text-faint">{task.columnName}</span>
@@ -559,8 +561,8 @@ function ProjectCard({ project: p, isFirst, isLast, onEdit, onDelete, canArchive
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-[var(--bar)] opacity-[0.07] blur-2xl transition-opacity group-hover:opacity-[0.12]" />
 
       <header className="relative flex items-start gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-[22px] ring-1 ring-line [background:color-mix(in_oklab,var(--bar)_14%,var(--card))]">
-          {p.icon}
+        <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl text-[22px] ring-1 ring-line [background:color-mix(in_oklab,var(--bar)_14%,var(--card))]">
+          <ProjectIcon project={p} className="text-[22px]" imageClassName="size-full rounded-xl" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex min-w-0 items-center gap-2">
@@ -574,7 +576,7 @@ function ProjectCard({ project: p, isFirst, isLast, onEdit, onDelete, canArchive
             </div>
           )}
         </div>
-        <div onClick={(e) => e.stopPropagation()} className="opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100 has-[[data-state=open]]:opacity-100">
+        <div onClick={(e) => e.stopPropagation()} className="project-card-menu">
           <Menu>
             <MenuTrigger asChild>
               <IconButton size="sm" aria-label="Project options">
@@ -751,6 +753,10 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
   const [priority, setPriority] = useState('none');
   const [rate, setRate] = useState('');
   const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
+  const [imageUrl, setImageUrl] = useState('');
+  const [removeImage, setRemoveImage] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
   const editing = !!project;
 
   useEffect(() => {
@@ -764,19 +770,57 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
     setPriority(project?.priority ?? 'none');
     setRate(project?.hourlyRate != null ? String(project.hourlyRate) : '');
     setCurrency(project?.currency ?? DEFAULT_CURRENCY);
+    setImageUrl('');
+    setRemoveImage(false);
+    setImageFailed(false);
+    setSaving(false);
   }, [open, project]);
 
+  const existingImage = project?.iconImage;
+  const previewSrc = !removeImage && !imageFailed ? imageUrl.trim() || existingImage || '' : '';
+  const chooseEmoji = (value) => {
+    setIcon(value);
+    setImageUrl('');
+    setImageFailed(false);
+    if (existingImage) setRemoveImage(true);
+  };
+  const changeEmoji = (value) => {
+    setIcon(value);
+    setImageUrl('');
+    setImageFailed(false);
+    if (existingImage && value !== project?.icon) setRemoveImage(true);
+  };
+  const changeImageUrl = (value) => {
+    setImageUrl(value);
+    setImageFailed(false);
+    setRemoveImage(false);
+  };
+  const clearImage = () => {
+    setImageUrl('');
+    setImageFailed(false);
+    setRemoveImage(!!existingImage);
+  };
+
   const submit = async () => {
-    if (!name.trim()) return;
+    if (!name.trim() || !icon.trim() || saving) return;
     const { createProject, updateProject, loadHome } = useBoard.getState();
-    if (editing) {
-      await updateProject(project.id, { name: name.trim(), icon, color, description: description.trim(), priority, tags, hourlyRate: rate === '' ? null : Number(rate), currency });
-      loadHome();
-      onClose();
-    } else {
-      const p = await createProject({ name: name.trim(), icon, color, description: description.trim(), priority, tags, hourlyRate: rate === '' ? null : Number(rate), currency, copyColumnsFrom: copyFrom || undefined });
-      onClose();
-      navigate(projectPath(p.id));
+    const imagePatch = imageUrl.trim() ? { iconImageUrl: imageUrl.trim() } : removeImage ? { iconImageUrl: null } : {};
+    const data = { name: name.trim(), icon: icon.trim(), color, description: description.trim(), priority, tags, hourlyRate: rate === '' ? null : Number(rate), currency, ...imagePatch };
+    setSaving(true);
+    try {
+      if (editing) {
+        await updateProject(project.id, data);
+        loadHome();
+        onClose();
+      } else {
+        const p = await createProject({ ...data, copyColumnsFrom: copyFrom || undefined });
+        onClose();
+        navigate(projectPath(p.id));
+      }
+    } catch {
+      // the store already showed the error; keep the dialog open so the fields are not lost
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -790,8 +834,12 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
         className="space-y-5"
       >
         <div className="flex items-center gap-3">
-          <span data-color={color} className="flex size-12 shrink-0 items-center justify-center rounded-xl text-[24px] ring-1 ring-line [background:color-mix(in_oklab,var(--bar)_16%,var(--card))]">
-            {icon}
+          <span data-color={color} className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl text-[24px] ring-1 ring-line [background:color-mix(in_oklab,var(--bar)_16%,var(--card))]">
+            {previewSrc ? (
+              <img src={previewSrc} alt="" onError={() => setImageFailed(true)} className="size-full object-cover" />
+            ) : (
+              <span className="leading-none">{icon || ICONS[0]}</span>
+            )}
           </span>
           <input
             autoFocus
@@ -809,12 +857,46 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
               <button
                 key={i}
                 type="button"
-                onClick={() => setIcon(i)}
-                className={cx('flex aspect-square items-center justify-center rounded-lg text-[17px] transition hover:bg-hover', icon === i && 'bg-accent-soft ring-1 ring-accent')}
+                onClick={() => chooseEmoji(i)}
+                className={cx('flex aspect-square items-center justify-center rounded-lg text-[17px] transition hover:bg-hover', !previewSrc && icon === i && 'bg-accent-soft ring-1 ring-accent')}
               >
                 {i}
               </button>
             ))}
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <input
+              value={icon}
+              maxLength={32}
+              aria-label="Custom emoji"
+              placeholder="Any emoji"
+              onChange={(e) => changeEmoji(e.target.value)}
+              className="h-9 w-28 rounded-xl border border-line bg-bg/50 px-2 text-center text-[18px] outline-none focus:border-accent"
+            />
+            <span className="text-[11.5px] text-faint">Type any emoji</span>
+          </div>
+          <div className="mt-3 rounded-xl border border-line bg-bg/40 p-2.5">
+            <label htmlFor="project-icon-image-url" className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
+              Or attach an image link
+            </label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                id="project-icon-image-url"
+                type="url"
+                inputMode="url"
+                value={imageUrl}
+                aria-label="Project icon image URL"
+                placeholder="https://example.com/icon.png"
+                onChange={(e) => changeImageUrl(e.target.value)}
+                className="h-9 min-w-0 flex-1 rounded-xl border border-line bg-bg/50 px-3 text-[13px] outline-none focus:border-accent"
+              />
+              {(existingImage || imageUrl) && (
+                <Button type="button" variant="ghost" size="sm" onClick={clearImage}>
+                  Remove
+                </Button>
+              )}
+            </div>
+            <p className="mt-1 text-[11px] text-faint">Task Tracker downloads PNG, JPEG, GIF or WebP images up to 2 MB and applies the image to the project.</p>
           </div>
         </Field>
 
@@ -845,7 +927,11 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
           />
         </Field>
 
-        <Field label="Priority">
+        <CollapsibleField
+          key={`priority-${open}-${project?.id ?? 'new'}`}
+          label="Priority"
+          summary={priority === 'none' ? 'None' : (PRIORITY[priority]?.label ?? priority)}
+        >
           <div className="inline-flex rounded-lg border border-line p-0.5" role="radiogroup" aria-label="Priority">
             {Object.entries(PRIORITY).map(([key, pr]) => (
               <button
@@ -862,14 +948,22 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
               </button>
             ))}
           </div>
-        </Field>
+        </CollapsibleField>
 
-        <Field label="Tags">
+        <CollapsibleField
+          key={`tags-${open}-${project?.id ?? 'new'}`}
+          label="Tags"
+          summary={tags.length ? tags.join(' · ') : 'None'}
+        >
           <TagEditor value={tags} onChange={setTags} placeholder="e.g. work, personal, Q4" />
-        </Field>
+        </CollapsibleField>
 
-        <Field label="Hourly rate (optional)">
-          <div className="flex items-center gap-2">
+        <CollapsibleField
+          key={`rate-${open}-${project?.id ?? 'new'}`}
+          label="Hourly rate (optional)"
+          summary={rate && Number(rate) > 0 ? `${rate} ${currency}/h` : 'None'}
+        >
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="number"
               min="0"
@@ -890,7 +984,7 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
             </select>
             <span className="text-[12px] text-faint">per hour · shows cost from estimates and tracked time</span>
           </div>
-        </Field>
+        </CollapsibleField>
 
         {!editing && projects.length > 0 && (
           <Field label="Columns">
@@ -913,8 +1007,8 @@ function ProjectDialog({ open, project, onClose, projects = [] }) {
           <Button variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="primary" type="submit" disabled={!name.trim()}>
-            {editing ? 'Save' : 'Create project'}
+          <Button variant="primary" type="submit" disabled={!name.trim() || !icon.trim() || saving}>
+            {saving ? (imageUrl.trim() ? 'Downloading image…' : 'Saving…') : editing ? 'Save' : 'Create project'}
           </Button>
         </div>
       </form>
@@ -928,6 +1022,26 @@ function Field({ label, children }) {
       <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">{label}</div>
       {children}
     </div>
+  );
+}
+
+/** Secondary project settings: collapsed by default, with a short current-value summary. */
+function CollapsibleField({ label, summary, children }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <section className="rounded-xl border border-line bg-bg/30">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded((v) => !v)}
+        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-faint transition-colors hover:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <ChevronRight aria-hidden className={cx('size-3.5 shrink-0 transition-transform', expanded && 'rotate-90')} />
+        <span>{label}</span>
+        {summary && <span className="ml-auto min-w-0 max-w-[60%] truncate text-[11px] font-medium normal-case tracking-normal text-muted">{summary}</span>}
+      </button>
+      {expanded && <div className="px-3 pb-3 pt-1">{children}</div>}
+    </section>
   );
 }
 

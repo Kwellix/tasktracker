@@ -412,14 +412,19 @@ pub fn due_soon(conn: &Connection, days: f64, limit: f64) -> Result<Vec<Value>> 
         l if l.is_finite() && l != 0.0 => l.min(100.0),
         _ => 12.0,
     };
-    let sql = "SELECT t.*, c.name AS column_name, p.id AS project_id, p.name AS project_name, p.icon AS project_icon, p.color AS project_color
+    let sql = "SELECT t.*, c.name AS column_name, p.id AS project_id, p.name AS project_name, p.icon AS project_icon, p.color AS project_color, p.icon_image_version AS project_icon_image_version
          FROM tasks t JOIN columns c ON c.id = t.column_id JOIN projects p ON p.id = c.project_id
          WHERE t.archived = 0 AND p.archived = 0 AND c.is_done = 0 AND c.hidden = 0 AND t.due_at IS NOT NULL AND t.due_at <= ?
          ORDER BY t.due_at LIMIT ?";
     let mut s = conn.prepare_cached(sql)?;
     let rows = s
         .query_map(params![until, limit as i64], |r| {
-            Ok((Task::from_row(r)?, r.get::<_, String>("column_name")?, json!({ "id": r.get::<_, i64>("project_id")?, "name": r.get::<_, String>("project_name")?, "icon": r.get::<_, String>("project_icon")?, "color": r.get::<_, String>("project_color")? })))
+            let pid: i64 = r.get("project_id")?;
+            let mut project = json!({ "id": pid, "name": r.get::<_, String>("project_name")?, "icon": r.get::<_, String>("project_icon")?, "color": r.get::<_, String>("project_color")? });
+            if let Some(version) = r.get::<_, Option<String>>("project_icon_image_version")?.filter(|v| !v.is_empty()) {
+                project["iconImage"] = json!(format!("/api/projects/{pid}/icon?v={version}"));
+            }
+            Ok((Task::from_row(r)?, r.get::<_, String>("column_name")?, project))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let (tasks, extras): (Vec<Task>, Vec<(String, Value)>) =

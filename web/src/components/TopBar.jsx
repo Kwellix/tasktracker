@@ -8,6 +8,7 @@ import { InstallButton, RemindersButton, RemindersPanel } from './Reminders';
 import { ChatButton, useChat } from './Chat';
 import { AgentInboxButton, AgentInboxSheet } from './AgentInbox';
 import { ManageTagsDialog, TagFilter } from './Tags';
+import { ProjectIcon } from './ProjectIcon';
 import { promptInstall, useInstallState } from '../pwa';
 import { Button, ColorDot, cx, IconButton, Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger, Popover, PopoverContent, PopoverTrigger, Sheet, Tip } from './ui';
 
@@ -381,7 +382,7 @@ function ProjectSwitcher() {
           {allProjects ? (
             <LayoutGrid className="size-5 shrink-0 text-accent" />
           ) : (
-            <span className="text-[20px] leading-none">{project?.icon}</span>
+            <ProjectIcon project={project} className="text-[20px]" imageClassName="size-5 rounded-md" />
           )}
           <h1 tabIndex={-1} className="font-display min-w-0 truncate text-[20px] text-fg outline-none sm:text-[22px]">{allProjects ? 'All projects' : (project?.name ?? ' ')}</h1>
           <ChevronDown className="size-4 shrink-0 text-faint transition-transform group-data-[state=open]:rotate-180" />
@@ -412,7 +413,9 @@ function ProjectSwitcher() {
               onClick={() => (setOpen(false), navigate(projectPath(p.id)))}
               className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] hover:bg-hover"
             >
-              <span className="w-5 text-center text-[16px] leading-none">{p.icon}</span>
+              <span className="flex w-5 shrink-0 items-center justify-center text-[16px] leading-none">
+                <ProjectIcon project={p} imageClassName="size-5 rounded-md" />
+              </span>
               <span className="min-w-0 flex-1 truncate">{p.name}</span>
               <span className="text-[11px] tabular-nums text-faint">{p.stats.open}</span>
               {!allProjects && p.id === project?.id && <Check className="size-3.5 text-accent" />}

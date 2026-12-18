@@ -1048,7 +1048,7 @@ fn plan<'a>(c: &Connection, a: &'a Value, source: &str) -> Planned<Step<'a>> {
 
         "create_project" => {
             let name = text(g("name"), "project name", true, 80)?.unwrap_or_default();
-            let icon = text(g("icon"), "icon", false, 16)?
+            let icon = text(g("icon"), "icon", false, 32)?
                 .filter(|i| !i.is_empty())
                 .unwrap_or_else(|| "📋".into());
             let description =
@@ -1092,7 +1092,7 @@ fn plan<'a>(c: &Connection, a: &'a Value, source: &str) -> Planned<Step<'a>> {
                 }
             }
             if g("icon").is_some() {
-                let v = text(g("icon"), "icon", true, 16)?.unwrap_or_default();
+                let v = text(g("icon"), "icon", true, 32)?.unwrap_or_default();
                 if v != project.icon {
                     changes.push(format!("icon → {v}"));
                     patch.insert("icon".into(), json!(v));

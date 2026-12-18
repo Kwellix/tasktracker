@@ -12,6 +12,7 @@ import { BlockEditor } from './BlockEditor';
 import { WorkHoursButton } from './WorkHours';
 import { DueChip } from './Due';
 import { PriorityIcon } from './TaskCard';
+import { ProjectIcon } from './ProjectIcon';
 import { Logo, ThemePicker } from './TopBar';
 import { InstallButton, RemindersButton } from './Reminders';
 import { ChatButton } from './Chat';
@@ -292,7 +293,7 @@ function TaskList({ tasks, data, showProject, onOpen }) {
                   const p = projects.get(t.projectId);
                   return p ? (
                     <span className="inline-flex max-w-full items-center gap-1 rounded bg-hover px-1.5 py-0.5 text-[10px] font-medium text-muted">
-                      {p.icon && <span className="leading-none">{p.icon}</span>}
+                      <ProjectIcon project={p} imageClassName="size-[14px] rounded-[3px]" />
                       <span className="max-w-[90px] truncate">{p.name}</span>
                     </span>
                   ) : null;

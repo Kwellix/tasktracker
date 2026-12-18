@@ -251,7 +251,13 @@ function SectionRow({ section: s, x, dayW, today, onOpen }) {
   const head = (
     <>
       {s.collapsible && <Chevron className="size-3.5 shrink-0 text-faint" />}
-      {s.icon ? <span className="text-[14px] leading-none">{s.icon}</span> : <span data-color={s.color} className="size-2 shrink-0 rounded-full bg-[var(--col)]" />}
+      {s.iconImage ? (
+        <img src={s.iconImage} alt="" aria-hidden="true" draggable={false} className="size-4 shrink-0 rounded-[4px] object-cover" />
+      ) : s.icon ? (
+        <span className="text-[14px] leading-none">{s.icon}</span>
+      ) : (
+        <span data-color={s.color} className="size-2 shrink-0 rounded-full bg-[var(--col)]" />
+      )}
       <span className="truncate font-medium text-fg">{s.label}</span>
       {s.hint && <span className="shrink-0 text-faint">{s.hint}</span>}
     </>

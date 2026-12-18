@@ -100,6 +100,7 @@ export function AllProjectsTimeline() {
         sections.push({
           id: p.id,
           icon: p.icon,
+          iconImage: p.iconImage,
           label: p.name,
           color: p.color,
           hint: dated.length,
@@ -180,6 +181,7 @@ export function HomeTimeline({ projectIds }) {
         return {
           id: p.id,
           icon: p.icon,
+          iconImage: p.iconImage,
           label: p.name,
           color: p.color,
           hint: openTasks.length ? `${openTasks.length}` : '',

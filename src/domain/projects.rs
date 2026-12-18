@@ -7,7 +7,7 @@ use super::util::{
 };
 use super::{tx, AppError, Result, COLORS, PRIORITIES};
 use chrono::{DateTime, Duration, Utc};
-use rusqlite::{params, Connection, Row};
+use rusqlite::{params, Connection, OptionalExtension, Row};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 
@@ -23,6 +23,8 @@ pub struct Project {
     pub id: i64,
     pub name: String,
     pub icon: String,
+    /// Content hash of the stored icon image; `None` when the emoji icon is used.
+    pub icon_image_version: Option<String>,
     pub color: String,
     pub description: String,
     pub priority: String,
@@ -43,6 +45,7 @@ impl Project {
             id: r.get("id")?,
             name: r.get("name")?,
             icon: r.get("icon")?,
+            icon_image_version: r.get("icon_image_version")?,
             color: r.get("color")?,
             description: r.get("description")?,
             priority: r.get("priority")?,
@@ -67,8 +70,60 @@ impl Project {
         if let Some(tags) = &self.tags {
             out["tags"] = json!(tags);
         }
+        if let Some(version) = self.icon_image_version.as_deref().filter(|v| !v.is_empty()) {
+            out["iconImage"] = json!(format!("/api/projects/{}/icon?v={version}", self.id));
+        }
         out
     }
+}
+
+/// Store a downloaded project icon image and point the project at it. Bytes stay in SQLite so
+/// backups/restores keep them, and deleting the project cascades the row.
+pub fn save_icon_image(
+    conn: &mut Connection,
+    id: i64,
+    mime: &str,
+    data: &[u8],
+    version: &str,
+) -> Result<Project> {
+    tx(conn, |c| {
+        let p = get(c, id)?;
+        c.execute(
+            "INSERT INTO project_icons (project_id, mime, data, updated_at) VALUES (?, ?, ?, ?) \
+             ON CONFLICT(project_id) DO UPDATE SET mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at",
+            params![p.id, mime, data, now_iso()],
+        )?;
+        c.execute(
+            "UPDATE projects SET icon_image_version = ?, updated_at = ? WHERE id = ?",
+            params![version, now_iso(), p.id],
+        )?;
+        get(c, p.id)
+    })
+}
+
+/// Remove a project's downloaded image, falling back to its emoji icon.
+pub fn clear_icon_image(conn: &mut Connection, id: i64) -> Result<Project> {
+    tx(conn, |c| {
+        let p = get(c, id)?;
+        c.execute("DELETE FROM project_icons WHERE project_id = ?", [p.id])?;
+        c.execute(
+            "UPDATE projects SET icon_image_version = NULL, updated_at = ? WHERE id = ?",
+            params![now_iso(), p.id],
+        )?;
+        get(c, p.id)
+    })
+}
+
+/// The stored image bytes and MIME type for a project, if one was downloaded.
+pub fn icon_image(conn: &Connection, id: i64) -> Result<Option<(String, Vec<u8>, String)>> {
+    Ok(conn
+        .query_row(
+            "SELECT i.mime, i.data, COALESCE(p.icon_image_version, '') \
+             FROM project_icons i JOIN projects p ON p.id = i.project_id WHERE p.id = ?",
+            [id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+        )
+        .optional()?)
 }
 
 fn not_found(id: impl std::fmt::Display) -> AppError {
@@ -352,7 +407,7 @@ pub fn create_in(c: &Connection, input: &Value) -> Result<Project> {
     let icon = clean_text(
         Some(input.get("icon").unwrap_or(&default_icon)),
         "icon",
-        16,
+        32,
         true,
     )?;
     let color = input
@@ -423,7 +478,7 @@ pub fn update_in(c: &Connection, id: i64, patch: &Value) -> Result<Project> {
     }
     if let Some(v) = present(patch, "icon") {
         sets.push("icon = ?");
-        vals.push(clean_text(Some(v), "icon", 16, true)?.into());
+        vals.push(clean_text(Some(v), "icon", 32, true)?.into());
     }
     if let Some(v) = present(patch, "description") {
         sets.push("description = ?");
@@ -518,6 +573,7 @@ pub fn delete_in(c: &Connection, id: i64) -> Result<Value> {
         [p.id],
     )?;
     c.execute("DELETE FROM columns WHERE project_id = ?", [p.id])?;
+    c.execute("DELETE FROM project_icons WHERE project_id = ?", [p.id])?;
     c.execute("DELETE FROM projects WHERE id = ?", [p.id])?;
     prune_tags(c)?;
     Ok(json!({ "deleted": p.id, "tasksDeleted": tasks }))

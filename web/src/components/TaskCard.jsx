@@ -4,6 +4,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Archive, Check, GripVertical, ListChecks, Repeat, StickyNote, Timer, AlignLeft } from 'lucide-react';
 import { useBoard } from '../store';
 import { DueChip } from './Due';
+import { ProjectIcon } from './ProjectIcon';
 import { TagList } from './Tags';
 import { ClaimChip } from './Claim';
 import { EstimateChip } from './Estimate';
@@ -93,7 +94,7 @@ function CardBody({ task, isDone, overlay, showProject }) {
       {showProject && project && (
         <div className="mt-1.5 pl-6">
           <span className="inline-flex max-w-full items-center gap-1 rounded-md bg-hover px-1.5 py-0.5 text-[10.5px] font-medium text-muted">
-            {project.icon && <span className="leading-none">{project.icon}</span>}
+            <ProjectIcon project={project} className="text-[10.5px]" imageClassName="size-[14px] rounded-[3px]" />
             <span className="truncate">{project.name}</span>
           </span>
         </div>

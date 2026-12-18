@@ -7,9 +7,10 @@ use crate::domain::{
     actions, agents, claims, columns, projects, push, settings, tags, tasks, AppError,
 };
 use axum::{
-    body::Bytes,
+    body::{Body, Bytes},
     extract::{Path, Query, State},
-    http::HeaderMap,
+    http::{header, HeaderMap, HeaderValue},
+    response::Response,
     routing::{delete, get, patch, post},
     Router,
 };
@@ -30,6 +31,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/timeline", get(timeline))
         .route("/api/projects", get(list_projects).post(create_project))
         .route("/api/projects/{id}/board", get(project_board))
+        .route("/api/projects/{id}/icon", get(project_icon))
         .route(
             "/api/projects/{id}",
             patch(update_project).delete(delete_project),
@@ -156,14 +158,89 @@ async fn list_projects(State(s): State<AppState>) -> ApiResult {
     ok(Value::Array(db(&s, |c| projects::list(c, true)).await?))
 }
 
+/// What a project create/update body asks for the image icon: leave it, clear it, or download a URL.
+enum IconImagePatch {
+    Keep,
+    Clear,
+    Url(String),
+}
+
+fn icon_image_patch(body: &Value) -> Result<IconImagePatch, ApiError> {
+    match body.get("iconImageUrl") {
+        None => Ok(IconImagePatch::Keep),
+        Some(Value::Null) => Ok(IconImagePatch::Clear),
+        Some(Value::String(s)) if s.trim().is_empty() => Ok(IconImagePatch::Clear),
+        Some(Value::String(s)) => Ok(IconImagePatch::Url(s.trim().to_string())),
+        Some(_) => Err(ApiError(AppError::bad(
+            "iconImageUrl must be a URL string or null",
+        ))),
+    }
+}
+
+async fn fetched_icon(
+    patch: &IconImagePatch,
+) -> Result<Option<crate::icon_fetch::FetchedIcon>, ApiError> {
+    match patch {
+        IconImagePatch::Url(url) => Ok(Some(crate::icon_fetch::fetch_icon(url).await?)),
+        IconImagePatch::Keep | IconImagePatch::Clear => Ok(None),
+    }
+}
+
 async fn create_project(State(s): State<AppState>, h: HeaderMap, b: Bytes) -> ApiResult {
     let body = body_of(&h, &b)?;
-    created(db(&s, move |c| projects::create(c, &body).map(|p| p.to_json())).await?)
+    let icon = icon_image_patch(&body)?;
+    let fetched = fetched_icon(&icon).await?;
+    let out = db(&s, move |c| {
+        let p = projects::create(c, &body)?;
+        let p = match (&icon, fetched) {
+            (IconImagePatch::Url(_), Some(image)) => {
+                projects::save_icon_image(c, p.id, image.mime, &image.bytes, &image.version)?
+            }
+            _ => p,
+        };
+        Ok(p.to_json())
+    })
+    .await?;
+    created(out)
 }
 
 async fn project_board(State(s): State<AppState>, Path(id): Path<String>) -> ApiResult {
     let id = id_of(&id, "Project")?;
     ok(db(&s, move |c| tasks::board(c, Some(id))).await?)
+}
+
+async fn project_icon(
+    State(s): State<AppState>,
+    Path(id): Path<String>,
+) -> Result<Response, ApiError> {
+    let id = id_of(&id, "Project")?;
+    let found = db(&s, move |c| projects::icon_image(c, id)).await?;
+    let Some((mime, bytes, version)) = found else {
+        return Err(ApiError(AppError::not_found(format!(
+            "Project {id} has no icon image"
+        ))));
+    };
+    let mut res = Response::new(Body::from(bytes));
+    let headers = res.headers_mut();
+    headers.insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_str(&mime)
+            .unwrap_or(HeaderValue::from_static("application/octet-stream")),
+    );
+    headers.insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("private, max-age=31536000, immutable"),
+    );
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+    if !version.is_empty() {
+        if let Ok(etag) = HeaderValue::from_str(&format!("\"{version}\"")) {
+            headers.insert(header::ETAG, etag);
+        }
+    }
+    Ok(res)
 }
 
 async fn update_project(
@@ -173,10 +250,21 @@ async fn update_project(
     b: Bytes,
 ) -> ApiResult {
     let (id, body) = (id_of(&id, "Project")?, body_of(&h, &b)?);
-    ok(db(&s, move |c| {
-        projects::update(c, id, &body).map(|p| p.to_json())
+    let icon = icon_image_patch(&body)?;
+    let fetched = fetched_icon(&icon).await?;
+    let out = db(&s, move |c| {
+        let p = projects::update(c, id, &body)?;
+        let p = match (&icon, fetched) {
+            (IconImagePatch::Clear, _) => projects::clear_icon_image(c, p.id)?,
+            (IconImagePatch::Url(_), Some(image)) => {
+                projects::save_icon_image(c, p.id, image.mime, &image.bytes, &image.version)?
+            }
+            _ => p,
+        };
+        Ok(p.to_json())
     })
-    .await?)
+    .await?;
+    ok(out)
 }
 
 async fn move_project(
