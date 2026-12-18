@@ -112,7 +112,7 @@ function DueFilter({ dueFilter, setDueFilter, stats, mobile }) {
           onClick={() => setDueFilter(key)}
           className={cx(
             'h-full rounded-md whitespace-nowrap transition-colors',
-            mobile ? 'min-w-0 flex-1 px-1' : 'px-2.5',
+            mobile ? 'min-w-0 flex-1 px-1' : 'px-2',
             dueFilter === key ? 'bg-accent-soft font-medium text-fg' : 'text-muted hover:text-fg'
           )}
         >
@@ -311,14 +311,14 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 
   return (
     <>
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-3 px-6 pb-4 pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-2">
         <div className="flex min-w-0 items-center gap-3">
           <Tip label="Home">
             <button type="button" aria-label="Home" onClick={() => navigate('/')} className="rounded-[10px] transition-transform hover:scale-105 active:scale-95">
               <Logo />
             </button>
           </Tip>
-          <div className="min-w-0 leading-tight">
+          <div className="min-w-0 leading-tight min-[1180px]:min-w-[350px]">
             <ProjectSwitcher />
             <p className="truncate text-[12px] text-muted">
               {stats.open} open
@@ -332,7 +332,7 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
           <ViewTabs view={view} />
         </div>
 
-        <div className="order-3 flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 lg:order-none lg:col-start-3 lg:row-start-1">
+        <div className="order-3 flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1 lg:order-none lg:col-start-3 lg:row-start-1">
           {/* the calendar has its own list to filter; the board's filters don't apply to it */}
           {view !== 'calendar' && (
             <>
@@ -351,23 +351,25 @@ export const TopBar = forwardRef(function TopBar({ onOpenArchive }, searchRef) {
 
           {!allProjects && view === 'board' && <HiddenColumns />}
 
-          <Menu open={menuOpen} onOpenChange={setMenuOpen}>
-            <MenuTrigger asChild>
-              <IconButton label="More actions" className="relative h-8 w-8 shrink-0">
-                <MenuIcon className="size-4" />
-                {pendingProposals > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
-                )}
-              </IconButton>
-            </MenuTrigger>
-            {actionsMenu}
-          </Menu>
+          <div className="flex shrink-0 items-center gap-1">
+            <Menu open={menuOpen} onOpenChange={setMenuOpen}>
+              <MenuTrigger asChild>
+                <IconButton label="More actions" className="relative h-8 w-8 shrink-0">
+                  <MenuIcon className="size-4" />
+                  {pendingProposals > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold leading-none text-accent-fg">{pendingProposals}</span>
+                  )}
+                </IconButton>
+              </MenuTrigger>
+              {actionsMenu}
+            </Menu>
 
-          {!allProjects && (
-            <Button variant="primary" onClick={newTask}>
-              <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
-            </Button>
-          )}
+            {!allProjects && (
+              <Button variant="primary" onClick={newTask}>
+                <Plus className="size-4" /> New task <span className="ml-0.5 rounded bg-accent-fg/15 px-1 font-mono text-[10px]">N</span>
+              </Button>
+            )}
+          </div>
         </div>
       </header>
       {overlays}
