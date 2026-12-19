@@ -28,7 +28,8 @@ export function Column({ column, taskIds, tasksById, totalCount, filtered, isFir
       ref={sortable.setNodeRef}
       style={{ transform: CSS.Translate.toString(sortable.transform), transition: sortable.transition }}
       className={cx(
-        'group/col flex max-h-full w-[300px] shrink-0 flex-col rounded-[calc(var(--radius)+6px)] bg-surface/70 ring-1 transition-shadow',
+        'group/col flex max-h-full shrink-0 flex-col rounded-[calc(var(--radius)+6px)] bg-surface/70 ring-1 transition-shadow',
+        allMode ? 'w-[calc(100vw-48px)] md:w-[516px]' : 'w-[300px]',
         dragging && isOver ? 'ring-2 ring-accent/50' : 'ring-line/60',
         sortable.isDragging && 'opacity-40'
       )}
